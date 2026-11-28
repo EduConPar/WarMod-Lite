@@ -1,0 +1,25 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.warmod.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "com.warmod.mixin.WarModMixinPlugin",
+  "mixins": [
+    "CraftingResultSlotMixin",
+    "CraftingScreenHandlerMixin",
+    "EnderpearlItemMixin",
+    "EntityExplosionMixin",
+    "ItemEntityMixin",
+    "PermissionApiFallbackMixin",
+    "PlayerScreenHandlerMixin",
+    "ServerPlayNetworkHandlerMixin",
+    "WorldMixin"
+  ],
+  "client": [
+    "client.SeasonColorUtilMixin",
+    "client.SeasonHandlerClientMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

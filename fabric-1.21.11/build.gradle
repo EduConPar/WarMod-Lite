@@ -1,0 +1,87 @@
+plugins {
+	id 'fabric-loom' version '1.19.3'
+}
+
+// warMod lite: la versión de Fabric 1.21.11 del warMod de NeoForge 1.21.1, que es la referencia.
+// Se usan los nombres oficiales de Mojang, igual que en NeoForge, para que el código se parezca lo
+// más posible y portar cambios de una a otra sea casi copiar.
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+	archivesName = project.archives_base_name
+}
+
+loom {
+	accessWidenerPath = file("src/main/resources/warmod.accesswidener")
+
+	runs {
+		server {
+			// Deja en run/.mixin.out/ las clases ya transformadas, para comprobar que los mixins entran.
+			vmArg "-Dmixin.debug.export=true"
+		}
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	mappings loom.officialMojangMappings()
+	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+
+	// Obligatoria: las naciones SON marcadores de área de Dynmap.
+	modCompileOnly files("libs/dynmap-fabric-1.21.11-3.4.0-beta-1.jar")
+
+	// Opcionales (se comprueba en ejecución si están).
+	modCompileOnly files("libs/SereneSeasons-fabric-1.21.11-21.11.0.5-official.jar")
+	modCompileOnly files("libs/GlitchCore-fabric-1.21.11-21.11.0.4.jar")
+	compileOnly files("libs/nested/core-3.6.7.jar")
+	modCompileOnly files("libs/Camerapture-fabric-1.21.11-1.10.12.jar")
+	modCompileOnly files("libs/voicechat-fabric-1.21.11-2.6.27.jar")
+	modCompileOnly files("libs/fancymenu_fabric_3.9.14_MC_1.21.11.jar", "libs/konkrete_fabric_1.9.18_MC_1.21.11.jar", "libs/melody_fabric_1.0.15_MC_1.21.11.jar")
+
+	// Solo para './gradlew runServer': no entra en el jar publicado.
+	modLocalRuntime files("libs/dynmap-fabric-1.21.11-3.4.0-beta-1.jar")
+	modLocalRuntime files("libs/SereneSeasons-fabric-1.21.11-21.11.0.5-official.jar")
+	modLocalRuntime files("libs/GlitchCore-fabric-1.21.11-21.11.0.4.jar")
+	localRuntime fileTree(dir: "libs/nested", include: "*.jar")
+	// Prueba de integración opcional: ./gradlew runServer -PextraMods=/ruta/a.jar,/ruta/b.jar
+	if (project.hasProperty('extraMods')) {
+		project.property('extraMods').toString().split(',').each { modLocalRuntime files(it) }
+	}
+
+	testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+processResources {
+	inputs.property "version", project.version
+	filesMatching("fabric.mod.json") {
+		expand "version": project.version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 21
+	it.options.encoding = 'UTF-8'
+	it.options.compilerArgs += ['-Xmaxerrs', '5000']
+}
+
+java {
+	withSourcesJar()
+	sourceCompatibility = JavaVersion.VERSION_21
+	targetCompatibility = JavaVersion.VERSION_21
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(21)
+	}
+}
+
+test {
+	useJUnitPlatform()
+	// LegacyStateRoundTripTest: ./gradlew test -PlegacyState=/ruta/a/data/warmod/state.json
+	if (project.hasProperty('legacyState')) {
+		systemProperty 'warmod.legacyState', project.property('legacyState')
+	}
+	testLogging { showStandardStreams = true }
+}

@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "warmod",
+  "version": "${version}",
+  "name": "warMod lite",
+  "description": "Versión lite de warMod para Fabric 1.21.11: naciones sobre los marcadores de área de Dynmap, facciones, colonias, guerras, parties, marca de combate y calendario anual. Sin protección de territorio ni clases.",
+  "authors": [
+    "capi"
+  ],
+  "license": "MIT",
+  "icon": "warmod-lite.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.warmod.WarMod"
+    ],
+    "client": [
+      "com.warmod.client.WarModClient"
+    ]
+  },
+  "mixins": [
+    "warmod.mixins.json"
+  ],
+  "accessWidener": "warmod.accesswidener",
+  "depends": {
+    "fabricloader": ">=0.19.0",
+    "fabric-api": "*",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "dynmap": "*"
+  },
+  "suggests": {
+    "sereneseasons": "*",
+    "estaciones": "*",
+    "voicechat": "*",
+    "fancymenu": "*",
+    "camerapture": "*"
+  },
+  "breaks": {
+    "skipnight": "<1.1.0"
+  }
+}
