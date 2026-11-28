@@ -1,5 +1,7 @@
 package com.warmod.menu;
 
+import com.warmod.i18n.Msg;
+
 import com.google.common.collect.ImmutableMultimap;
 import com.warmod.domain.BannerData;
 import com.warmod.domain.NationRole;
@@ -188,6 +190,6 @@ public final class Icons {
    }
 
    public static ItemStack back() {
-      return of(Items.ARROW, "§7← Volver");
+      return of(Items.ARROW, Msg.raw("warmod.ui.icons.1"));
    }
 }

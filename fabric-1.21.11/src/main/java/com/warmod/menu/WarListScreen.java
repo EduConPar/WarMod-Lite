@@ -1,5 +1,6 @@
 package com.warmod.menu;
 
+import com.warmod.i18n.Msg;
 import com.warmod.domain.WarRecord;
 import com.warmod.domain.Zone;
 import com.warmod.war.WarChronicle;
@@ -52,10 +53,10 @@ public class WarListScreen implements WarScreen {
       int pages = Math.max(1, (all.size() + PER_PAGE - 1) / PER_PAGE);
       this.page = Math.max(0, Math.min(this.page, pages - 1));
 
-      menu.container().setItem(4, Icons.of(Items.WRITTEN_BOOK, "§6Crónica de guerras",
-         "§7" + all.size() + " guerras registradas",
-         "§7" + all.stream().filter(r -> r.endedAt == 0L).count() + " todavía en curso",
-         "", "§eClic en una para leerla"));
+      menu.container().setItem(4, Icons.of(Items.WRITTEN_BOOK, Msg.raw("warmod.ui.war_list.1"),
+         "§7" + all.size() + Msg.raw("warmod.ui.war_list.2"),
+         "§7" + all.stream().filter(r -> r.endedAt == 0L).count() + Msg.raw("warmod.ui.war_list.3"),
+         "", Msg.raw("warmod.ui.war_list.4")));
 
       var registries = menu.player().level().registryAccess();
       int from = this.page * PER_PAGE;
@@ -66,19 +67,19 @@ public class WarListScreen implements WarScreen {
       }
 
       if (all.isEmpty()) {
-         menu.container().setItem(22, Icons.of(Items.BARRIER, "§7Todavía no ha habido ninguna guerra",
-            "§7Cuando alguien declare una, aparecerá aquí."));
+         menu.container().setItem(22, Icons.of(Items.BARRIER, Msg.raw("warmod.ui.war_list.5"),
+            Msg.raw("warmod.ui.war_list.6")));
       }
 
       if (pages > 1) {
-         menu.container().setItem(INFO, Icons.of(Items.PAPER, "§fPágina " + (this.page + 1) + " de " + pages,
-            "§7" + all.size() + " guerras en total"));
+         menu.container().setItem(INFO, Icons.of(Items.PAPER, Msg.raw("warmod.ui.war_list.7") + (this.page + 1) + Msg.raw("warmod.ui.war_list.8") + pages,
+            "§7" + all.size() + Msg.raw("warmod.ui.war_list.9")));
          if (this.page > 0) {
-            menu.container().setItem(PREV, Icons.of(Items.ARROW, "§7← Página anterior"));
+            menu.container().setItem(PREV, Icons.of(Items.ARROW, Msg.raw("warmod.ui.war_list.10")));
          }
 
          if (this.page < pages - 1) {
-            menu.container().setItem(NEXT, Icons.of(Items.ARROW, "§7Página siguiente →"));
+            menu.container().setItem(NEXT, Icons.of(Items.ARROW, Msg.raw("warmod.ui.war_list.11")));
          }
       }
    }
@@ -91,28 +92,28 @@ public class WarListScreen implements WarScreen {
    private static ItemStack card(WarMenu menu, WarRecord record, net.minecraft.core.RegistryAccess registries) {
       boolean ongoing = record.endedAt == 0L;
       List<String> lore = new ArrayList<>();
-      lore.add(ongoing ? "§c▶ En curso" : "§8Terminada");
-      lore.add("§7Empezó: §f" + WarChronicle.formatWhen(record.startedAtServerDate, record.startedAt));
+      lore.add(ongoing ? Msg.raw("warmod.ui.war_list.12") : Msg.raw("warmod.ui.war_list.13"));
+      lore.add(Msg.raw("warmod.ui.war_list.14") + WarChronicle.formatWhen(record.startedAtServerDate, record.startedAt));
       if (!ongoing) {
-         lore.add("§7Acabó: §f" + WarChronicle.formatWhen(record.endedAtServerDate, record.endedAt));
+         lore.add(Msg.raw("warmod.ui.war_list.15") + WarChronicle.formatWhen(record.endedAtServerDate, record.endedAt));
       }
 
       if (record.independence) {
-         lore.add("§6Guerra de independencia");
+         lore.add(Msg.raw("warmod.ui.war_list.16"));
       }
 
       lore.add("");
-      lore.add("§7Atacante: §f" + (record.attackerName == null ? "?" : record.attackerName));
-      lore.add("§7Defensor: §f" + (record.defenderName == null ? "?" : record.defenderName));
+      lore.add(Msg.raw("warmod.ui.war_list.17") + (record.attackerName == null ? "?" : record.attackerName));
+      lore.add(Msg.raw("warmod.ui.war_list.18") + (record.defenderName == null ? "?" : record.defenderName));
       if (record.winner != null && !record.winner.isBlank()) {
-         lore.add("§6Venció: §f" + record.winner);
+         lore.add(Msg.raw("warmod.ui.war_list.19") + record.winner);
       }
 
       lore.add("");
-      lore.add("§7" + record.battles.size() + " batallas · §f" + record.totalDeaths + " §7muertos");
-      lore.add(record.book != null ? "§aTiene crónica escrita" : "§8Sin crónica escrita");
+      lore.add("§7" + record.battles.size() + Msg.raw("warmod.ui.war_list.20") + record.totalDeaths + Msg.raw("warmod.ui.war_list.21"));
+      lore.add(record.book != null ? Msg.raw("warmod.ui.war_list.22") : Msg.raw("warmod.ui.war_list.23"));
       lore.add("");
-      lore.add("§eClic para abrirla");
+      lore.add(Msg.raw("warmod.ui.war_list.24"));
 
       Zone attacker = record.attackerId == null ? null : menu.state().zone(record.attackerId).orElse(null);
       String title = (ongoing ? "§c" : "§f") + record.name;

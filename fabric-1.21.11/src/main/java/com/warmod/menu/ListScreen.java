@@ -54,32 +54,32 @@ public class ListScreen extends ZoneScreen {
          case REGIONS -> {
             boolean atWar = state.isAtWar(zone.id);
             List<String> head = new ArrayList<>();
-            head.add("§7" + zone.chunks.size() + " chunks repartidos en " + zone.regions.size() + " regiones");
-            head.add("§7Capital: §f" + (zone.capitalRegion == null ? "sin fijar" : zone.capitalRegion));
+            head.add("§7" + zone.chunks.size() + Msg.raw("warmod.ui.list.1") + zone.regions.size() + Msg.raw("warmod.ui.list.2"));
+            head.add(Msg.raw("warmod.ui.list.3") + (zone.capitalRegion == null ? Msg.raw("warmod.ui.list.4") : zone.capitalRegion));
             head.add("");
-            head.add("§7La capital es lo que se juega en la guerra:");
-            head.add("§7mientras el enemigo la tenga tomada, toda");
-            head.add("§7tu gente pelea con §cDebilidad§7, y si la");
-            head.add("§7pierdes del todo la sigue arrastrando hasta");
-            head.add("§7que recuperes una región y la nombres capital.");
+            head.add(Msg.raw("warmod.ui.list.5"));
+            head.add(Msg.raw("warmod.ui.list.6"));
+            head.add(Msg.raw("warmod.ui.list.7"));
+            head.add(Msg.raw("warmod.ui.list.8"));
+            head.add(Msg.raw("warmod.ui.list.9"));
             head.add("");
             if (atWar) {
-               head.add("§cEn guerra: no se toca el territorio,");
-               head.add("§cni las regiones, ni la capital.");
+               head.add(Msg.raw("warmod.ui.list.10"));
+               head.add(Msg.raw("warmod.ui.list.11"));
             } else {
-               head.add("§eClic en una región para seleccionarla");
-               head.add("§eClic derecho para hacerla capital");
+               head.add(Msg.raw("warmod.ui.list.12"));
+               head.add(Msg.raw("warmod.ui.list.13"));
             }
 
-            menu.container().setItem(4, Icons.titled(Items.FILLED_MAP, "§bRegiones de " + zone.displayName, head));
+            menu.container().setItem(4, Icons.titled(Items.FILLED_MAP, Msg.raw("warmod.ui.list.14") + zone.displayName, head));
 
             if (!atWar) {
-               menu.container().setItem(NEW_REGION, Icons.plusHead("§aNueva región",
-               List.of("§7Se crea vacía y luego se llena:",
-                  "§7selecciónala y pinta o usa el mapa.",
+               menu.container().setItem(NEW_REGION, Icons.plusHead(Msg.raw("warmod.ui.list.15"),
+               List.of(Msg.raw("warmod.ui.list.16"),
+                  Msg.raw("warmod.ui.list.17"),
                   "",
-                  "§8La primera que crees será la capital",
-                  "§eClic para ponerle nombre")));
+                  Msg.raw("warmod.ui.list.18"),
+                  Msg.raw("warmod.ui.list.19"))));
             }
 
             for (Entry<String, java.util.Set<Long>> e : zone.regions.entrySet()) {
@@ -88,14 +88,14 @@ public class ListScreen extends ZoneScreen {
                this.keys.add(e.getKey());
 
                List<String> lore = new ArrayList<>();
-               lore.add(empty ? "§8Todavía sin chunks" : "§7" + e.getValue().size() + " chunks");
-               lore.add(capital ? "§6Es la capital" : "§8No es la capital");
+               lore.add(empty ? Msg.raw("warmod.ui.list.20") : "§7" + e.getValue().size() + Msg.raw("warmod.ui.list.21"));
+               lore.add(capital ? Msg.raw("warmod.ui.list.22") : Msg.raw("warmod.ui.list.23"));
                lore.add("");
                if (atWar) {
-                  lore.add("§cEn guerra no se reparte territorio");
+                  lore.add(Msg.raw("warmod.ui.list.24"));
                } else {
-                  lore.add("§eClic para abrir su mapa de chunks");
-                  lore.add(capital ? "§8Ya es la capital" : "§eClic derecho para hacerla capital");
+                  lore.add(Msg.raw("warmod.ui.list.25"));
+                  lore.add(capital ? Msg.raw("warmod.ui.list.26") : Msg.raw("warmod.ui.list.13"));
                }
 
                cards.add(Icons.titled(capital ? Items.GOLDEN_HELMET : (empty ? Items.PAPER : Items.MAP), (capital ? "§6★ " : "§f") + e.getKey(), lore));
@@ -109,24 +109,24 @@ public class ListScreen extends ZoneScreen {
             var registries = menu.player().level().registryAccess();
 
             menu.container().setItem(4, Icons.banner(head.banner, registries,
-               (own ? "§6Colonias de " : "§6Capital: §f") + head.displayName,
-               List.of("§7" + state.coloniesOf(head.id).size() + " colonias",
-                  "§7" + head.chunks.size() + " chunks",
+               (own ? Msg.raw("warmod.ui.list.27") : Msg.raw("warmod.ui.list.28")) + head.displayName,
+               List.of("§7" + state.coloniesOf(head.id).size() + Msg.raw("warmod.ui.list.29"),
+                  "§7" + head.chunks.size() + Msg.raw("warmod.ui.list.21"),
                   "",
-                  own ? "§7Naciones que dependen de esta" : "§7La nación de la que dependes")));
+                  own ? Msg.raw("warmod.ui.list.30") : Msg.raw("warmod.ui.list.31"))));
 
             for (Zone colony : state.coloniesOf(head.id)) {
                boolean self = colony.id.equals(zone.id);
                this.keys.add(colony.id);
                List<String> lore = new ArrayList<>();
-               lore.add("§7" + colony.chunks.size() + " chunks · " + colony.members.size() + " miembros");
-               lore.add(self ? "§8Eres tú" : "§8Colonia de " + head.displayName);
+               lore.add("§7" + colony.chunks.size() + Msg.raw("warmod.ui.list.32") + colony.members.size() + Msg.raw("warmod.ui.list.33"));
+               lore.add(self ? Msg.raw("warmod.ui.list.34") : Msg.raw("warmod.ui.list.35") + head.displayName);
                lore.add("");
                if (menu.state().canGovern(player(menu), colony)) {
-                  lore.add("§eClic para administrarla");
-                  lore.add("§cClic derecho para liberarla");
+                  lore.add(Msg.raw("warmod.ui.list.36"));
+                  lore.add(Msg.raw("warmod.ui.list.37"));
                } else {
-                  lore.add("§8No la gobiernas");
+                  lore.add(Msg.raw("warmod.ui.list.38"));
                }
 
                cards.add(Icons.banner(colony.banner, registries, (self ? "§a" : "§f") + colony.displayName, lore));
@@ -134,23 +134,23 @@ public class ListScreen extends ZoneScreen {
          }
          case GUARANTEES -> {
             var flags = menu.player().level().registryAccess();
-            menu.container().setItem(4, Icons.of(Items.SHIELD, "§fGarantías",
-               "§7Naciones cuya independencia proteges",
+            menu.container().setItem(4, Icons.of(Items.SHIELD, Msg.raw("warmod.ui.list.39"),
+               Msg.raw("warmod.ui.list.40"),
                "",
-               "§7Si alguien le declara la guerra a una",
-               "§7nación que garantizas, entras en esa",
-               "§7guerra del lado del defensor sin tener",
-               "§7que declarar nada: la garantía te mete",
-               "§7sola en cuanto empieza.",
+               Msg.raw("warmod.ui.list.41"),
+               Msg.raw("warmod.ui.list.42"),
+               Msg.raw("warmod.ui.list.43"),
+               Msg.raw("warmod.ui.list.44"),
+               Msg.raw("warmod.ui.list.45"),
                "",
-               "§8Garantizar no protege de tus propias guerras."));
+               Msg.raw("warmod.ui.list.46")));
 
             for (Zone target : state.guaranteedBy(zone.id)) {
                this.keys.add(target.id);
                cards.add(Icons.banner(target.banner, flags, "§f" + target.displayName,
-                  List.of("§7" + target.chunks.size() + " chunks · " + target.members.size() + " miembros",
-                     "§7Su independencia la garantizas tú",
-                     "", "§cClic para retirar la garantía")));
+                  List.of("§7" + target.chunks.size() + Msg.raw("warmod.ui.list.32") + target.members.size() + Msg.raw("warmod.ui.list.33"),
+                     Msg.raw("warmod.ui.list.47"),
+                     "", Msg.raw("warmod.ui.list.48"))));
             }
          }
       }
@@ -178,9 +178,9 @@ public class ListScreen extends ZoneScreen {
             String origin = menu.originId();
             TextPrompt.open(
                player,
-               "Nombre de la región",
+               Msg.raw("warmod.ui.list.49"),
                "",
-               List.of("§7Escribe cómo se llamará", "§7y recoge el resultado"),
+               List.of(Msg.raw("warmod.ui.list.50"), Msg.raw("warmod.ui.list.51")),
                name -> {
                   if (state.createRegion(zone, name)) {
                      player.sendSystemMessage(Msg.ok("warmod.nation.region.create.ok", name.trim(), zone.displayName));

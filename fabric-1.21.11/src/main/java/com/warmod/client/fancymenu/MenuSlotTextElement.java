@@ -1,5 +1,6 @@
 package com.warmod.client.fancymenu;
 
+import com.warmod.i18n.Msg;
 import de.keksuccino.fancymenu.customization.element.AbstractElement;
 import de.keksuccino.fancymenu.customization.element.ElementBuilder;
 import net.minecraft.client.Minecraft;
@@ -51,7 +52,7 @@ public class MenuSlotTextElement extends AbstractElement {
       int fill;
       int outline;
       if (isEditor()) {
-         name = Component.literal("Nombre");
+         name = Component.literal(Msg.raw("warmod.ui.fm_slot_text_el.1"));
          fill = DEFAULT_COLOR;
          outline = 0x000000;
       } else {

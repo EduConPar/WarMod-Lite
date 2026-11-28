@@ -1,5 +1,6 @@
 package com.warmod.client.fancymenu;
 
+import com.warmod.i18n.Msg;
 import de.keksuccino.fancymenu.customization.element.AbstractElement;
 import de.keksuccino.fancymenu.customization.element.ElementBuilder;
 import de.keksuccino.fancymenu.customization.element.SerializedElement;
@@ -77,15 +78,15 @@ public class DragListBuilder extends ElementBuilder<DragListElement, DragListEdi
 
    @Override
    public Component getDisplayName(AbstractElement element) {
-      return Component.literal("Lista que se arrastra");
+      return Component.literal(Msg.raw("warmod.ui.fm_drag.1"));
    }
 
    @Override
    public Component[] getDescription(AbstractElement element) {
       return new Component[]{
-         Component.literal("Filas de casillas del menú que se eligen con un clic"),
-         Component.literal("y se ordenan arrastrándolas (/pantalla texto mover)."),
-         Component.literal("Las casillas son «menu_slots» en el layout (warMod).")
+         Component.literal(Msg.raw("warmod.ui.fm_drag.2")),
+         Component.literal(Msg.raw("warmod.ui.fm_drag.3")),
+         Component.literal(Msg.raw("warmod.ui.fm_drag.4"))
       };
    }
 }

@@ -1,5 +1,6 @@
 package com.warmod.fancymenu;
 
+import com.warmod.i18n.Msg;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
@@ -163,7 +164,7 @@ public final class MenuMirror {
       UUID id = player.getUUID();
       String key = MenuKeys.of(menu);
       if (SHOW_KEYS.contains(id) && !key.equals(LAST_KEY.get(id))) {
-         player.displayClientMessage(Component.literal("§7Pantalla: §f" + key), true);
+         player.displayClientMessage(Component.literal(Msg.raw("warmod.ui.menu_mirror.1") + key), true);
       }
 
       LAST_KEY.put(id, key);
@@ -287,7 +288,7 @@ public final class MenuMirror {
                      TRIALS.remove(player.getUUID());
                   }
 
-                  ctx.getSource().sendSuccess(() -> Component.literal("§7Ya no tienes pantallas de prueba."), false);
+                  ctx.getSource().sendSuccess(() -> Component.literal(Msg.raw("warmod.ui.menu_mirror.2")), false);
                   return 1;
                }))
                .then(Commands.argument("gui", StringArgumentType.word())
@@ -308,8 +309,8 @@ public final class MenuMirror {
                boolean on = SHOW_KEYS.add(player.getUUID()) || !SHOW_KEYS.remove(player.getUUID());
                LAST_KEY.remove(player.getUUID());
                ctx.getSource().sendSuccess(() -> Component.literal(on
-                  ? "§aAl abrir un menú verás su clave encima de la barra de objetos."
-                  : "§7Ya no se enseñan las claves de los menús."), false);
+                  ? Msg.raw("warmod.ui.menu_mirror.3")
+                  : Msg.raw("warmod.ui.menu_mirror.4")), false);
                return 1;
             }))
       );
@@ -330,7 +331,7 @@ public final class MenuMirror {
       String key = StringArgumentType.getString(ctx, "clave").trim();
       TRIALS.computeIfAbsent(player.getUUID(), id -> new HashMap<>()).put(key, gui);
       ctx.getSource().sendSuccess(() -> Component.literal(
-         "§aHasta que salgas, §f" + key + " §ase te abrirá con la pantalla §f" + gui + "§a. Vuelve a abrir el menú para verla."), false);
+         Msg.raw("warmod.ui.menu_mirror.5") + key + Msg.raw("warmod.ui.menu_mirror.6") + gui + Msg.raw("warmod.ui.menu_mirror.7")), false);
       return 1;
    }
 
@@ -347,12 +348,12 @@ public final class MenuMirror {
 
       boolean company = kind == com.warmod.domain.Organization.Kind.COMPANY;
       com.warmod.menu.DemoMenu.open(player, kind, asMember);
-      ctx.getSource().sendSuccess(() -> Component.literal("§aMenú de ejemplo de " + (company ? "compañía" : "nación")
-         + (asMember ? ", como miembro de rango bajo" : ", como líder")
-         + "§a. Lo que cambies se queda en el ejemplo, y lo que saldría de él no hace nada."), false);
+      ctx.getSource().sendSuccess(() -> Component.literal(Msg.raw("warmod.ui.menu_mirror.8") + (company ? Msg.raw("warmod.ui.menu_mirror.9") : Msg.raw("warmod.ui.menu_mirror.10"))
+         + (asMember ? Msg.raw("warmod.ui.menu_mirror.11") : Msg.raw("warmod.ui.menu_mirror.12"))
+         + Msg.raw("warmod.ui.menu_mirror.13")), false);
       String book = com.warmod.menu.CompanyBook.KEY_PREFIX + "*";
       if (company && guiFor(player, com.warmod.menu.CompanyBook.KEY_PREFIX + "campamento").isEmpty()) {
-         ctx.getSource().sendSuccess(() -> Component.literal("§7Para verlo como libro: §f/pantalla probar company_menu " + book), false);
+         ctx.getSource().sendSuccess(() -> Component.literal(Msg.raw("warmod.ui.menu_mirror.14") + book), false);
       }
 
       return 1;
@@ -362,12 +363,12 @@ public final class MenuMirror {
    private static AbstractContainerMenu mirrored(CommandContext<CommandSourceStack> ctx) {
       ServerPlayer player = ctx.getSource().getPlayer();
       if (player == null || player.containerMenu == player.inventoryMenu) {
-         ctx.getSource().sendFailure(Component.literal("No tienes ningún menú abierto."));
+         ctx.getSource().sendFailure(Component.literal(Msg.raw("warmod.ui.menu_mirror.15")));
          return null;
       }
 
       if (guiFor(player, MenuKeys.of(player.containerMenu)).isEmpty()) {
-         ctx.getSource().sendFailure(Component.literal("Este menú no tiene pantalla de FancyMenu."));
+         ctx.getSource().sendFailure(Component.literal(Msg.raw("warmod.ui.menu_mirror.16")));
          return null;
       }
 
@@ -382,7 +383,7 @@ public final class MenuMirror {
 
       int slot = IntegerArgumentType.getInteger(ctx, "casilla");
       if (slot >= menu.slots.size()) {
-         ctx.getSource().sendFailure(Component.literal("Ese menú no tiene la casilla " + slot + "."));
+         ctx.getSource().sendFailure(Component.literal(Msg.raw("warmod.ui.menu_mirror.17") + slot + "."));
          return 0;
       }
 
@@ -441,7 +442,7 @@ public final class MenuMirror {
          menu.broadcastChanges();
          return 1;
       } catch (NoSuchMethodException e) {
-         ctx.getSource().sendFailure(Component.literal("Este menú no tiene campo de texto."));
+         ctx.getSource().sendFailure(Component.literal(Msg.raw("warmod.ui.menu_mirror.18")));
          return 0;
       } catch (ReflectiveOperationException | RuntimeException e) {
          WarMod.LOGGER.error("FancyMenu: {} no pudo recibir el texto", menu.getClass().getName(), e);

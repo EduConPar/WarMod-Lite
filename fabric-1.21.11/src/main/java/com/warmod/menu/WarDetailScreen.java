@@ -57,20 +57,20 @@ public class WarDetailScreen implements WarScreen {
       boolean ongoing = record.endedAt == 0L;
 
       menu.container().setItem(4, Icons.of(Items.WRITTEN_BOOK, (ongoing ? "§c" : "§6") + record.name,
-         ongoing ? "§c▶ En curso" : "§8Terminada",
-         "§7Empezó: §f" + WarChronicle.formatWhen(record.startedAtServerDate, record.startedAt),
-         ongoing ? "§8—" : "§7Acabó: §f" + WarChronicle.formatWhen(record.endedAtServerDate, record.endedAt),
+         ongoing ? Msg.raw("warmod.ui.war_detail.1") : Msg.raw("warmod.ui.war_detail.2"),
+         Msg.raw("warmod.ui.war_detail.3") + WarChronicle.formatWhen(record.startedAtServerDate, record.startedAt),
+         ongoing ? "§8—" : Msg.raw("warmod.ui.war_detail.4") + WarChronicle.formatWhen(record.endedAtServerDate, record.endedAt),
          "",
-         record.winner != null && !record.winner.isBlank() ? "§6Venció: §f" + record.winner : "§8Sin vencedor declarado",
-         "§7" + record.totalDeaths + " muertos en total"));
+         record.winner != null && !record.winner.isBlank() ? Msg.raw("warmod.ui.war_detail.5") + record.winner : Msg.raw("warmod.ui.war_detail.6"),
+         "§7" + record.totalDeaths + Msg.raw("warmod.ui.war_detail.7")));
 
       menu.container().setItem(ATTACKER, side(menu, registries, record.attackerId, record.attackerName, true, record));
       menu.container().setItem(DEFENDER, side(menu, registries, record.defenderId, record.defenderName, false, record));
-      menu.container().setItem(VERSUS, Icons.of(Items.IRON_SWORD, "§7contra",
-         record.independence ? "§6Guerra de independencia" : "§8Guerra entre naciones",
-         record.independence ? "§7Una colonia contra su capital" : ""));
+      menu.container().setItem(VERSUS, Icons.of(Items.IRON_SWORD, Msg.raw("warmod.ui.war_detail.8"),
+         record.independence ? Msg.raw("warmod.ui.war_detail.9") : Msg.raw("warmod.ui.war_detail.10"),
+         record.independence ? Msg.raw("warmod.ui.war_detail.11") : ""));
 
-      menu.container().setItem(CASUS, Icons.titled(Items.PAPER, "§eCasus belli", casusLore(record)));
+      menu.container().setItem(CASUS, Icons.titled(Items.PAPER, Msg.raw("warmod.ui.war_detail.12"), casusLore(record)));
 
       menu.container().setItem(BATTLES, battlesIcon(record));
       menu.container().setItem(EVENTS, eventsIcon(record));
@@ -80,50 +80,50 @@ public class WarDetailScreen implements WarScreen {
 
    private static ItemStack battlesIcon(WarRecord record) {
       List<String> lore = new ArrayList<>();
-      lore.add("§7" + record.battles.size() + (record.battles.size() == 1 ? " batalla" : " batallas"));
-      lore.add("§c" + record.totalDeaths + " muertos en total");
+      lore.add("§7" + record.battles.size() + (record.battles.size() == 1 ? Msg.raw("warmod.ui.war_detail.13") : Msg.raw("warmod.ui.war_detail.14")));
+      lore.add("§c" + record.totalDeaths + Msg.raw("warmod.ui.war_detail.7"));
       if (!record.battles.isEmpty()) {
          WarRecord.BattleRecord worst = record.battles.stream()
             .max(java.util.Comparator.comparingInt(WarBattlesScreen::intensity))
             .orElse(null);
          if (worst != null) {
             lore.add("");
-            lore.add("§7La peor: §f" + (worst.name == null || worst.name.isBlank() ? "sin nombre" : worst.name));
+            lore.add(Msg.raw("warmod.ui.war_detail.15") + (worst.name == null || worst.name.isBlank() ? Msg.raw("warmod.ui.war_detail.16") : worst.name));
          }
       }
 
       lore.add("");
-      lore.add(record.battles.isEmpty() ? "§8Todavía no se ha peleado ninguna" : "§eClic para verlas una a una");
-      return Icons.titled(Items.NETHERITE_SWORD, "§cBatallas", lore);
+      lore.add(record.battles.isEmpty() ? Msg.raw("warmod.ui.war_detail.17") : Msg.raw("warmod.ui.war_detail.18"));
+      return Icons.titled(Items.NETHERITE_SWORD, Msg.raw("warmod.ui.war_detail.19"), lore);
    }
 
    private static ItemStack eventsIcon(WarRecord record) {
       List<String> lore = new ArrayList<>();
-      lore.add("§7" + record.events.size() + " sucesos anotados");
-      lore.add("§7más las " + record.battles.size() + " batallas, en su día");
+      lore.add("§7" + record.events.size() + Msg.raw("warmod.ui.war_detail.20"));
+      lore.add(Msg.raw("warmod.ui.war_detail.21") + record.battles.size() + Msg.raw("warmod.ui.war_detail.22"));
       lore.add("");
       lore.add(record.events.isEmpty() && record.battles.isEmpty()
-         ? "§8No se anotó nada"
-         : "§eClic para leerlo día a día");
-      return Icons.titled(Items.BOOKSHELF, "§bLo que pasó", lore);
+         ? Msg.raw("warmod.ui.war_detail.23")
+         : Msg.raw("warmod.ui.war_detail.24"));
+      return Icons.titled(Items.BOOKSHELF, Msg.raw("warmod.ui.war_detail.25"), lore);
    }
 
    private static ItemStack side(WarMenu menu, RegistryAccess registries, String id, String name, boolean attacker, WarRecord record) {
       Zone zone = id == null ? null : menu.state().zone(id).orElse(null);
       List<String> lore = new ArrayList<>();
-      lore.add(attacker ? "§cAtacante" : "§aDefensor");
-      lore.add(attacker ? "§7Declaró la guerra" : "§7Se defendió");
+      lore.add(attacker ? Msg.raw("warmod.ui.war_detail.26") : Msg.raw("warmod.ui.war_detail.27"));
+      lore.add(attacker ? Msg.raw("warmod.ui.war_detail.28") : Msg.raw("warmod.ui.war_detail.29"));
       if (zone == null) {
          lore.add("");
-         lore.add("§8Esta nación ya no existe");
+         lore.add(Msg.raw("warmod.ui.war_detail.30"));
       } else {
          lore.add("");
-         lore.add("§7" + zone.chunks.size() + " chunks · " + zone.members.size() + " miembros");
+         lore.add("§7" + zone.chunks.size() + Msg.raw("warmod.ui.war_detail.31") + zone.members.size() + Msg.raw("warmod.ui.war_detail.32"));
       }
 
       if (!record.participants.isEmpty()) {
          lore.add("");
-         lore.add("§8Participaron: " + String.join(", ", record.participants));
+         lore.add(Msg.raw("warmod.ui.war_detail.33") + String.join(", ", record.participants));
       }
 
       String title = (attacker ? "§c" : "§a") + (name == null ? "?" : name);
@@ -135,11 +135,11 @@ public class WarDetailScreen implements WarScreen {
    private static List<String> casusLore(WarRecord record) {
       List<String> lore = new ArrayList<>();
       if (record.casusBelli == null || record.casusBelli.isBlank()) {
-         lore.add("§8No se anotó ninguno");
+         lore.add(Msg.raw("warmod.ui.war_detail.34"));
          return lore;
       }
 
-      lore.add("§7El motivo con el que se declaró:");
+      lore.add(Msg.raw("warmod.ui.war_detail.35"));
       lore.add("");
       // El motivo lo escribe quien declara y puede ser largo: se parte para que quepa en el tooltip.
       for (String piece : wrap(record.casusBelli, 42)) {
@@ -156,20 +156,20 @@ public class WarDetailScreen implements WarScreen {
    private static ItemStack bookIcon(WarRecord record) {
       if (record.book != null) {
          return Icons.of(Items.WRITTEN_BOOK, "§6« " + record.book.title + " »",
-            "§7Escrita por §f" + record.book.author,
-            "§7" + record.book.pages.size() + " páginas",
+            Msg.raw("warmod.ui.war_detail.36") + record.book.author,
+            "§7" + record.book.pages.size() + Msg.raw("warmod.ui.war_detail.37"),
             "",
-            "§eClic para llevarte una copia");
+            Msg.raw("warmod.ui.war_detail.38"));
       }
 
-      return Icons.of(Items.WRITABLE_BOOK, "§7Sin crónica escrita",
-         "§7Nadie ha escrito todavía la historia",
-         "§7de esta guerra.",
+      return Icons.of(Items.WRITABLE_BOOK, Msg.raw("warmod.ui.war_detail.39"),
+         Msg.raw("warmod.ui.war_detail.40"),
+         Msg.raw("warmod.ui.war_detail.41"),
          "",
-         "§eClic para llevarte una plantilla",
-         "§7con el resumen ya volcado. Escríbela",
-         "§7y pídele a un administrador que la suba",
-         "§8con /war history " + record.warId + " upload");
+         Msg.raw("warmod.ui.war_detail.42"),
+         Msg.raw("warmod.ui.war_detail.43"),
+         Msg.raw("warmod.ui.war_detail.44"),
+         Msg.raw("warmod.ui.war_detail.45") + record.warId + Msg.raw("warmod.ui.war_detail.46"));
    }
 
    /** Parte un texto largo por palabras, para que quepa en las líneas del tooltip. */

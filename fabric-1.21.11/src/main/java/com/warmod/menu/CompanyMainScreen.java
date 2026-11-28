@@ -1,5 +1,6 @@
 package com.warmod.menu;
 
+import com.warmod.i18n.Msg;
 import com.warmod.domain.Company;
 import com.warmod.domain.Organization;
 import com.warmod.domain.Permission;
@@ -40,24 +41,24 @@ public class CompanyMainScreen implements MenuScreen {
       menu.container().setItem(INFO, infoIcon(menu, company));
 
       menu.container()
-         .setItem(NEXUS, Icons.of(Items.LODESTONE, "§6Campamento",
-            company.nexus != null ? "§7Nexo en §f" + com.warmod.company.CompanyService.coords(company.nexus) : "§cSin nexo plantado",
-            "§7Plantar, retirar o asentarse como nación",
-            "", "§eClic para verlo"));
+         .setItem(NEXUS, Icons.of(Items.LODESTONE, Msg.raw("warmod.ui.company_main.1"),
+            company.nexus != null ? Msg.raw("warmod.ui.company_main.2") + com.warmod.company.CompanyService.coords(company.nexus) : Msg.raw("warmod.ui.company_main.3"),
+            Msg.raw("warmod.ui.company_main.4"),
+            "", Msg.raw("warmod.ui.company_main.5")));
 
       if (Protection.hasPermission(state, company, menu.player().getUUID(), Permission.MEMBERS_VIEW)) {
          menu.container()
-            .setItem(MEMBERS, Icons.of(Items.PLAYER_HEAD, "§dMercenarios y roles",
-               "§7" + company.everyone().size() + " personas · " + company.roles.size() + " roles",
-               "§7Quién es quién y qué puede hacer cada uno",
-               "", "§eClic para verlos"));
+            .setItem(MEMBERS, Icons.of(Items.PLAYER_HEAD, Msg.raw("warmod.ui.company_main.6"),
+               "§7" + company.everyone().size() + Msg.raw("warmod.ui.company_main.7") + company.roles.size() + Msg.raw("warmod.ui.company_main.8"),
+               Msg.raw("warmod.ui.company_main.9"),
+               "", Msg.raw("warmod.ui.company_main.10")));
       }
 
       if (Protection.hasPermission(state, company, menu.player().getUUID(), Permission.CUSTOMIZE)) {
          menu.container()
-            .setItem(CUSTOMIZE, Icons.of(Items.PAINTING, "§5Personalización",
-               "§7Nombre y estandarte",
-               "", "§eClic para cambiarlos"));
+            .setItem(CUSTOMIZE, Icons.of(Items.PAINTING, Msg.raw("warmod.ui.company_main.11"),
+               Msg.raw("warmod.ui.company_main.12"),
+               "", Msg.raw("warmod.ui.company_main.13")));
       }
 
       if (Protection.hasPermission(state, company, menu.player().getUUID(), com.warmod.domain.CompanyPermission.MAIL.id())) {
@@ -73,9 +74,9 @@ public class CompanyMainScreen implements MenuScreen {
 
    private static ItemStack infoIcon(NationMenu menu, Company company) {
       List<String> lore = new ArrayList<>();
-      lore.add("§8Compañía de mercenarios · " + company.id);
+      lore.add(Msg.raw("warmod.ui.company_main.14") + company.id);
       lore.add("");
-      lore.add("§7Líderes: §f" + company.leaders.size() + "  §7Miembros: §f" + company.members.size());
+      lore.add(Msg.raw("warmod.ui.company_main.15") + company.leaders.size() + Msg.raw("warmod.ui.company_main.16") + company.members.size());
       return Icons.banner(company.banner, menu.player().level().registryAccess(), "§f" + company.displayName, lore);
    }
 

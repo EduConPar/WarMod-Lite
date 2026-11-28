@@ -42,18 +42,18 @@ public class MembersScreen implements MenuScreen {
       MinecraftServer server = menu.player().level().getServer();
       boolean canManage = Protection.hasPermission(menu.state(), org, menu.player().getUUID(), Permission.MEMBERS_MANAGE);
 
-      menu.container().setItem(4, Icons.of(Items.PLAYER_HEAD, "§bGente de " + org.displayName(),
-         "§7" + (org.leaders().size() + org.members().size()) + " en total",
-         "§7" + org.leaders().size() + " con el rol de líder",
+      menu.container().setItem(4, Icons.of(Items.PLAYER_HEAD, Msg.raw("warmod.ui.members.1") + org.displayName(),
+         "§7" + (org.leaders().size() + org.members().size()) + Msg.raw("warmod.ui.members.2"),
+         "§7" + org.leaders().size() + Msg.raw("warmod.ui.members.3"),
          "",
-         canManage ? "§eClic para cambiarle el rol a alguien" : "§8Solo puedes mirar",
-         canManage ? "§cClic derecho para expulsarlo" : ""));
+         canManage ? Msg.raw("warmod.ui.members.4") : Msg.raw("warmod.ui.members.5"),
+         canManage ? Msg.raw("warmod.ui.members.6") : ""));
 
       if (Protection.hasPermission(menu.state(), org, menu.player().getUUID(), Permission.ROLES)) {
-         menu.container().setItem(ROLES, Icons.of(Items.WRITABLE_BOOK, "§dRoles",
-            "§7Crear roles, repartir permisos",
-            "§7y ordenar la jerarquía",
-            "", "§eClic para abrirlos"));
+         menu.container().setItem(ROLES, Icons.of(Items.WRITABLE_BOOK, Msg.raw("warmod.ui.members.7"),
+            Msg.raw("warmod.ui.members.8"),
+            Msg.raw("warmod.ui.members.9"),
+            "", Msg.raw("warmod.ui.members.10")));
       }
 
       List<ItemStack> cards = new ArrayList<>();
@@ -81,16 +81,16 @@ public class MembersScreen implements MenuScreen {
       NationRole role = org.roleOf(id);
       boolean online = server != null && server.getPlayerList().getPlayer(id) != null;
       List<String> lore = new ArrayList<>();
-      lore.add("§7Rol: " + role.coloured());
-      lore.add(online ? "§aConectado" : "§8Desconectado");
+      lore.add(Msg.raw("warmod.ui.members.11") + role.coloured());
+      lore.add(online ? Msg.raw("warmod.ui.members.12") : Msg.raw("warmod.ui.members.13"));
       lore.add("");
       if (!canManage) {
-         lore.add("§8No puedes cambiarle nada");
+         lore.add(Msg.raw("warmod.ui.members.14"));
       } else if (!this.outranks(menu, org, id)) {
-         lore.add("§8Su rol no está por debajo del tuyo");
+         lore.add(Msg.raw("warmod.ui.members.15"));
       } else {
-         lore.add("§eClic para cambiarle el rol");
-         lore.add("§cClic derecho para expulsarlo");
+         lore.add(Msg.raw("warmod.ui.members.16"));
+         lore.add(Msg.raw("warmod.ui.members.6"));
       }
 
       cards.add(Icons.playerHead(id, PlayerNames.chatName(server, id), lore));

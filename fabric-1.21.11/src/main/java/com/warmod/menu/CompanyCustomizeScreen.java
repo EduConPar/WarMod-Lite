@@ -40,33 +40,33 @@ public class CompanyCustomizeScreen implements MenuScreen {
       }
 
       menu.container().setItem(NAME, Icons.of(Items.NAME_TAG, "§f" + company.displayName,
-         "§7El nombre de la compañía",
-         "", "§eClic para cambiarlo"));
-      menu.container().setItem(FILL_ROW - 1, Icons.of(Items.PAINTING, "§dColor de relleno",
-         "§7El de su nombre en el libro y el de",
-         "§7sus miembros en el correo",
-         "§7Ahora: §f" + CustomizeScreen.hex(company.fillColor)));
-      menu.container().setItem(BORDER_ROW - 1, Icons.of(Items.ITEM_FRAME, "§dColor del borde",
-         "§7El contorno de su nombre en el libro",
-         "§7Ahora: §f" + CustomizeScreen.hex(company.color)));
-      menu.container().setItem(FILL_HEX, Icons.of(Items.WRITABLE_BOOK, "§dRelleno exacto",
-         "§7Escribe el hexadecimal, sin la almohadilla",
-         "§7Ahora: §f" + CustomizeScreen.hex(company.fillColor),
-         "", "§eClic para escribirlo"));
-      menu.container().setItem(BORDER_HEX, Icons.of(Items.WRITABLE_BOOK, "§dBorde exacto",
-         "§7Escribe el hexadecimal, sin la almohadilla",
-         "§7Ahora: §f" + CustomizeScreen.hex(company.color),
-         "", "§eClic para escribirlo"));
+         Msg.raw("warmod.ui.company_customize.1"),
+         "", Msg.raw("warmod.ui.company_customize.2")));
+      menu.container().setItem(FILL_ROW - 1, Icons.of(Items.PAINTING, Msg.raw("warmod.ui.company_customize.3"),
+         Msg.raw("warmod.ui.company_customize.4"),
+         Msg.raw("warmod.ui.company_customize.5"),
+         Msg.raw("warmod.ui.company_customize.6") + CustomizeScreen.hex(company.fillColor)));
+      menu.container().setItem(BORDER_ROW - 1, Icons.of(Items.ITEM_FRAME, Msg.raw("warmod.ui.company_customize.7"),
+         Msg.raw("warmod.ui.company_customize.8"),
+         Msg.raw("warmod.ui.company_customize.6") + CustomizeScreen.hex(company.color)));
+      menu.container().setItem(FILL_HEX, Icons.of(Items.WRITABLE_BOOK, Msg.raw("warmod.ui.company_customize.9"),
+         Msg.raw("warmod.ui.company_customize.10"),
+         Msg.raw("warmod.ui.company_customize.6") + CustomizeScreen.hex(company.fillColor),
+         "", Msg.raw("warmod.ui.company_customize.11")));
+      menu.container().setItem(BORDER_HEX, Icons.of(Items.WRITABLE_BOOK, Msg.raw("warmod.ui.company_customize.12"),
+         Msg.raw("warmod.ui.company_customize.10"),
+         Msg.raw("warmod.ui.company_customize.6") + CustomizeScreen.hex(company.color),
+         "", Msg.raw("warmod.ui.company_customize.11")));
       for (int i = 0; i < CustomizeScreen.PALETTE.length && i < 16; i++) {
          menu.container().setItem(FILL_ROW + i % 8 + (i / 8) * 9, CustomizeScreen.wool(CustomizeScreen.PALETTE[i], "relleno"));
          menu.container().setItem(BORDER_ROW + i % 8 + (i / 8) * 9, CustomizeScreen.wool(CustomizeScreen.PALETTE[i], "borde"));
       }
 
-      menu.container().setItem(BANNER, Icons.banner(company.banner, menu.player().level().registryAccess(), "§6Estandarte",
-         List.of(company.banner == null ? "§7Sin estandarte" : "§7Estandarte fijado",
+      menu.container().setItem(BANNER, Icons.banner(company.banner, menu.player().level().registryAccess(), Msg.raw("warmod.ui.company_customize.13"),
+         List.of(company.banner == null ? Msg.raw("warmod.ui.company_customize.14") : Msg.raw("warmod.ui.company_customize.15"),
             "",
-            "§eClic con un estandarte en la mano",
-            "§7Clic derecho para quitarlo")));
+            Msg.raw("warmod.ui.company_customize.16"),
+            Msg.raw("warmod.ui.company_customize.17"))));
       menu.container().setItem(BACK, Icons.back());
    }
 
@@ -89,7 +89,7 @@ public class CompanyCustomizeScreen implements MenuScreen {
          var state = menu.state();
          var painter = menu.painter();
          Runnable back = () -> NationMenu.open(state, painter, player, company, new CompanyCustomizeScreen());
-         TextPrompt.open(player, "Nombre de la compañía", company.displayName, List.of("§7Escribe el nombre nuevo"), name -> {
+         TextPrompt.open(player, Msg.raw("warmod.ui.company_customize.18"), company.displayName, List.of(Msg.raw("warmod.ui.company_customize.19")), name -> {
             CompanyBook.Result result = state.companies().rename(company, name);
             if (result == CompanyBook.Result.OK) {
                player.sendSystemMessage(Msg.ok("warmod.company.renamed", name.trim()));
@@ -107,8 +107,8 @@ public class CompanyCustomizeScreen implements MenuScreen {
          var state = menu.state();
          var painter = menu.painter();
          Runnable back = () -> NationMenu.open(state, painter, player, company, new CompanyCustomizeScreen());
-         TextPrompt.open(player, fill ? "Color de relleno" : "Color del borde", CustomizeScreen.hexDigits(fill ? company.fillColor : company.color),
-            List.of("§7Seis dígitos hexadecimales", "§7por ejemplo FF8800"), text -> {
+         TextPrompt.open(player, fill ? Msg.raw("warmod.ui.company_customize.20") : Msg.raw("warmod.ui.company_customize.21"), CustomizeScreen.hexDigits(fill ? company.fillColor : company.color),
+            List.of(Msg.raw("warmod.ui.company_customize.22"), Msg.raw("warmod.ui.company_customize.23")), text -> {
                java.util.OptionalInt parsed = com.warmod.dynmap.ColorUtil.parse(text);
                if (parsed.isEmpty()) {
                   player.sendSystemMessage(Msg.err("warmod.err.bad_color", text));

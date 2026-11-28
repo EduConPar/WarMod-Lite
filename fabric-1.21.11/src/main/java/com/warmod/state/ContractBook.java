@@ -1,5 +1,6 @@
 package com.warmod.state;
 
+import com.warmod.i18n.Msg;
 import com.warmod.domain.Contract;
 import com.warmod.domain.ItemAmount;
 import com.warmod.domain.Ledger;
@@ -284,7 +285,7 @@ public final class ContractBook {
          return Outcome.NOT_HELD;
       }
 
-      this.close(contract, Contract.Status.CANCELLED, now, "pago cancelado");
+      this.close(contract, Contract.Status.CANCELLED, now, Msg.raw("warmod.ui.contract_book.1"));
       this.refundNation(contract);
       this.state.markChanged();
       return Outcome.OK;
@@ -331,7 +332,7 @@ public final class ContractBook {
          return Charge.IN_GRACE;
       }
 
-      this.terminate(contract, now, "sin fondos");
+      this.terminate(contract, now, Msg.raw("warmod.ui.contract_book.2"));
       return Charge.ENDED_UNPAID;
    }
 
@@ -345,7 +346,7 @@ public final class ContractBook {
          if (contract.bindsBattle() && warId.equals(contract.terms().warId) && nationFought.test(contract)) {
             contract.battleServed = true;
             if (contract.terms().payment == Contract.Payment.UPFRONT) {
-               this.close(contract, Contract.Status.COMPLETED, now, "batalla librada");
+               this.close(contract, Contract.Status.COMPLETED, now, Msg.raw("warmod.ui.contract_book.3"));
             }
 
             served.add(contract);
@@ -366,7 +367,7 @@ public final class ContractBook {
          if (contract.bindsBattle() && !warExists.test(contract.terms().warId)) {
             contract.battleServed = true;
             if (contract.terms().payment == Contract.Payment.UPFRONT) {
-               this.close(contract, Contract.Status.COMPLETED, now, "guerra terminada");
+               this.close(contract, Contract.Status.COMPLETED, now, Msg.raw("warmod.ui.contract_book.4"));
             }
 
             closed.add(contract);
@@ -404,7 +405,7 @@ public final class ContractBook {
             this.addToTray(companyKey(contract.companyId), left);
          }
 
-         this.close(contract, Contract.Status.ENDED, now, nation ? "compañía disuelta" : "nación disuelta");
+         this.close(contract, Contract.Status.ENDED, now, nation ? Msg.raw("warmod.ui.contract_book.5") : Msg.raw("warmod.ui.contract_book.6"));
          closed.add(contract);
       }
 

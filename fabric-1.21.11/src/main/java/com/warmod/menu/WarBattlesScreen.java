@@ -1,5 +1,6 @@
 package com.warmod.menu;
 
+import com.warmod.i18n.Msg;
 import com.warmod.domain.WarRecord;
 import com.warmod.war.WarChronicle;
 import java.util.ArrayList;
@@ -30,7 +31,7 @@ public class WarBattlesScreen implements WarScreen {
       Items.WOODEN_SWORD, Items.STONE_SWORD, Items.IRON_SWORD, Items.DIAMOND_SWORD, Items.NETHERITE_SWORD
    };
    private static final String[] GRADES = {
-      "§7Escaramuza", "§fRefriega", "§eBatalla dura", "§6Carnicería", "§4Masacre"
+      Msg.raw("warmod.ui.war_battles.1"), Msg.raw("warmod.ui.war_battles.2"), Msg.raw("warmod.ui.war_battles.3"), Msg.raw("warmod.ui.war_battles.4"), Msg.raw("warmod.ui.war_battles.5")
    };
 
    private final String warId;
@@ -87,12 +88,12 @@ public class WarBattlesScreen implements WarScreen {
       int pages = Math.max(1, (battles.size() + PER_PAGE - 1) / PER_PAGE);
       this.page = Math.max(0, Math.min(this.page, pages - 1));
 
-      menu.container().setItem(4, Icons.of(Items.NETHERITE_SWORD, "§cBatallas de " + record.name,
-         "§7" + record.battles.size() + " batallas",
-         "§7" + record.totalDeaths + " muertos en total",
+      menu.container().setItem(4, Icons.of(Items.NETHERITE_SWORD, Msg.raw("warmod.ui.war_battles.6") + record.name,
+         "§7" + record.battles.size() + Msg.raw("warmod.ui.war_battles.7"),
+         "§7" + record.totalDeaths + Msg.raw("warmod.ui.war_battles.8"),
          "",
-         "§8La espada marca lo encarnizada que fue,",
-         "§8por muertos y hora de pelea."));
+         Msg.raw("warmod.ui.war_battles.9"),
+         Msg.raw("warmod.ui.war_battles.10")));
 
       int from = this.page * PER_PAGE;
       for (int i = from; i < battles.size() && i - from < PER_PAGE; i++) {
@@ -101,16 +102,16 @@ public class WarBattlesScreen implements WarScreen {
       }
 
       if (battles.isEmpty()) {
-         menu.container().setItem(22, Icons.of(Items.BARRIER, "§7Todavía no se ha peleado ninguna batalla"));
+         menu.container().setItem(22, Icons.of(Items.BARRIER, Msg.raw("warmod.ui.war_battles.11")));
       }
 
       if (pages > 1) {
          if (this.page > 0) {
-            menu.container().setItem(PREV, Icons.of(Items.ARROW, "§7← Página " + this.page));
+            menu.container().setItem(PREV, Icons.of(Items.ARROW, Msg.raw("warmod.ui.war_battles.12") + this.page));
          }
 
          if (this.page < pages - 1) {
-            menu.container().setItem(NEXT, Icons.of(Items.ARROW, "§7Página " + (this.page + 2) + " →"));
+            menu.container().setItem(NEXT, Icons.of(Items.ARROW, Msg.raw("warmod.ui.war_battles.13") + (this.page + 2) + " →"));
          }
       }
 
@@ -124,21 +125,21 @@ public class WarBattlesScreen implements WarScreen {
    private static ItemStack icon(WarRecord.BattleRecord battle, int number) {
       int grade = intensity(battle);
       long minutes = Math.max(1L, battle.durationMillis / 60000L);
-      String name = battle.name != null && !battle.name.isBlank() ? battle.name : "Batalla " + number;
+      String name = battle.name != null && !battle.name.isBlank() ? battle.name : Msg.raw("warmod.ui.war_battles.14") + number;
 
       List<String> lore = new ArrayList<>();
       lore.add(GRADES[grade]);
       lore.add("§7" + WarChronicle.formatWhen(battle.foughtAtServerDate, battle.foughtAt));
       lore.add("");
-      lore.add("§c" + battle.deaths + " muertos §8(" + Math.round(battle.deathsPerHour()) + " por hora)");
-      lore.add("§7Duró §f" + minutes + " §7de " + battle.plannedMinutes() + " min");
+      lore.add("§c" + battle.deaths + Msg.raw("warmod.ui.war_battles.15") + Math.round(battle.deathsPerHour()) + Msg.raw("warmod.ui.war_battles.16"));
+      lore.add(Msg.raw("warmod.ui.war_battles.17") + minutes + Msg.raw("warmod.ui.war_battles.18") + battle.plannedMinutes() + " min");
       if (battle.forCapital) {
-         lore.add("§6Se peleaba una capital");
+         lore.add(Msg.raw("warmod.ui.war_battles.19"));
       }
 
       if (!battle.highlights.isEmpty()) {
          lore.add("");
-         lore.add("§bLo que se decidió aquí:");
+         lore.add(Msg.raw("warmod.ui.war_battles.20"));
          for (String h : battle.highlights) {
             lore.add("§7• " + h);
          }

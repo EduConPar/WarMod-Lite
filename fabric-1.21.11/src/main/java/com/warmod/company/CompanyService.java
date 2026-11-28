@@ -120,7 +120,7 @@ public final class CompanyService {
          return (h / 24) + " d " + (h % 24) + " h";
       }
 
-      return h > 0 ? h + " h " + m + " min" : m + " min";
+      return h > 0 ? h + " h " + m + Msg.raw("x.1") : m + Msg.raw("x.1");
    }
 
    private boolean can(Company company, UUID player, CompanyPermission permission) {

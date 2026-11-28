@@ -1,5 +1,6 @@
 package com.warmod.client.fancymenu;
 
+import com.warmod.i18n.Msg;
 import de.keksuccino.fancymenu.customization.element.AbstractElement;
 import de.keksuccino.fancymenu.customization.element.ElementBuilder;
 import de.keksuccino.fancymenu.customization.element.SerializedElement;
@@ -45,15 +46,15 @@ public class MenuSlotColorBuilder extends ElementBuilder<MenuSlotColorElement, M
 
    @Override
    public Component getDisplayName(AbstractElement element) {
-      return Component.literal("Color de casilla" + (element instanceof MenuSlotColorElement color ? " " + color.slot : ""));
+      return Component.literal(Msg.raw("warmod.ui.fm_slot_color.1") + (element instanceof MenuSlotColorElement color ? " " + color.slot : ""));
    }
 
    @Override
    public Component[] getDescription(AbstractElement element) {
       return new Component[]{
-         Component.literal("Un cuadro del color del nombre del objeto"),
-         Component.literal("de una casilla: la muestra de un color."),
-         Component.literal("La casilla es «menu_slot» en el layout (warMod).")
+         Component.literal(Msg.raw("warmod.ui.fm_slot_color.2")),
+         Component.literal(Msg.raw("warmod.ui.fm_slot_color.3")),
+         Component.literal(Msg.raw("warmod.ui.fm_slot_color.4"))
       };
    }
 }

@@ -24,7 +24,7 @@ public final class ZonePopup {
       );
       html.append("<td style=\"vertical-align:top;font-family:Monocraft,monospace;padding:2px\">");
       if (zone.isAbandoned()) {
-         html.append("<div style=\"font-size:11px;color:#555555\">").append(escape("[ABANDONADO]")).append("</div>");
+         html.append("<div style=\"font-size:11px;color:#555555\">").append(escape(Msg.raw("warmod.ui.zone_popup.1"))).append("</div>");
       } else if (zone.isColony()) {
          String capital = state.zone(zone.parentZoneId).map(z -> z.displayName).orElse(zone.parentZoneId);
          html.append("<div style=\"font-size:11px;color:#555555\">").append(escape("[" + capital + "]")).append("</div>");

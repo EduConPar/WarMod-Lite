@@ -57,41 +57,41 @@ public class RoleEditScreen implements MenuScreen {
       }
 
       menu.container().setItem(ROLE, Icons.titled(Icons.roleItem(role), role.coloured(),
-         List.of("§8Posición " + (role.rank + 1) + " de " + org.roles().size(),
-            "§7" + role.permissions.size() + " permisos encendidos",
+         List.of(Msg.raw("warmod.ui.role_edit.1") + (role.rank + 1) + Msg.raw("warmod.ui.role_edit.2") + org.roles().size(),
+            "§7" + role.permissions.size() + Msg.raw("warmod.ui.role_edit.3"),
             "",
-            role.isBuiltin() ? "§8Es un rol de base: no se puede borrar" : "§7Rol propio de " + NationMenu.theNoun(org),
+            role.isBuiltin() ? Msg.raw("warmod.ui.role_edit.4") : Msg.raw("warmod.ui.role_edit.5") + NationMenu.theNoun(org),
             "",
-            "§eClic con un objeto en la mano para usarlo de icono",
-            "§7Clic derecho para dejar el de siempre")));
+            Msg.raw("warmod.ui.role_edit.6"),
+            Msg.raw("warmod.ui.role_edit.7"))));
 
-      menu.container().setItem(NAME, Icons.of(Items.NAME_TAG, "§fNombre",
-         "§7Ahora: " + role.coloured(),
-         "", "§eClic para cambiarlo"));
-      menu.container().setItem(COLOR, Icons.of(Items.CYAN_DYE, "§fColor",
-         "§7Ahora: §" + role.color + "el de este texto",
-         "", "§eClic para elegir otro"));
+      menu.container().setItem(NAME, Icons.of(Items.NAME_TAG, Msg.raw("warmod.ui.role_edit.8"),
+         Msg.raw("warmod.ui.role_edit.9") + role.coloured(),
+         "", Msg.raw("warmod.ui.role_edit.10")));
+      menu.container().setItem(COLOR, Icons.of(Items.CYAN_DYE, Msg.raw("warmod.ui.role_edit.11"),
+         Msg.raw("warmod.ui.role_edit.12") + role.color + Msg.raw("warmod.ui.role_edit.13"),
+         "", Msg.raw("warmod.ui.role_edit.14")));
 
-      menu.container().setItem(DESCRIPTION, Icons.of(Items.BOOK, "§fDescripción",
-         role.description == null ? "§8Sin descripción" : "§7" + role.description,
-         "", "§eClic para escribirla", "§7Clic derecho para quitarla"));
+      menu.container().setItem(DESCRIPTION, Icons.of(Items.BOOK, Msg.raw("warmod.ui.role_edit.15"),
+         role.description == null ? Msg.raw("warmod.ui.role_edit.16") : "§7" + role.description,
+         "", Msg.raw("warmod.ui.role_edit.17"), Msg.raw("warmod.ui.role_edit.18")));
 
       if (!role.isBuiltin()) {
-         menu.container().setItem(DELETE, Icons.minusHead("§cBorrar el rol",
-            List.of("§7Quien lo lleve pasa a Miembro.", "", "§cClic para borrarlo")));
+         menu.container().setItem(DELETE, Icons.minusHead(Msg.raw("warmod.ui.role_edit.19"),
+            List.of(Msg.raw("warmod.ui.role_edit.20"), "", Msg.raw("warmod.ui.role_edit.21"))));
       }
 
-      menu.container().setItem(EVERYDAY_LABEL, Icons.of(Items.WOODEN_PICKAXE, "§aDía a día",
-         "§7Lo que lleva cualquiera de " + NationMenu.theNoun(org),
-         "§7para poder vivir en ella."));
+      menu.container().setItem(EVERYDAY_LABEL, Icons.of(Items.WOODEN_PICKAXE, Msg.raw("warmod.ui.role_edit.22"),
+         Msg.raw("warmod.ui.role_edit.23") + NationMenu.theNoun(org),
+         Msg.raw("warmod.ui.role_edit.24")));
       List<? extends Permission> everyday = Permission.everyday(org.permissionCatalog());
       for (int i = 0; i < everyday.size(); i++) {
          menu.container().setItem(EVERYDAY_FIRST + i, toggle(role, everyday.get(i)));
       }
 
-      menu.container().setItem(ADMIN_LABEL, Icons.of(Items.NETHERITE_INGOT, "§6Administración",
-         "§7Lo que decide por los demás.",
-         "§7Se reparte con cuentagotas."));
+      menu.container().setItem(ADMIN_LABEL, Icons.of(Items.NETHERITE_INGOT, Msg.raw("warmod.ui.role_edit.25"),
+         Msg.raw("warmod.ui.role_edit.26"),
+         Msg.raw("warmod.ui.role_edit.27")));
       List<? extends Permission> admin = Permission.administration(org.permissionCatalog());
       for (int i = 0; i < admin.size(); i++) {
          menu.container().setItem(adminSlot(i), toggle(role, admin.get(i)));
@@ -107,8 +107,8 @@ public class RoleEditScreen implements MenuScreen {
    private static ItemStack toggle(NationRole role, Permission permission) {
       boolean on = role.has(permission);
       return Icons.of(on ? Items.LIME_DYE : Items.GRAY_DYE, (on ? "§a✔ " : "§8✘ ") + permission.label(),
-         on ? "§7Lo tiene" : "§8No lo tiene",
-         "", "§eClic para cambiarlo");
+         on ? Msg.raw("warmod.ui.role_edit.28") : Msg.raw("warmod.ui.role_edit.29"),
+         "", Msg.raw("warmod.ui.role_edit.10"));
    }
 
    @Override
@@ -154,8 +154,8 @@ public class RoleEditScreen implements MenuScreen {
          String origin = menu.originId();
          String id = this.roleId;
          Runnable back = () -> NationMenu.open(state, painter, player, org, new RoleEditScreen(id), origin);
-         TextPrompt.open(player, "Descripción del rol", role.description == null ? "" : role.description,
-            List.of("§7Para qué es el rol, en una frase"), text -> {
+         TextPrompt.open(player, Msg.raw("warmod.ui.role_edit.30"), role.description == null ? "" : role.description,
+            List.of(Msg.raw("warmod.ui.role_edit.31")), text -> {
                String trimmed = text.trim();
                NationRole current = org.roles().get(id);
                if (current != null) {
@@ -182,7 +182,7 @@ public class RoleEditScreen implements MenuScreen {
          String origin = menu.originId();
          String id = this.roleId;
          Runnable back = () -> NationMenu.open(state, painter, player, org, new RoleEditScreen(id), origin);
-         TextPrompt.open(player, "Nombre del rol", role.displayName, List.of("§7Escribe el nombre nuevo"), name -> {
+         TextPrompt.open(player, Msg.raw("warmod.ui.role_edit.32"), role.displayName, List.of(Msg.raw("warmod.ui.role_edit.33")), name -> {
             if (!state.renameRole(org, id, name)) {
                player.sendSystemMessage(Msg.err("warmod.nation.role.create.err", name.trim()));
             }

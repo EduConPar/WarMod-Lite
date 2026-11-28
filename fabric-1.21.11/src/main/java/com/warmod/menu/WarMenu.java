@@ -1,5 +1,6 @@
 package com.warmod.menu;
 
+import com.warmod.i18n.Msg;
 import com.warmod.state.WarState;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -35,7 +36,7 @@ public class WarMenu extends ChestMenu {
       player.openMenu(
          new SimpleMenuProvider(
             (id, inv, p) -> new WarMenu(id, inv, container, state, (ServerPlayer)p, screen),
-            Component.literal("Crónica de guerras")
+            Component.literal(Msg.raw("warmod.ui.war_menu.1"))
          )
       );
    }

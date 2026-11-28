@@ -1,5 +1,6 @@
 package com.warmod.menu;
 
+import com.warmod.i18n.Msg;
 import java.util.List;
 import java.util.function.Consumer;
 import net.minecraft.network.chat.Component;
@@ -65,8 +66,8 @@ public class TextPrompt extends AnvilMenu {
          .setItem(
             0,
             empty
-               ? Icons.of(Items.BARRIER, "§cEscribe algo primero")
-               : Icons.of(Items.WRITABLE_BOOK, "§a" + this.typed, "§7Clic para confirmar")
+               ? Icons.of(Items.BARRIER, Msg.raw("warmod.ui.text_prompt.1"))
+               : Icons.of(Items.WRITABLE_BOOK, "§a" + this.typed, Msg.raw("warmod.ui.text_prompt.2"))
          );
       this.broadcastChanges();
    }

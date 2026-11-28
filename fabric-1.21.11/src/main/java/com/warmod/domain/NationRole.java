@@ -1,5 +1,6 @@
 package com.warmod.domain;
 
+import com.warmod.i18n.Msg;
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
@@ -74,14 +75,14 @@ public class NationRole {
    public static NationRole leader(Collection<? extends Permission> catalog) {
       Set<String> all = new HashSet<>();
       catalog.forEach(p -> all.add(p.id()));
-      return new NationRole(LEADER_ID, "Líder", "c", 0, all);
+      return new NationRole(LEADER_ID, Msg.raw("warmod.ui.nation_role.1"), "c", 0, all);
    }
 
    /** El rol de base con los permisos que ese catálogo da por defecto. */
    public static NationRole member(Collection<? extends Permission> catalog) {
       Set<String> defaults = new HashSet<>();
       catalog.stream().filter(Permission::memberDefault).forEach(p -> defaults.add(p.id()));
-      return new NationRole(MEMBER_ID, "Miembro", "7", 1, defaults);
+      return new NationRole(MEMBER_ID, Msg.raw("warmod.ui.nation_role.2"), "7", 1, defaults);
    }
 
    /** Ni el líder ni el miembro se borran: la nación se quedaría sin quien mande o sin dónde entrar. */
@@ -97,7 +98,7 @@ public class NationRole {
    public static NationRole mercenary(int rank) {
       NationRole role = member(NationPermission.catalog());
       role.id = MERCENARY_ID;
-      role.displayName = "Mercenario";
+      role.displayName = Msg.raw("warmod.ui.nation_role.3");
       role.color = "6";
       role.rank = rank;
       role.icon = "minecraft:iron_sword";

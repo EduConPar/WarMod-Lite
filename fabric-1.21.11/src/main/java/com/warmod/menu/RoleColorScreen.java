@@ -1,5 +1,6 @@
 package com.warmod.menu;
 
+import com.warmod.i18n.Msg;
 import com.warmod.domain.Organization;
 import com.warmod.domain.Permission;
 import com.warmod.domain.NationRole;
@@ -51,8 +52,8 @@ public class RoleColorScreen implements MenuScreen {
    };
 
    private static final String[] NAMES = {
-      "Negro", "Azul oscuro", "Verde oscuro", "Turquesa", "Rojo oscuro", "Morado",
-      "Dorado", "Gris claro", "Gris", "Azul", "Verde", "Cian", "Rojo", "Rosa", "Amarillo", "Blanco"
+      Msg.raw("warmod.ui.role_color.1"), Msg.raw("warmod.ui.role_color.2"), Msg.raw("warmod.ui.role_color.3"), Msg.raw("warmod.ui.role_color.4"), Msg.raw("warmod.ui.role_color.5"), Msg.raw("warmod.ui.role_color.6"),
+      Msg.raw("warmod.ui.role_color.7"), Msg.raw("warmod.ui.role_color.8"), Msg.raw("warmod.ui.role_color.9"), Msg.raw("warmod.ui.role_color.10"), Msg.raw("warmod.ui.role_color.11"), Msg.raw("warmod.ui.role_color.12"), Msg.raw("warmod.ui.role_color.13"), Msg.raw("warmod.ui.role_color.14"), Msg.raw("warmod.ui.role_color.15"), Msg.raw("warmod.ui.role_color.16")
    };
 
    private final String roleId;
@@ -74,8 +75,8 @@ public class RoleColorScreen implements MenuScreen {
       }
 
       menu.container().setItem(4, Icons.titled(Icons.roleItem(role), role.coloured(),
-         List.of("§7El color con el que se lee el rol", "§7en el menú y en los avisos.",
-            "", "§eClic en una lana para usarla")));
+         List.of(Msg.raw("warmod.ui.role_color2.1"), Msg.raw("warmod.ui.role_color2.2"),
+            "", Msg.raw("warmod.ui.role_color2.3"))));
 
       for (int i = 0; i < NationRole.COLORS.size(); i++) {
          String code = NationRole.COLORS.get(i);
@@ -84,7 +85,7 @@ public class RoleColorScreen implements MenuScreen {
             .setItem(
                slotFor(i),
                Icons.of(wool(SWATCHES[i]), "§" + code + NAMES[i],
-                  current ? "§aEs el que tiene ahora" : "§eClic para usarlo")
+                  current ? Msg.raw("warmod.ui.role_color2.4") : Msg.raw("warmod.ui.role_color2.5"))
             );
       }
 

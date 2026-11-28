@@ -91,18 +91,18 @@ public class CompanyRolesScreen implements MenuScreen {
       Map.entry(CompanyPermission.COMPANY.id(), Items.BELL)
    );
    private static final Map<String, String> HELP = Map.ofEntries(
-      Map.entry(Permission.MEMBERS_VIEW, "Ver quién hay y la ficha de cada uno"),
-      Map.entry(Permission.MEMBERS_MANAGE, "Cambiar el rol de otros y expulsarlos"),
-      Map.entry(CompanyPermission.BUILD.id(), "Construir y romper en el campamento"),
-      Map.entry(CompanyPermission.CONTAINERS.id(), "Abrir cofres y demás en el campamento"),
-      Map.entry(CompanyPermission.STORAGE.id(), "Meter y sacar del almacén del nexo"),
-      Map.entry(Permission.INVITES, "Invitar gente a la compañía"),
-      Map.entry(Permission.ROLES, "Crear, editar y ordenar roles"),
-      Map.entry(Permission.CUSTOMIZE, "Cambiar el nombre, los colores y el estandarte"),
-      Map.entry(CompanyPermission.MAIL.id(), "Leer y escribir el correo de la compañía"),
-      Map.entry(CompanyPermission.CONTRACTS.id(), "Ofrecer, aceptar y cerrar contratos"),
-      Map.entry(CompanyPermission.NEXUS.id(), "Plantar y mover el nexo"),
-      Map.entry(CompanyPermission.COMPANY.id(), "Disolverla o convertirla en nación")
+      Map.entry(Permission.MEMBERS_VIEW, Msg.raw("warmod.ui.company_roles.1")),
+      Map.entry(Permission.MEMBERS_MANAGE, Msg.raw("warmod.ui.company_roles.2")),
+      Map.entry(CompanyPermission.BUILD.id(), Msg.raw("warmod.ui.company_roles.3")),
+      Map.entry(CompanyPermission.CONTAINERS.id(), Msg.raw("warmod.ui.company_roles.4")),
+      Map.entry(CompanyPermission.STORAGE.id(), Msg.raw("warmod.ui.company_roles.5")),
+      Map.entry(Permission.INVITES, Msg.raw("warmod.ui.company_roles.6")),
+      Map.entry(Permission.ROLES, Msg.raw("warmod.ui.company_roles.7")),
+      Map.entry(Permission.CUSTOMIZE, Msg.raw("warmod.ui.company_roles.8")),
+      Map.entry(CompanyPermission.MAIL.id(), Msg.raw("warmod.ui.company_roles.9")),
+      Map.entry(CompanyPermission.CONTRACTS.id(), Msg.raw("warmod.ui.company_roles.10")),
+      Map.entry(CompanyPermission.NEXUS.id(), Msg.raw("warmod.ui.company_roles.11")),
+      Map.entry(CompanyPermission.COMPANY.id(), Msg.raw("warmod.ui.company_roles.12"))
    );
 
    /** El rol elegido, o null. Con {@link #creating}, el borrador es de uno que aún no existe. */
@@ -190,15 +190,15 @@ public class CompanyRolesScreen implements MenuScreen {
          this.shown.add(role.id);
          int count = holders(company, role);
          ItemStack row = Icons.of(Icons.roleItem(role), Component.literal(role.displayName).withStyle(s -> s.withItalic(false).withColor(role.rgb())),
-            "§7" + count + (count == 1 ? " lleva este rol" : " llevan este rol"),
-            role.description == null ? "§8Sin descripción" : "§7" + role.description);
+            "§7" + count + (count == 1 ? Msg.raw("warmod.ui.company_roles.13") : Msg.raw("warmod.ui.company_roles.14")),
+            role.description == null ? Msg.raw("warmod.ui.company_roles.15") : "§7" + role.description);
          if (canManage && movable(role, viewerRank)) {
             CustomData.update(DataComponents.CUSTOM_DATA, row, tag -> tag.putBoolean(DRAGGABLE, true));
          }
 
          menu.container().setItem(ROWS[i], row);
          if (!this.creating && role.id.equals(this.selected)) {
-            ItemStack marker = Icons.of(Items.GLOWSTONE_DUST, "§fElegido: " + role.displayName);
+            ItemStack marker = Icons.of(Items.GLOWSTONE_DUST, Msg.raw("warmod.ui.company_roles.16") + role.displayName);
             marker.setCount(i + 1);
             menu.container().setItem(SELECTED_ROW, marker);
          }
@@ -210,16 +210,16 @@ public class CompanyRolesScreen implements MenuScreen {
       }
 
       if (this.page > 0) {
-         menu.container().setItem(LIST_PREV, Icons.of(Items.ARROW, "§fRoles de arriba"));
+         menu.container().setItem(LIST_PREV, Icons.of(Items.ARROW, Msg.raw("warmod.ui.company_roles.17")));
       }
 
       if (this.page < this.pages - 1) {
-         menu.container().setItem(LIST_NEXT, Icons.of(Items.ARROW, "§fRoles de abajo"));
+         menu.container().setItem(LIST_NEXT, Icons.of(Items.ARROW, Msg.raw("warmod.ui.company_roles.18")));
       }
 
       menu.container().setItem(CREATE, canManage
-         ? Icons.of(Items.WRITABLE_BOOK, "§aCrear rol", "§7Nace abajo del todo", "§7y no existe hasta que lo guardes")
-         : Icons.disabled("Crear rol", "Tu rol no puede gestionar roles"));
+         ? Icons.of(Items.WRITABLE_BOOK, Msg.raw("warmod.ui.company_roles.19"), Msg.raw("warmod.ui.company_roles.20"), Msg.raw("warmod.ui.company_roles.21"))
+         : Icons.disabled(Msg.raw("warmod.ui.company_roles.22"), Msg.raw("warmod.ui.company_roles.23")));
    }
 
    /** El editor de la izquierda, sobre el borrador. */
@@ -230,20 +230,20 @@ public class CompanyRolesScreen implements MenuScreen {
       Draft d = this.draft;
 
       menu.container().setItem(MODE, this.creating
-         ? Icons.of(Items.BOOK, "§fRol nuevo", "§7Aún no está guardado")
-         : Icons.of(Items.WRITABLE_BOOK, "§fEditando " + role.displayName));
+         ? Icons.of(Items.BOOK, Msg.raw("warmod.ui.company_roles.24"), Msg.raw("warmod.ui.company_roles.25"))
+         : Icons.of(Items.WRITABLE_BOOK, Msg.raw("warmod.ui.company_roles.26") + role.displayName));
       menu.container().setItem(NAME, variable(Icons.of(Items.NAME_TAG,
-         Component.literal(d.name).withStyle(s -> s.withItalic(false).withColor(d.rgb)), "§7El nombre del rol"), "pantalla_texto_rolnombre"));
+         Component.literal(d.name).withStyle(s -> s.withItalic(false).withColor(d.rgb)), Msg.raw("warmod.ui.company_roles.27")), "pantalla_texto_rolnombre"));
       menu.container().setItem(COLOR, variable(Icons.of(Items.WHITE_DYE,
          Component.literal(String.format("%06X", d.rgb & 0xFFFFFF)).withStyle(s -> s.withItalic(false).withColor(d.rgb)),
-         "§7El color del rol", "", editable ? "§eClic para elegirlo" : "§8" + locked), "pantalla_texto_rolcolor"));
-      menu.container().setItem(INFO, Icons.of(Items.PAPER, this.creating ? "Rol nuevo, sin guardar" : info(company, role)));
+         Msg.raw("warmod.ui.company_roles.28"), "", editable ? Msg.raw("warmod.ui.company_roles.29") : "§8" + locked), "pantalla_texto_rolcolor"));
+      menu.container().setItem(INFO, Icons.of(Items.PAPER, this.creating ? Msg.raw("warmod.ui.company_roles.30") : info(company, role)));
       if (!editable) {
          menu.container().setItem(LOCK, Icons.of(Items.IRON_BARS, locked));
       }
 
       if (this.pickingColor && editable) {
-         menu.container().setItem(COLOR_MODE, Icons.of(Items.BRUSH, "§fEligiendo color"));
+         menu.container().setItem(COLOR_MODE, Icons.of(Items.BRUSH, Msg.raw("warmod.ui.company_roles.31")));
       }
 
       boolean leader = role != null && role.isLeader();
@@ -258,34 +258,34 @@ public class CompanyRolesScreen implements MenuScreen {
       }
 
       menu.container().setItem(DESCRIPTION, variable(Icons.of(Items.PAPER, d.description == null ? "" : d.description,
-         "§7Para qué es el rol, en una frase"), "pantalla_texto_roldesc"));
+         Msg.raw("warmod.ui.company_roles.32")), "pantalla_texto_roldesc"));
 
       boolean changed = this.creating || role != null && d.differs(role);
       menu.container().setItem(SAVE, editable && changed
-         ? Icons.of(Items.LIME_DYE, "§aGuardar", this.creating ? "§7Crea el rol" : "§7Pasa los cambios al rol")
-         : Icons.disabled("Guardar", !editable ? locked : "No hay cambios que guardar"));
+         ? Icons.of(Items.LIME_DYE, Msg.raw("warmod.ui.company_roles.33"), this.creating ? Msg.raw("warmod.ui.company_roles.34") : Msg.raw("warmod.ui.company_roles.35"))
+         : Icons.disabled(Msg.raw("warmod.ui.company_roles.36"), !editable ? locked : Msg.raw("warmod.ui.company_roles.37")));
 
       if (this.creating) {
-         menu.container().setItem(DELETE, Icons.of(Items.RED_DYE, "§cDescartar", "§7El rol nuevo no se guarda"));
+         menu.container().setItem(DELETE, Icons.of(Items.RED_DYE, Msg.raw("warmod.ui.company_roles.38"), Msg.raw("warmod.ui.company_roles.39")));
       } else if (!editable) {
-         menu.container().setItem(DELETE, Icons.disabled("Eliminar", locked));
+         menu.container().setItem(DELETE, Icons.disabled(Msg.raw("warmod.ui.company_roles.40"), locked));
       } else if (role.isBuiltin()) {
-         menu.container().setItem(DELETE, Icons.disabled("Eliminar", "Es un rol de base: no se puede borrar"));
+         menu.container().setItem(DELETE, Icons.disabled(Msg.raw("warmod.ui.company_roles.40"), Msg.raw("warmod.ui.company_roles.41")));
       } else {
          int count = holders(company, role);
-         ItemStack delete = Icons.of(this.armedDelete ? Items.BARRIER : Items.RED_DYE, this.armedDelete ? "§c¿Seguro?" : "§cEliminar",
-            "§7Quien lo lleve pasa a Miembro");
+         ItemStack delete = Icons.of(this.armedDelete ? Items.BARRIER : Items.RED_DYE, this.armedDelete ? Msg.raw("warmod.ui.company_roles.42") : Msg.raw("warmod.ui.company_roles.43"),
+            Msg.raw("warmod.ui.company_roles.44"));
          // El panel de confirmación del libro.
          menu.container().setItem(DELETE, this.armedDelete ? MenuMirror.withScreenText(delete,
-            "El rol " + role.displayName + " desaparece" + (count == 0 ? "." : ", y " + (count == 1 ? "quien lo lleva pasa" : "los " + count + " que lo llevan pasan")
-               + " a Miembro.") + " No se puede deshacer.") : delete);
+            Msg.raw("warmod.ui.company_roles.45") + role.displayName + Msg.raw("warmod.ui.company_roles.46") + (count == 0 ? "." : ", y " + (count == 1 ? Msg.raw("warmod.ui.company_roles.47") : Msg.raw("warmod.ui.company_roles.48") + count + Msg.raw("warmod.ui.company_roles.49"))
+               + Msg.raw("warmod.ui.company_roles.50")) + Msg.raw("warmod.ui.company_roles.51")) : delete);
       }
    }
 
    /** Por qué no se puede tocar ese rol, o null si se puede. */
    private String lockReason(NationMenu menu, Company company, NationRole role) {
       if (!canManage(menu, company)) {
-         return "Tu rol no puede gestionar roles";
+         return Msg.raw("warmod.ui.company_roles.23");
       }
 
       if (role == null) {
@@ -293,10 +293,10 @@ public class CompanyRolesScreen implements MenuScreen {
       }
 
       if (role.isLeader()) {
-         return "El líder lo puede todo";
+         return Msg.raw("warmod.ui.company_roles.52");
       }
 
-      return role.rank <= RolesScreen.viewerRank(menu, company) ? "No está por debajo de tu rol" : null;
+      return role.rank <= RolesScreen.viewerRank(menu, company) ? Msg.raw("warmod.ui.company_roles.53") : null;
    }
 
    private static boolean canManage(NationMenu menu, Company company) {
@@ -310,9 +310,9 @@ public class CompanyRolesScreen implements MenuScreen {
 
    private static ItemStack toggle(Permission permission, boolean on, boolean editable) {
       ItemStack stack = Icons.of(ICONS.getOrDefault(permission.id(), Items.PAPER), (on ? "§a" : "§f") + permission.label(),
-         on ? "§aLo tiene" : "§8No lo tiene",
+         on ? Msg.raw("warmod.ui.company_roles.54") : Msg.raw("warmod.ui.company_roles.55"),
          "§7" + HELP.getOrDefault(permission.id(), ""),
-         "", editable ? "§eClic para cambiarlo" : "§8No se puede cambiar");
+         "", editable ? Msg.raw("warmod.ui.company_roles.56") : Msg.raw("warmod.ui.company_roles.57"));
       stack.setCount(on ? ON : OFF);
       return stack;
    }
@@ -320,7 +320,7 @@ public class CompanyRolesScreen implements MenuScreen {
    private static String info(Company company, NationRole role) {
       List<NationRole> ordered = company.rolesByRank();
       int count = holders(company, role);
-      return "Puesto " + (ordered.indexOf(role) + 1) + " de " + ordered.size() + " · " + count + (count == 1 ? " lo lleva" : " lo llevan");
+      return Msg.raw("warmod.ui.company_roles.58") + (ordered.indexOf(role) + 1) + Msg.raw("warmod.ui.company_roles.59") + ordered.size() + " · " + count + (count == 1 ? Msg.raw("warmod.ui.company_roles.60") : Msg.raw("warmod.ui.company_roles.61"));
    }
 
    private static int holders(Company company, NationRole role) {
@@ -505,10 +505,10 @@ public class CompanyRolesScreen implements MenuScreen {
 
    /** Un nombre libre para el rol nuevo: «Nuevo rol», «Nuevo rol 2»… */
    private static String freeName(Company company) {
-      String name = "Nuevo rol";
+      String name = Msg.raw("warmod.ui.company_roles.62");
       int n = 2;
       while (taken(company, name)) {
-         name = "Nuevo rol " + n++;
+         name = Msg.raw("warmod.ui.company_roles.63") + n++;
       }
 
       return name;

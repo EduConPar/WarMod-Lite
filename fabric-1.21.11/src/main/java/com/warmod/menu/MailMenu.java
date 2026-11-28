@@ -1,5 +1,6 @@
 package com.warmod.menu;
 
+import com.warmod.i18n.Msg;
 import com.warmod.mail.MailAddress;
 import com.warmod.mail.MailMessage;
 import com.warmod.mail.MailService;
@@ -93,20 +94,20 @@ public class MailMenu extends ChestMenu {
       }
 
       if (this.page > 0) {
-         this.container.setItem(PREV, Icons.of(Items.ARROW, "§fPágina anterior"));
+         this.container.setItem(PREV, Icons.of(Items.ARROW, Msg.raw("warmod.ui.mail.1")));
       }
 
       if (this.page < pages - 1) {
-         this.container.setItem(NEXT, Icons.of(Items.ARROW, "§fPágina siguiente"));
+         this.container.setItem(NEXT, Icons.of(Items.ARROW, Msg.raw("warmod.ui.mail.2")));
       }
 
       MailAddress sender = this.singleSender();
-      this.container.setItem(WRITE, Icons.of(Items.FEATHER, "§aEscribir",
-         sender == null ? "§7Un mensaje nuevo, como tú" : "§7Un mensaje nuevo en nombre de §f" + mail.label(sender),
-         "§7Escribir a alguien con quien ya hay",
-         "§7un hilo lo continúa",
-         "", "§eClic para abrir el chat",
-         "§8" + threads.size() + " hilos · página " + (this.page + 1) + "/" + pages));
+      this.container.setItem(WRITE, Icons.of(Items.FEATHER, Msg.raw("warmod.ui.mail.3"),
+         sender == null ? Msg.raw("warmod.ui.mail.4") : Msg.raw("warmod.ui.mail.5") + mail.label(sender),
+         Msg.raw("warmod.ui.mail.6"),
+         Msg.raw("warmod.ui.mail.7"),
+         "", Msg.raw("warmod.ui.mail.8"),
+         "§8" + threads.size() + Msg.raw("warmod.ui.mail.9") + (this.page + 1) + "/" + pages));
       this.broadcastChanges();
    }
 
@@ -119,10 +120,10 @@ public class MailMenu extends ChestMenu {
 
       List<String> lore = new ArrayList<>();
       if (this.view.size() > 1) {
-         lore.add("§8Buzón: " + thread.participants.stream().filter(keys::contains).map(mail::label).collect(Collectors.joining(", ")));
+         lore.add(Msg.raw("warmod.ui.mail.10") + thread.participants.stream().filter(keys::contains).map(mail::label).collect(Collectors.joining(", ")));
       }
 
-      lore.add(unread > 0 ? "§e" + unread + " sin leer" : "§7Leído");
+      lore.add(unread > 0 ? "§e" + unread + Msg.raw("warmod.ui.mail.11") : Msg.raw("warmod.ui.mail.12"));
       lore.add("");
       List<MailMessage> messages = thread.messages;
       for (MailMessage message : messages.subList(Math.max(0, messages.size() - 4), messages.size())) {
@@ -132,8 +133,8 @@ public class MailMenu extends ChestMenu {
 
       lore.add("§8" + MailService.ago(thread.updatedAt, now) + " · " + thread.id);
       lore.add("");
-      lore.add("§eClic: leer en el chat");
-      lore.add("§eClic derecho: responder");
+      lore.add(Msg.raw("warmod.ui.mail.13"));
+      lore.add(Msg.raw("warmod.ui.mail.14"));
       return Icons.titled(unread > 0 ? Items.WRITABLE_BOOK : Items.BOOK, (unread > 0 ? "§e" : "§f") + others, lore);
    }
 

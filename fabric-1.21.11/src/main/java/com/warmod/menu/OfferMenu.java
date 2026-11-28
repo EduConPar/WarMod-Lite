@@ -1,5 +1,6 @@
 package com.warmod.menu;
 
+import com.warmod.i18n.Msg;
 import com.warmod.WarMod;
 import com.warmod.contract.ContractService;
 import com.warmod.domain.Company;
@@ -50,7 +51,7 @@ public class OfferMenu extends ButtonMenu {
 
    public static void open(ServerPlayer player, WarState state, String nationId, String companyId, Contract.Side by, String contractId,
                            Contract.Offer draft, Runnable back) {
-      ButtonMenu.open(player, contractId == null ? "Nueva oferta" : "Contraoferta · " + contractId,
+      ButtonMenu.open(player, contractId == null ? Msg.raw("warmod.ui.offer.1") : Msg.raw("warmod.ui.offer.2") + contractId,
          (id, inv, c, p) -> new OfferMenu(id, inv, c, p, state, nationId, companyId, by, contractId, draft, back));
    }
 
@@ -92,26 +93,26 @@ public class OfferMenu extends ButtonMenu {
       }
 
       set(TYPE, switch (this.draft.type) {
-         case BATTLE -> Icons.of(Items.IRON_SWORD, "§cContrato de batalla",
-            "§7La compañía pelea por la nación en la",
-            "§7siguiente batalla de la guerra elegida", "", "§eClic para cambiar el tipo");
-         case PERMANENT -> Icons.of(Items.SHIELD, "§6Permanencia",
-            "§7La compañía pelea en todas las guerras",
-            "§7de la nación mientras dure el contrato.",
-            "§7Sus miembros entran con el rol de mercenario",
-            "§7y se paga cada periodo desde un fondo", "", "§eClic para cambiar el tipo");
-         case ERRAND -> Icons.of(Items.PAPER, "§fEncargo",
-            "§7Lo que se pacte en la nota. No cambia",
-            "§7nada en el juego: se cumple a la palabra", "", "§eClic para cambiar el tipo");
+         case BATTLE -> Icons.of(Items.IRON_SWORD, Msg.raw("warmod.ui.offer.3"),
+            Msg.raw("warmod.ui.offer.4"),
+            Msg.raw("warmod.ui.offer.5"), "", Msg.raw("warmod.ui.offer.6"));
+         case PERMANENT -> Icons.of(Items.SHIELD, Msg.raw("warmod.ui.offer.7"),
+            Msg.raw("warmod.ui.offer.8"),
+            Msg.raw("warmod.ui.offer.9"),
+            Msg.raw("warmod.ui.offer.10"),
+            Msg.raw("warmod.ui.offer.11"), "", Msg.raw("warmod.ui.offer.6"));
+         case ERRAND -> Icons.of(Items.PAPER, Msg.raw("warmod.ui.offer.12"),
+            Msg.raw("warmod.ui.offer.13"),
+            Msg.raw("warmod.ui.offer.14"), "", Msg.raw("warmod.ui.offer.6"));
       });
 
       if (this.draft.type != Contract.Type.PERMANENT) {
          boolean held = this.draft.payment == Contract.Payment.HELD;
-         set(PAYMENT, Icons.of(held ? Items.ENDER_CHEST : Items.GOLD_INGOT, held ? "§dPago retenido" : "§ePago por adelantado",
-            held ? "§7Queda en depósito y la nación lo libera" : "§7La compañía cobra al aceptar el contrato",
-            held ? "§7(o lo cancela) cuando quiera" : "",
-            this.by == Contract.Side.NATION && held && this.contractId == null ? "§7Al enviar se deposita desde tu inventario" : "",
-            "", "§eClic para cambiar la forma de pago"));
+         set(PAYMENT, Icons.of(held ? Items.ENDER_CHEST : Items.GOLD_INGOT, held ? Msg.raw("warmod.ui.offer.15") : Msg.raw("warmod.ui.offer.16"),
+            held ? Msg.raw("warmod.ui.offer.17") : Msg.raw("warmod.ui.offer.18"),
+            held ? Msg.raw("warmod.ui.offer.19") : "",
+            this.by == Contract.Side.NATION && held && this.contractId == null ? Msg.raw("warmod.ui.offer.20") : "",
+            "", Msg.raw("warmod.ui.offer.21")));
       }
 
       if (this.draft.type == Contract.Type.BATTLE) {
@@ -120,25 +121,25 @@ public class OfferMenu extends ButtonMenu {
             this.draft.warId = wars.get(0).id;
          }
 
-         set(WAR_OR_PERIOD, Icons.of(Items.FIRE_CHARGE, "§cGuerra: §f" + contracts.warLabel(this.draft.warId),
-            wars.isEmpty() ? "§c" + nation.get().displayName + " no está en ninguna guerra" : "§7" + wars.size() + " guerras posibles",
-            "§7Solo ata a batallas de esta guerra", "", "§eClic para cambiarla"));
+         set(WAR_OR_PERIOD, Icons.of(Items.FIRE_CHARGE, Msg.raw("warmod.ui.offer.22") + contracts.warLabel(this.draft.warId),
+            wars.isEmpty() ? "§c" + nation.get().displayName + Msg.raw("warmod.ui.offer.23") : "§7" + wars.size() + Msg.raw("warmod.ui.offer.24"),
+            Msg.raw("warmod.ui.offer.25"), "", Msg.raw("warmod.ui.offer.26")));
       } else if (this.draft.type == Contract.Type.PERMANENT) {
-         set(WAR_OR_PERIOD, Icons.of(Items.CLOCK, "§6Pago cada §f" + ContractService.formatDays(this.draft.periodDays) + " días",
-            "§7El precio es lo de cada periodo", "", "§eClic para cambiarlo"));
+         set(WAR_OR_PERIOD, Icons.of(Items.CLOCK, Msg.raw("warmod.ui.offer.27") + ContractService.formatDays(this.draft.periodDays) + Msg.raw("warmod.ui.offer.28"),
+            Msg.raw("warmod.ui.offer.29"), "", Msg.raw("warmod.ui.offer.30")));
       }
 
-      set(NOTE, Icons.of(Items.NAME_TAG, "§fNota",
-         this.draft.note.isBlank() ? "§8Sin nota" : "§7«" + this.draft.note + "»",
-         "", "§eClic para escribirla"));
+      set(NOTE, Icons.of(Items.NAME_TAG, Msg.raw("warmod.ui.offer.31"),
+         this.draft.note.isBlank() ? Msg.raw("warmod.ui.offer.32") : "§7«" + this.draft.note + "»",
+         "", Msg.raw("warmod.ui.offer.33")));
 
-      set(PRICE_LABEL, Icons.of(Items.EMERALD, "§aPrecio" + (this.draft.type == Contract.Type.PERMANENT ? " por periodo" : ""),
-         "§7Abajo, con un objeto en el cursor:",
-         "§7 clic: pone esa cantidad",
-         "§7 clic derecho: suma uno",
-         "§7Con el cursor vacío:",
-         "§7 clic: lo quita · clic derecho: resta uno",
-         "§8No gasta nada al marcarlo"));
+      set(PRICE_LABEL, Icons.of(Items.EMERALD, Msg.raw("warmod.ui.offer.34") + (this.draft.type == Contract.Type.PERMANENT ? Msg.raw("warmod.ui.offer.35") : ""),
+         Msg.raw("warmod.ui.offer.36"),
+         Msg.raw("warmod.ui.offer.37"),
+         Msg.raw("warmod.ui.offer.38"),
+         Msg.raw("warmod.ui.offer.39"),
+         Msg.raw("warmod.ui.offer.40"),
+         Msg.raw("warmod.ui.offer.41")));
       clear(PRICE_FIRST, PRICE_LAST + 1);
       for (int i = 0; i < this.price.size() && PRICE_FIRST + i <= PRICE_LAST; i++) {
          ItemStack shown = this.price.get(i).copy();
@@ -155,8 +156,8 @@ public class OfferMenu extends ButtonMenu {
       set(BACK, Icons.back());
       set(SUMMARY, Icons.titled(Items.BOOK, "§f" + nation.get().displayName + " ⇄ " + company.get().displayName,
          List.of("§7" + contracts.termsText(this.draft, this.player.registryAccess()))));
-      set(SEND, Icons.of(Items.LIME_CONCRETE, this.contractId == null ? "§aEnviar oferta" : "§aEnviar contraoferta",
-         "§7La otra parte podrá aceptarla,", "§7rechazarla o contraofertar", "", "§eClic para enviarla"));
+      set(SEND, Icons.of(Items.LIME_CONCRETE, this.contractId == null ? Msg.raw("warmod.ui.offer.42") : Msg.raw("warmod.ui.offer.43"),
+         Msg.raw("warmod.ui.offer.44"), Msg.raw("warmod.ui.offer.45"), "", Msg.raw("warmod.ui.offer.46")));
    }
 
    @Override
@@ -186,7 +187,7 @@ public class OfferMenu extends ButtonMenu {
          case NOTE -> {
             this.syncDraft();
             Runnable reopen = () -> open(this.player, this.state, this.nationId, this.companyId, this.by, this.contractId, this.draft, this.back);
-            TextPrompt.open(this.player, "Nota del contrato", this.draft.note, List.of("§7Qué se pacta, en pocas palabras"), text -> {
+            TextPrompt.open(this.player, Msg.raw("warmod.ui.offer.47"), this.draft.note, List.of(Msg.raw("warmod.ui.offer.48")), text -> {
                this.draft.note = text.length() > 200 ? text.substring(0, 200) : text;
                reopen.run();
             }, reopen);

@@ -156,7 +156,7 @@ public final class WarCommand {
    /** La fecha de la batalla tal como se anuncia: «02/06/2026 a las 12:30». */
    private static String formatWhen(java.time.LocalDateTime when) {
       return String.format(
-         "%02d/%02d/%d a las %02d:%02d", when.getDayOfMonth(), when.getMonthValue(), when.getYear(), when.getHour(), when.getMinute()
+         Msg.raw("warmod.ui.war_cmd.1"), when.getDayOfMonth(), when.getMonthValue(), when.getYear(), when.getHour(), when.getMinute()
       );
    }
 

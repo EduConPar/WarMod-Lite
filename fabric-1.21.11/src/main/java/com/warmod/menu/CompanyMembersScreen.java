@@ -118,10 +118,10 @@ public class CompanyMembersScreen implements MenuScreen {
       }
 
       if (Protection.hasPermission(menu.state(), company, menu.player().getUUID(), Permission.ROLES)) {
-         menu.container().setItem(MANAGE_ROLES, Icons.of(Items.WRITABLE_BOOK, "§dGestionar roles",
-            "§7Crear roles, repartir permisos", "§7y ordenar la jerarquía", "", "§eClic para abrirlos"));
+         menu.container().setItem(MANAGE_ROLES, Icons.of(Items.WRITABLE_BOOK, Msg.raw("warmod.ui.company_members.1"),
+            Msg.raw("warmod.ui.company_members.2"), Msg.raw("warmod.ui.company_members.3"), "", Msg.raw("warmod.ui.company_members.4")));
       } else {
-         menu.container().setItem(MANAGE_ROLES, Icons.disabled("Gestionar roles", "Tu rol no puede gestionar roles"));
+         menu.container().setItem(MANAGE_ROLES, Icons.disabled(Msg.raw("warmod.ui.company_members.5"), Msg.raw("warmod.ui.company_members.6")));
       }
 
       menu.container().setItem(BACK, Icons.back());
@@ -143,18 +143,18 @@ public class CompanyMembersScreen implements MenuScreen {
          NationRole role = company.roleOf(id);
          boolean online = server.getPlayerList().getPlayer(id) != null;
          List<String> lore = new ArrayList<>();
-         lore.add("§7Rol: " + role.coloured());
-         lore.add(online ? "§aConectado" : "§8Desconectado");
+         lore.add(Msg.raw("warmod.ui.company_members.7") + role.coloured());
+         lore.add(online ? Msg.raw("warmod.ui.company_members.8") : Msg.raw("warmod.ui.company_members.9"));
          lore.add("");
-         lore.add("§eClic para verlo");
+         lore.add(Msg.raw("warmod.ui.company_members.10"));
          if (canManage && this.outranks(menu, company, id)) {
-            lore.add("§7Desde ahí se le cambia el rol o se le expulsa");
+            lore.add(Msg.raw("warmod.ui.company_members.11"));
          }
 
          // En el libro, debajo del nombre, el rol.
          menu.container().setItem(ROWS[i], MenuMirror.withScreenText(Icons.playerHead(id, PlayerNames.plain(server, id), lore), role.coloured()));
          if (id.equals(this.selected)) {
-            ItemStack marker = Icons.of(Items.GLOWSTONE_DUST, "§fElegido: §e" + PlayerNames.plain(server, id));
+            ItemStack marker = Icons.of(Items.GLOWSTONE_DUST, Msg.raw("warmod.ui.company_members.12") + PlayerNames.plain(server, id));
             marker.setCount(i + 1);
             menu.container().setItem(SELECTED_ROW, marker);
          }
@@ -165,7 +165,7 @@ public class CompanyMembersScreen implements MenuScreen {
 
    /** Los roles que se le pueden dar al elegido: los que están por debajo del de quien mira. */
    private void roleList(NationMenu menu, Company company) {
-      menu.container().setItem(MODE, Icons.of(Items.NAME_TAG, "§fEligiendo rol"));
+      menu.container().setItem(MODE, Icons.of(Items.NAME_TAG, Msg.raw("warmod.ui.company_members.13")));
       int viewerRank = viewerRank(menu, company);
       NationRole current = company.roleOf(this.selected);
       List<NationRole> roles = new ArrayList<>();
@@ -189,30 +189,30 @@ public class CompanyMembersScreen implements MenuScreen {
             lore.add("§7" + role.description);
          }
 
-         lore.add("§8Posición " + (role.rank + 1) + " de la jerarquía");
-         lore.add(isCurrent ? "§aEs el que lleva ahora" : "§eClic para dárselo");
+         lore.add(Msg.raw("warmod.ui.company_members.14") + (role.rank + 1) + Msg.raw("warmod.ui.company_members.15"));
+         lore.add(isCurrent ? Msg.raw("warmod.ui.company_members.16") : Msg.raw("warmod.ui.company_members.17"));
          // En el libro, debajo del nombre, su descripción; «§r» y no vacío, que FancyMenu escribiría «0».
          menu.container().setItem(ROWS[i], MenuMirror.withScreenText(Icons.titled(Icons.roleItem(role), role.coloured(), lore),
             role.description == null ? "§r" : role.description));
          if (isCurrent) {
             // El que lleva ahora se marca como la fila elegida.
-            ItemStack marker = Icons.of(Items.GLOWSTONE_DUST, "§fRol actual: " + role.coloured());
+            ItemStack marker = Icons.of(Items.GLOWSTONE_DUST, Msg.raw("warmod.ui.company_members.18") + role.coloured());
             marker.setCount(i + 1);
             menu.container().setItem(SELECTED_ROW, marker);
          }
       }
 
-      menu.container().setItem(CHANGE_ROLE, Icons.of(Items.ARROW, "§fVolver", "§7A la lista de miembros"));
+      menu.container().setItem(CHANGE_ROLE, Icons.of(Items.ARROW, Msg.raw("warmod.ui.company_members.19"), Msg.raw("warmod.ui.company_members.20")));
       this.pager(menu);
    }
 
    private void pager(NationMenu menu) {
       if (this.page > 0) {
-         menu.container().setItem(LIST_PREV, Icons.of(Items.ARROW, "§fAnteriores"));
+         menu.container().setItem(LIST_PREV, Icons.of(Items.ARROW, Msg.raw("warmod.ui.company_members.21")));
       }
 
       if (this.page < this.pages - 1) {
-         menu.container().setItem(LIST_NEXT, Icons.of(Items.ARROW, "§fSiguientes"));
+         menu.container().setItem(LIST_NEXT, Icons.of(Items.ARROW, Msg.raw("warmod.ui.company_members.22")));
       }
    }
 
@@ -220,7 +220,7 @@ public class CompanyMembersScreen implements MenuScreen {
    private void selectedCard(NationMenu menu, Company company, MinecraftServer server) {
       UUID id = this.selected;
       String name = PlayerNames.plain(server, id);
-      menu.container().setItem(PROFILE, Icons.playerHead(id, name, List.of("§7El elegido")));
+      menu.container().setItem(PROFILE, Icons.playerHead(id, name, List.of(Msg.raw("warmod.ui.company_members.23"))));
       ItemStack[] worn = equipment(server, id);
       for (int i = 0; i < EQUIPMENT.length; i++) {
          menu.container().setItem(PROFILE + 1 + i, worn[i]);
@@ -229,7 +229,7 @@ public class CompanyMembersScreen implements MenuScreen {
       var invented = DemoMenu.person(id);
       menu.container().setItem(NAME, Icons.of(Items.NAME_TAG, name));
       // warMod lite no tiene clases ni niveles: solo los muestran los miembros inventados de la demo.
-      invented.ifPresent(person -> menu.container().setItem(CLASS, Icons.of(Items.BOOK, person.classLabel() + " · Nivel " + person.level())));
+      invented.ifPresent(person -> menu.container().setItem(CLASS, Icons.of(Items.BOOK, person.classLabel() + Msg.raw("warmod.ui.company_members.25") + person.level())));
       menu.container().setItem(ROLE, Icons.of(Items.LEATHER_HELMET, company.roleOf(id).coloured()));
 
       if (this.pickingRole) {
@@ -239,19 +239,19 @@ public class CompanyMembersScreen implements MenuScreen {
       boolean canManage = Protection.hasPermission(menu.state(), company, menu.player().getUUID(), Permission.MEMBERS_MANAGE);
       if (!canManage || !this.outranks(menu, company, id)) {
          // Se ven, pero apagados, con el motivo.
-         String reason = !canManage ? "Tu rol no puede gestionar miembros"
-            : id.equals(menu.player().getUUID()) ? "No puedes tocarte a ti mismo" : "Su rol no está por debajo del tuyo";
-         menu.container().setItem(CHANGE_ROLE, Icons.disabled("Cambiar rol", reason));
-         menu.container().setItem(KICK, Icons.disabled("Expulsar", reason));
+         String reason = !canManage ? Msg.raw("warmod.ui.company_members.26")
+            : id.equals(menu.player().getUUID()) ? Msg.raw("warmod.ui.company_members.27") : Msg.raw("warmod.ui.company_members.28");
+         menu.container().setItem(CHANGE_ROLE, Icons.disabled(Msg.raw("warmod.ui.company_members.29"), reason));
+         menu.container().setItem(KICK, Icons.disabled(Msg.raw("warmod.ui.company_members.30"), reason));
          return;
       }
 
-      menu.container().setItem(CHANGE_ROLE, Icons.of(Items.NAME_TAG, "§eCambiar rol", "§7Elige uno de los roles por debajo del tuyo"));
-      ItemStack kick = Icons.of(this.armedKick ? Items.BARRIER : Items.IRON_DOOR, this.armedKick ? "§c¿Seguro?" : "§cExpulsar",
-         "§7Deja de ser de la compañía", "", this.armedKick ? "§cClic otra vez para expulsarlo" : "§eClic para expulsarlo");
+      menu.container().setItem(CHANGE_ROLE, Icons.of(Items.NAME_TAG, Msg.raw("warmod.ui.company_members.31"), Msg.raw("warmod.ui.company_members.32")));
+      ItemStack kick = Icons.of(this.armedKick ? Items.BARRIER : Items.IRON_DOOR, this.armedKick ? Msg.raw("warmod.ui.company_members.33") : Msg.raw("warmod.ui.company_members.34"),
+         Msg.raw("warmod.ui.company_members.35"), "", this.armedKick ? Msg.raw("warmod.ui.company_members.36") : Msg.raw("warmod.ui.company_members.37"));
       // El panel de confirmación del libro.
       menu.container().setItem(KICK, this.armedKick ? MenuMirror.withScreenText(kick,
-         name + " deja de ser de la compañía. Podrá volver si alguien le invita otra vez.") : kick);
+         name + Msg.raw("warmod.ui.company_members.38")) : kick);
    }
 
    /** Lo que lleva puesto: del jugador si está conectado; si no, de su ficha del mundo. Vacío si no hay. */

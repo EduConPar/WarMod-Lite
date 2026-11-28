@@ -1,5 +1,6 @@
 package com.warmod.client.fancymenu;
 
+import com.warmod.i18n.Msg;
 import de.keksuccino.fancymenu.customization.element.AbstractElement;
 import de.keksuccino.fancymenu.customization.element.ElementBuilder;
 import de.keksuccino.fancymenu.customization.element.SerializedElement;
@@ -61,15 +62,15 @@ public class MenuSlotTextBuilder extends ElementBuilder<MenuSlotTextElement, Men
 
    @Override
    public Component getDisplayName(AbstractElement element) {
-      return Component.literal("Texto de casilla" + (element instanceof MenuSlotTextElement text ? " " + text.slot : ""));
+      return Component.literal(Msg.raw("warmod.ui.fm_slot_text.1") + (element instanceof MenuSlotTextElement text ? " " + text.slot : ""));
    }
 
    @Override
    public Component[] getDescription(AbstractElement element) {
       return new Component[]{
-         Component.literal("El nombre del objeto de una casilla, en su color"),
-         Component.literal("y con contorno si lo trae (warmod_contorno)."),
-         Component.literal("La casilla es «menu_slot» en el layout (warMod).")
+         Component.literal(Msg.raw("warmod.ui.fm_slot_text.2")),
+         Component.literal(Msg.raw("warmod.ui.fm_slot_text.3")),
+         Component.literal(Msg.raw("warmod.ui.fm_slot_text.4"))
       };
    }
 }

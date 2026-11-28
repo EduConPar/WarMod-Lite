@@ -1,5 +1,6 @@
 package com.warmod.client.fancymenu;
 
+import com.warmod.i18n.Msg;
 import de.keksuccino.fancymenu.customization.element.AbstractElement;
 import de.keksuccino.fancymenu.customization.element.ElementBuilder;
 import de.keksuccino.fancymenu.customization.element.SerializedElement;
@@ -44,15 +45,15 @@ public class ColorPickerBuilder extends ElementBuilder<ColorPickerElement, Color
 
    @Override
    public Component getDisplayName(AbstractElement element) {
-      return Component.literal("Rueda de color");
+      return Component.literal(Msg.raw("warmod.ui.fm_color.1"));
    }
 
    @Override
    public Component[] getDescription(AbstractElement element) {
       return new Component[]{
-         Component.literal("Un cuadrado de color y una barra de tono que se"),
-         Component.literal("arrastran; el color va en hexadecimal a una variable."),
-         Component.literal("La variable es «picker_variable» en el layout (warMod).")
+         Component.literal(Msg.raw("warmod.ui.fm_color.2")),
+         Component.literal(Msg.raw("warmod.ui.fm_color.3")),
+         Component.literal(Msg.raw("warmod.ui.fm_color.4"))
       };
    }
 }

@@ -37,38 +37,38 @@ public class RolesScreen implements MenuScreen {
       this.shown.clear();
       int viewerRank = viewerRank(menu, org);
 
-      menu.container().setItem(4, Icons.of(Items.WRITABLE_BOOK, "§dRoles de " + org.displayName(),
-         "§7" + org.roles().size() + " roles, de arriba abajo",
+      menu.container().setItem(4, Icons.of(Items.WRITABLE_BOOK, Msg.raw("warmod.ui.roles.1") + org.displayName(),
+         "§7" + org.roles().size() + Msg.raw("warmod.ui.roles.2"),
          "",
-         "§7Cuanto más arriba, más manda. Solo tocas",
-         "§7los que están por debajo del tuyo: ni el",
-         "§7propio ni ninguno de encima.",
+         Msg.raw("warmod.ui.roles.3"),
+         Msg.raw("warmod.ui.roles.4"),
+         Msg.raw("warmod.ui.roles.5"),
          "",
-         "§8El líder lo puede todo y no se edita ni se borra.",
-         "§8El miembro no se borra, pero sus permisos sí se cambian."));
+         Msg.raw("warmod.ui.roles.6"),
+         Msg.raw("warmod.ui.roles.7")));
 
-      menu.container().setItem(NEW_ROLE, Icons.plusHead("§aNuevo rol",
-         List.of("§7Nace abajo del todo y sin permisos.",
-            "§7Súbelo y repártele lo que quieras.",
-            "", "§eClic para ponerle nombre")));
+      menu.container().setItem(NEW_ROLE, Icons.plusHead(Msg.raw("warmod.ui.roles.8"),
+         List.of(Msg.raw("warmod.ui.roles.9"),
+            Msg.raw("warmod.ui.roles.10"),
+            "", Msg.raw("warmod.ui.roles.11"))));
 
       List<ItemStack> cards = new ArrayList<>();
       for (NationRole role : org.rolesByRank()) {
          this.shown.add(role.id);
          boolean editable = role.rank > viewerRank && !role.isLeader();
          List<String> lore = new ArrayList<>();
-         lore.add("§8Posición " + (role.rank + 1) + " de " + org.roles().size());
-         lore.add("§7" + countWith(org, role) + " con este rol");
-         lore.add("§7" + (role.isLeader() ? org.permissionCatalog().size() : role.permissions.size()) + " permisos");
+         lore.add(Msg.raw("warmod.ui.roles.12") + (role.rank + 1) + Msg.raw("warmod.ui.roles.13") + org.roles().size());
+         lore.add("§7" + countWith(org, role) + Msg.raw("warmod.ui.roles.14"));
+         lore.add("§7" + (role.isLeader() ? org.permissionCatalog().size() : role.permissions.size()) + Msg.raw("warmod.ui.roles.15"));
          lore.add("");
          if (role.isLeader()) {
-            lore.add("§8El líder lo puede todo: no se edita");
+            lore.add(Msg.raw("warmod.ui.roles.16"));
          } else if (!editable) {
-            lore.add("§8No está por debajo de tu rol");
+            lore.add(Msg.raw("warmod.ui.roles.17"));
          } else {
-            lore.add("§eClic para editarlo");
-            lore.add("§eMayúsculas + clic para subirlo un puesto");
-            lore.add("§eMayúsculas + clic derecho para bajarlo");
+            lore.add(Msg.raw("warmod.ui.roles.18"));
+            lore.add(Msg.raw("warmod.ui.roles.19"));
+            lore.add(Msg.raw("warmod.ui.roles.20"));
          }
 
          cards.add(Icons.titled(Icons.roleItem(role), role.coloured(), lore));
@@ -122,7 +122,7 @@ public class RolesScreen implements MenuScreen {
          var painter = menu.painter();
          String origin = menu.originId();
          Runnable back = () -> NationMenu.open(state, painter, player, org, new RolesScreen(), origin);
-         TextPrompt.open(player, "Nombre del rol", "", List.of("§7Escribe cómo se llamará", "§7y recoge el resultado"), name -> {
+         TextPrompt.open(player, Msg.raw("warmod.ui.roles.21"), "", List.of(Msg.raw("warmod.ui.roles.22"), Msg.raw("warmod.ui.roles.23")), name -> {
             if (state.createRole(org, name).isEmpty()) {
                player.sendSystemMessage(Msg.err("warmod.nation.role.create.err", name.trim()));
             } else {

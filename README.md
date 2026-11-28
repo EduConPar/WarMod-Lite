@@ -4,8 +4,8 @@ Cada carpeta es un proyecto de Gradle independiente para un loader y una versió
 
 | Carpeta | Versión del mod |
 |---|---|
-| `neoforge-1.21.1/` | 0.3.6-lite |
-| `fabric-1.21.11/` | 0.3.5-lite |
+| `neoforge-1.21.1/` | 0.3.7-lite |
+| `fabric-1.21.11/` | 0.3.7-lite |
 
 Compilar una versión:
 

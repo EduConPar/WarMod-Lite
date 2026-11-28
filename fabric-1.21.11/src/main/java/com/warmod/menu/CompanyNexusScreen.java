@@ -1,5 +1,6 @@
 package com.warmod.menu;
 
+import com.warmod.i18n.Msg;
 import com.warmod.company.CompanyService;
 import com.warmod.domain.Company;
 import com.warmod.domain.CompanyPermission;
@@ -63,24 +64,24 @@ public class CompanyNexusScreen implements MenuScreen {
       var entity = CompanyService.get().findEntity(menu.player().level().getServer(), company);
       List<String> info = new ArrayList<>();
       if (company.nexus != null) {
-         info.add("§7Plantado en §f" + CompanyService.coords(company.nexus));
+         info.add(Msg.raw("warmod.ui.company_nexus.1") + CompanyService.coords(company.nexus));
          info.add("§8" + company.nexus.dimension);
-         entity.ifPresent(e -> info.add("§7Vida: §c" + (int)Math.ceil(e.getHealth()) + "§7/" + (int)e.getMaxHealth()));
+         entity.ifPresent(e -> info.add(Msg.raw("warmod.ui.company_nexus.2") + (int)Math.ceil(e.getHealth()) + "§7/" + (int)e.getMaxHealth()));
          info.add(now >= company.moveCooldownUntil
-            ? "§aSe puede mover ya"
-            : "§7Se podrá mover en §f" + CompanyService.remaining(company.moveCooldownUntil, now));
+            ? Msg.raw("warmod.ui.company_nexus.3")
+            : Msg.raw("warmod.ui.company_nexus.4") + CompanyService.remaining(company.moveCooldownUntil, now));
          info.add("");
-         info.add("§7Protege los 3×3 chunks de alrededor");
+         info.add(Msg.raw("warmod.ui.company_nexus.5"));
       } else {
-         info.add(company.nexusDestroyed ? "§cOs rompieron el nexo" : "§7Sin nexo plantado");
+         info.add(company.nexusDestroyed ? Msg.raw("warmod.ui.company_nexus.6") : Msg.raw("warmod.ui.company_nexus.7"));
          if (company.relocateDeadline > 0L) {
-            info.add("§7Plantadlo antes de §f" + CompanyService.remaining(company.relocateDeadline, now));
-            info.add("§7o la compañía se disolverá");
+            info.add(Msg.raw("warmod.ui.company_nexus.8") + CompanyService.remaining(company.relocateDeadline, now));
+            info.add(Msg.raw("warmod.ui.company_nexus.9"));
          }
       }
 
       menu.container().setItem(INFO, CompanyBook.withNexusBanner(
-         Icons.of(Items.LODESTONE, "§6Nexo del campamento", info.toArray(String[]::new)), company));
+         Icons.of(Items.LODESTONE, Msg.raw("warmod.ui.company_nexus.10"), info.toArray(String[]::new)), company));
 
       // Para el libro, una cosa por casilla, con el texto en el nombre.
       if (company.nexus != null) {
@@ -89,7 +90,7 @@ public class CompanyNexusScreen implements MenuScreen {
          // Para la barra del libro, el porcentaje de vida; sin el nexo cargado, la barra queda vacía.
          String percent = entity.map(e -> String.valueOf(Math.round(100.0F * e.getHealth() / Math.max(1.0F, e.getMaxHealth())))).orElse(demo ? "75" : "0");
          menu.container().setItem(HEALTH, com.warmod.fancymenu.MenuMirror.withScreenText(Icons.of(Items.RED_DYE, "§4♥ §r" + health,
-            entity.isPresent() || demo ? "§7Vida del nexo" : "§7El nexo no está cargado: nadie anda cerca"), percent));
+            entity.isPresent() || demo ? Msg.raw("warmod.ui.company_nexus.11") : Msg.raw("warmod.ui.company_nexus.12")), percent));
          menu.container().setItem(COORDS, Icons.of(Items.COMPASS,
             "X " + (int)Math.floor(company.nexus.x) + "  Y " + (int)Math.floor(company.nexus.y) + "  Z " + (int)Math.floor(company.nexus.z),
             "§8" + company.nexus.dimension));
@@ -99,49 +100,49 @@ public class CompanyNexusScreen implements MenuScreen {
 
       boolean canMoveIt = Protection.hasPermission(menu.state(), company, menu.player().getUUID(), CompanyPermission.NEXUS.id());
       if (canMoveIt && company.nexus == null) {
-         menu.container().setItem(PLACE, Icons.of(Items.WHITE_BANNER, "§aPlantar aquí",
-            "§7Clava el nexo donde estás ahora",
-            "§7No puede pisar chunks de una nación",
-            "§7ni el campamento de otra compañía",
-            "", "§eClic para plantarlo"));
+         menu.container().setItem(PLACE, Icons.of(Items.WHITE_BANNER, Msg.raw("warmod.ui.company_nexus.13"),
+            Msg.raw("warmod.ui.company_nexus.14"),
+            Msg.raw("warmod.ui.company_nexus.15"),
+            Msg.raw("warmod.ui.company_nexus.16"),
+            "", Msg.raw("warmod.ui.company_nexus.17")));
       }
 
       if (canMoveIt && company.nexus != null) {
          boolean armed = this.armed == PICK_UP;
          String time = CompanyService.remaining(now + (long)(com.warmod.WarMod.config.nexusRelocateHours * 3_600_000L), now);
-         var item = Icons.of(armed ? Items.BARRIER : Items.BARREL, armed ? "§c¿Seguro?" : "§eMover el nexo",
-            "§7Lo retiras con el almacén intacto",
-            "§7y tendréis §f" + time + "§7 para plantarlo",
+         var item = Icons.of(armed ? Items.BARRIER : Items.BARREL, armed ? Msg.raw("warmod.ui.company_nexus.18") : Msg.raw("warmod.ui.company_nexus.19"),
+            Msg.raw("warmod.ui.company_nexus.20"),
+            Msg.raw("warmod.ui.company_nexus.21") + time + Msg.raw("warmod.ui.company_nexus.22"),
             "",
-            armed ? "§cClic otra vez para retirarlo" : "§eClic para retirarlo");
+            armed ? Msg.raw("warmod.ui.company_nexus.23") : Msg.raw("warmod.ui.company_nexus.24"));
          // El panel de confirmación del libro.
          menu.container().setItem(PICK_UP, armed ? com.warmod.fancymenu.MenuMirror.withScreenText(item,
-            "Retiras el nexo con el almacén intacto y tendréis " + time + " para plantarlo en otro sitio. "
-               + "Si no lo plantáis a tiempo, la compañía se disolverá.") : item);
+            Msg.raw("warmod.ui.company_nexus.25") + time + Msg.raw("warmod.ui.company_nexus.26")
+               + Msg.raw("warmod.ui.company_nexus.27")) : item);
       }
 
       // Sin permiso, el botón se ve apagado.
       if (!canMoveIt) {
          menu.container().setItem(company.nexus == null ? PLACE : PICK_UP,
-            Icons.disabled(company.nexus == null ? "Plantar" : "Mover", "Tu rol no puede mover el nexo"));
+            Icons.disabled(company.nexus == null ? Msg.raw("warmod.ui.company_nexus.28") : Msg.raw("warmod.ui.company_nexus.29"), Msg.raw("warmod.ui.company_nexus.30")));
       }
 
       boolean canSettle = Protection.hasPermission(menu.state(), company, menu.player().getUUID(), CompanyPermission.COMPANY.id());
       if (company.nexus != null && !canSettle) {
-         menu.container().setItem(EVOLVE, Icons.disabled("Nación", "Tu rol no puede asentar la compañía"));
+         menu.container().setItem(EVOLVE, Icons.disabled(Msg.raw("warmod.ui.company_nexus.31"), Msg.raw("warmod.ui.company_nexus.32")));
       }
 
       if (company.nexus != null && canSettle) {
          boolean armed = this.armed == EVOLVE;
-         var item = Icons.of(armed ? Items.BARRIER : Items.BELL, armed ? "§c¿Seguro?" : "§bAsentarse como nación",
-            "§7La compañía se convierte en nación",
-            "§7y reclama los 9 chunks del campamento",
-            "§7El almacén queda en un cofre doble",
+         var item = Icons.of(armed ? Items.BARRIER : Items.BELL, armed ? Msg.raw("warmod.ui.company_nexus.18") : Msg.raw("warmod.ui.company_nexus.33"),
+            Msg.raw("warmod.ui.company_nexus.34"),
+            Msg.raw("warmod.ui.company_nexus.35"),
+            Msg.raw("warmod.ui.company_nexus.36"),
             "",
-            armed ? "§cClic otra vez para asentarse" : "§eClic para asentarse");
+            armed ? Msg.raw("warmod.ui.company_nexus.37") : Msg.raw("warmod.ui.company_nexus.38"));
          menu.container().setItem(EVOLVE, armed ? com.warmod.fancymenu.MenuMirror.withScreenText(item,
-            "La compañía se convierte en nación y reclama los 9 chunks del campamento. "
-               + "El almacén queda en un cofre doble. No se puede deshacer.") : item);
+            Msg.raw("warmod.ui.company_nexus.39")
+               + Msg.raw("warmod.ui.company_nexus.40")) : item);
       }
 
       menu.container().setItem(BACK, Icons.back());
@@ -149,7 +150,7 @@ public class CompanyNexusScreen implements MenuScreen {
 
    /** El estandarte con el nombre de la compañía en su color de relleno, y el de borde para el contorno. */
    private static net.minecraft.world.item.ItemStack title(NationMenu menu, Company company) {
-      var stack = Icons.banner(company.banner, menu.player().level().registryAccess(), company.displayName, List.of("§7Compañía de mercenarios"));
+      var stack = Icons.banner(company.banner, menu.player().level().registryAccess(), company.displayName, List.of(Msg.raw("warmod.ui.company_nexus.41")));
       Integer fill = CompanyBook.fill(company);
       Integer border = CompanyBook.border(company);
       stack.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, net.minecraft.network.chat.Component.literal(company.displayName)
@@ -166,15 +167,15 @@ public class CompanyNexusScreen implements MenuScreen {
    private static String status(Company company, long now) {
       if (company.nexus != null) {
          return now >= company.moveCooldownUntil
-            ? "Se puede mover"
-            : "Se podrá mover en " + CompanyService.remaining(company.moveCooldownUntil, now);
+            ? Msg.raw("warmod.ui.company_nexus.42")
+            : Msg.raw("warmod.ui.company_nexus.43") + CompanyService.remaining(company.moveCooldownUntil, now);
       }
 
       if (company.relocateDeadline > 0L) {
-         return "Plantadlo antes de " + CompanyService.remaining(company.relocateDeadline, now);
+         return Msg.raw("warmod.ui.company_nexus.44") + CompanyService.remaining(company.relocateDeadline, now);
       }
 
-      return company.nexusDestroyed ? "Os rompieron el nexo" : "Sin nexo plantado";
+      return company.nexusDestroyed ? Msg.raw("warmod.ui.company_nexus.45") : Msg.raw("warmod.ui.company_nexus.46");
    }
 
    @Override

@@ -1,5 +1,6 @@
 package com.warmod.menu;
 
+import com.warmod.i18n.Msg;
 import com.warmod.company.CompanyService;
 import com.warmod.contract.ContractService;
 import com.warmod.domain.Company;
@@ -44,7 +45,7 @@ public class MercenariesMenu extends ButtonMenu {
 
    public static void open(ServerPlayer player, WarState state, Zone nation, Runnable back) {
       String nationId = nation == null ? null : nation.id;
-      ButtonMenu.open(player, "Mercenarios", (id, inv, c, p) -> new MercenariesMenu(id, inv, c, p, state, nationId, back));
+      ButtonMenu.open(player, Msg.raw("warmod.ui.mercenaries.1"), (id, inv, c, p) -> new MercenariesMenu(id, inv, c, p, state, nationId, back));
    }
 
    private MercenariesMenu(int id, Inventory inventory, SimpleContainer container, ServerPlayer player, WarState state, String nationId, Runnable back) {
@@ -84,22 +85,22 @@ public class MercenariesMenu extends ButtonMenu {
       for (int i = 0; i < this.shown.size(); i++) {
          Company company = this.shown.get(i);
          List<String> lore = new ArrayList<>();
-         lore.add("§7" + company.everyone().size() + " mercenarios");
-         lore.add(company.nexus != null ? "§7Campamento plantado" : "§8Sin campamento");
+         lore.add("§7" + company.everyone().size() + Msg.raw("warmod.ui.mercenaries.2"));
+         lore.add(company.nexus != null ? Msg.raw("warmod.ui.mercenaries.3") : Msg.raw("warmod.ui.mercenaries.4"));
          this.state.contracts().permanentOf(company.id)
-            .ifPresent(c -> lore.add("§6En permanencia con " + ContractService.get().nationName(c)));
+            .ifPresent(c -> lore.add(Msg.raw("warmod.ui.mercenaries.5") + ContractService.get().nationName(c)));
          this.nation().ifPresent(n -> {
             long open = this.state.contracts().ofCompany(company.id).stream()
                .filter(c -> c.nationId.equals(n.id) && !c.status.closed()).count();
             if (open > 0) {
-               lore.add("§e" + open + " contratos abiertos con " + n.displayName);
+               lore.add("§e" + open + Msg.raw("warmod.ui.mercenaries.6") + n.displayName);
             }
          });
          lore.add("");
-         lore.add("§eClic: ver sus miembros");
-         lore.add("§eClic derecho: escribirles");
+         lore.add(Msg.raw("warmod.ui.mercenaries.7"));
+         lore.add(Msg.raw("warmod.ui.mercenaries.8"));
          if (canOffer) {
-            lore.add("§aShift+clic: ofrecerles un contrato");
+            lore.add(Msg.raw("warmod.ui.mercenaries.9"));
          }
 
          set(i, Icons.banner(company.banner, this.player.level().registryAccess(), "§f⚔ " + company.displayName, lore));
@@ -110,15 +111,15 @@ public class MercenariesMenu extends ButtonMenu {
       }
 
       if (this.page > 0) {
-         set(PREV, Icons.of(Items.ARROW, "§fPágina anterior"));
+         set(PREV, Icons.of(Items.ARROW, Msg.raw("warmod.ui.mercenaries.10")));
       }
 
       if (this.page < pages - 1) {
-         set(NEXT, Icons.of(Items.ARROW, "§fPágina siguiente"));
+         set(NEXT, Icons.of(Items.ARROW, Msg.raw("warmod.ui.mercenaries.11")));
       }
 
-      set(INFO, Icons.of(Items.IRON_SWORD, "§6Compañías de mercenarios", "§7" + all.size() + " en el servidor",
-         "§7Fundar una: /compania crear <nombre>"));
+      set(INFO, Icons.of(Items.IRON_SWORD, Msg.raw("warmod.ui.mercenaries.12"), "§7" + all.size() + Msg.raw("warmod.ui.mercenaries.13"),
+         Msg.raw("warmod.ui.mercenaries.14")));
    }
 
    private void buildMembers(Company company) {
@@ -132,8 +133,8 @@ public class MercenariesMenu extends ButtonMenu {
       }
 
       set(INFO, Icons.banner(company.banner, this.player.level().registryAccess(), "§f⚔ " + company.displayName,
-         List.of("§7" + people.size() + " mercenarios",
-            company.nexus != null ? "§7Campamento en " + CompanyService.coords(company.nexus) : "§8Sin campamento")));
+         List.of("§7" + people.size() + Msg.raw("warmod.ui.mercenaries.2"),
+            company.nexus != null ? Msg.raw("warmod.ui.mercenaries.15") + CompanyService.coords(company.nexus) : Msg.raw("warmod.ui.mercenaries.4"))));
       set(BACK, Icons.back());
    }
 

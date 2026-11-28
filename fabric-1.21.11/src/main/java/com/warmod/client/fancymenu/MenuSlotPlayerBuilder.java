@@ -1,5 +1,6 @@
 package com.warmod.client.fancymenu;
 
+import com.warmod.i18n.Msg;
 import de.keksuccino.fancymenu.customization.element.AbstractElement;
 import de.keksuccino.fancymenu.customization.element.ElementBuilder;
 import de.keksuccino.fancymenu.customization.element.SerializedElement;
@@ -48,15 +49,15 @@ public class MenuSlotPlayerBuilder extends ElementBuilder<MenuSlotPlayerElement,
 
    @Override
    public Component getDisplayName(AbstractElement element) {
-      return Component.literal("Jugador de casilla" + (element instanceof MenuSlotPlayerElement player ? " " + player.slot : ""));
+      return Component.literal(Msg.raw("warmod.ui.fm_slot_player.1") + (element instanceof MenuSlotPlayerElement player ? " " + player.slot : ""));
    }
 
    @Override
    public Component[] getDescription(AbstractElement element) {
       return new Component[]{
-         Component.literal("Un jugador de cuerpo entero: la cabeza de la"),
-         Component.literal("casilla dice quién es y las seis siguientes qué lleva."),
-         Component.literal("La casilla es «menu_slot» en el layout (warMod).")
+         Component.literal(Msg.raw("warmod.ui.fm_slot_player.2")),
+         Component.literal(Msg.raw("warmod.ui.fm_slot_player.3")),
+         Component.literal(Msg.raw("warmod.ui.fm_slot_player.4"))
       };
    }
 }

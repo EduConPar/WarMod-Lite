@@ -1,5 +1,6 @@
 package com.warmod.client.fancymenu;
 
+import com.warmod.i18n.Msg;
 import de.keksuccino.fancymenu.customization.element.AbstractElement;
 import de.keksuccino.fancymenu.customization.element.ElementBuilder;
 import de.keksuccino.fancymenu.customization.element.SerializedElement;
@@ -48,15 +49,15 @@ public class MenuSlotNexusBuilder extends ElementBuilder<MenuSlotNexusElement, M
 
    @Override
    public Component getDisplayName(AbstractElement element) {
-      return Component.literal("Nexo de casilla" + (element instanceof MenuSlotNexusElement nexus ? " " + nexus.slot : ""));
+      return Component.literal(Msg.raw("warmod.ui.fm_slot_nexus.1") + (element instanceof MenuSlotNexusElement nexus ? " " + nexus.slot : ""));
    }
 
    @Override
    public Component[] getDescription(AbstractElement element) {
       return new Component[]{
-         Component.literal("El nexo de la compañía con su estandarte,"),
-         Component.literal("el que trae una casilla del menú de detrás."),
-         Component.literal("La casilla es «menu_slot» en el layout (warMod).")
+         Component.literal(Msg.raw("warmod.ui.fm_slot_nexus.2")),
+         Component.literal(Msg.raw("warmod.ui.fm_slot_nexus.3")),
+         Component.literal(Msg.raw("warmod.ui.fm_slot_nexus.4"))
       };
    }
 }

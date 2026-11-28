@@ -1,5 +1,6 @@
 package com.warmod.menu;
 
+import com.warmod.i18n.Msg;
 import com.warmod.domain.WarRecord;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -58,10 +59,10 @@ public class WarEventsScreen implements WarScreen {
       this.page = Math.max(0, Math.min(this.page, pages - 1));
 
       int total = days.stream().mapToInt(e -> e.getValue().size()).sum();
-      menu.container().setItem(4, Icons.of(Items.BOOKSHELF, "§bLo que pasó en " + record.name,
-         "§7" + total + " sucesos en §f" + days.size() + " §7días",
+      menu.container().setItem(4, Icons.of(Items.BOOKSHELF, Msg.raw("warmod.ui.war_events.1") + record.name,
+         "§7" + total + Msg.raw("warmod.ui.war_events.2") + days.size() + Msg.raw("warmod.ui.war_events.3"),
          "",
-         "§8Las batallas salen aquí también, en su día."));
+         Msg.raw("warmod.ui.war_events.4")));
 
       int from = this.page * PER_PAGE;
       for (int i = from; i < days.size() && i - from < PER_PAGE; i++) {
@@ -69,16 +70,16 @@ public class WarEventsScreen implements WarScreen {
       }
 
       if (days.isEmpty()) {
-         menu.container().setItem(22, Icons.of(Items.BARRIER, "§7No se anotó nada de esta guerra"));
+         menu.container().setItem(22, Icons.of(Items.BARRIER, Msg.raw("warmod.ui.war_events.5")));
       }
 
       if (pages > 1) {
          if (this.page > 0) {
-            menu.container().setItem(PREV, Icons.of(Items.ARROW, "§7← Página " + this.page));
+            menu.container().setItem(PREV, Icons.of(Items.ARROW, Msg.raw("warmod.ui.war_events.6") + this.page));
          }
 
          if (this.page < pages - 1) {
-            menu.container().setItem(NEXT, Icons.of(Items.ARROW, "§7Página " + (this.page + 2) + " →"));
+            menu.container().setItem(NEXT, Icons.of(Items.ARROW, Msg.raw("warmod.ui.war_events.7") + (this.page + 2) + " →"));
          }
       }
 
@@ -98,16 +99,16 @@ public class WarEventsScreen implements WarScreen {
       int number = 0;
       for (WarRecord.BattleRecord battle : record.battles) {
          number++;
-         String name = battle.name != null && !battle.name.isBlank() ? battle.name : "Batalla " + number;
+         String name = battle.name != null && !battle.name.isBlank() ? battle.name : Msg.raw("warmod.ui.war_events.8") + number;
          all.add(new Object[]{battle.foughtAt, battle.foughtAtServerDate,
-            "§c⚔ " + name + " §8— " + battle.deaths + " muertos, " + Math.max(1L, battle.durationMillis / 60000L) + " min"});
+            "§c⚔ " + name + " §8— " + battle.deaths + Msg.raw("warmod.ui.war_events.9") + Math.max(1L, battle.durationMillis / 60000L) + " min"});
       }
 
       all.sort((a, b) -> Long.compare((Long)a[0], (Long)b[0]));
 
       Map<String, List<String>> days = new LinkedHashMap<>();
       for (Object[] entry : all) {
-         String day = entry[1] == null ? "Sin fecha del calendario" : (String)entry[1];
+         String day = entry[1] == null ? Msg.raw("warmod.ui.war_events.10") : (String)entry[1];
          days.computeIfAbsent(day, k -> new ArrayList<>()).add((String)entry[2]);
       }
 
@@ -120,7 +121,7 @@ public class WarEventsScreen implements WarScreen {
 
    private static ItemStack dayIcon(String day, List<String> lines) {
       List<String> lore = new ArrayList<>();
-      lore.add("§7" + lines.size() + (lines.size() == 1 ? " suceso" : " sucesos"));
+      lore.add("§7" + lines.size() + (lines.size() == 1 ? Msg.raw("warmod.ui.war_events.11") : Msg.raw("warmod.ui.war_events.12")));
       lore.add("");
       lore.addAll(lines);
       return Icons.titled(Items.CLOCK, "§e" + day, lore);

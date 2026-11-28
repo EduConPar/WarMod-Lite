@@ -47,24 +47,24 @@ public class CustomizeScreen extends ZoneScreen {
       }
 
       menu.container().setItem(NAME, Icons.of(Items.NAME_TAG, "§f" + zone.displayName,
-         "§7El nombre que se ve en el mapa",
-         "", "§eClic para cambiarlo"));
+         Msg.raw("warmod.ui.customize.1"),
+         "", Msg.raw("warmod.ui.customize.2")));
 
-      menu.container().setItem(FILL_ROW - 1, Icons.of(Items.PAINTING, "§dColor de relleno",
-         "§7El interior de la nación en el Dynmap",
-         "§7Ahora: §f" + hex(zone.fillColor)));
-      menu.container().setItem(BORDER_ROW - 1, Icons.of(Items.ITEM_FRAME, "§dColor del borde",
-         "§7La línea del contorno en el Dynmap",
-         "§7Ahora: §f" + hex(zone.color)));
+      menu.container().setItem(FILL_ROW - 1, Icons.of(Items.PAINTING, Msg.raw("warmod.ui.customize.3"),
+         Msg.raw("warmod.ui.customize.4"),
+         Msg.raw("warmod.ui.customize.5") + hex(zone.fillColor)));
+      menu.container().setItem(BORDER_ROW - 1, Icons.of(Items.ITEM_FRAME, Msg.raw("warmod.ui.customize.6"),
+         Msg.raw("warmod.ui.customize.7"),
+         Msg.raw("warmod.ui.customize.5") + hex(zone.color)));
 
-      menu.container().setItem(FILL_HEX, Icons.of(Items.WRITABLE_BOOK, "§dRelleno exacto",
-         "§7Escribe el hexadecimal, sin la almohadilla",
-         "§7Ahora: §f" + hex(zone.fillColor),
-         "", "§eClic para escribirlo"));
-      menu.container().setItem(BORDER_HEX, Icons.of(Items.WRITABLE_BOOK, "§dBorde exacto",
-         "§7Escribe el hexadecimal, sin la almohadilla",
-         "§7Ahora: §f" + hex(zone.color),
-         "", "§eClic para escribirlo"));
+      menu.container().setItem(FILL_HEX, Icons.of(Items.WRITABLE_BOOK, Msg.raw("warmod.ui.customize.8"),
+         Msg.raw("warmod.ui.customize.9"),
+         Msg.raw("warmod.ui.customize.5") + hex(zone.fillColor),
+         "", Msg.raw("warmod.ui.customize.10")));
+      menu.container().setItem(BORDER_HEX, Icons.of(Items.WRITABLE_BOOK, Msg.raw("warmod.ui.customize.11"),
+         Msg.raw("warmod.ui.customize.9"),
+         Msg.raw("warmod.ui.customize.5") + hex(zone.color),
+         "", Msg.raw("warmod.ui.customize.10")));
 
       for (int i = 0; i < PALETTE.length && i < 16; i++) {
          menu.container().setItem(FILL_ROW + i % 8 + (i / 8) * 9, wool(PALETTE[i], "relleno"));
@@ -72,11 +72,11 @@ public class CustomizeScreen extends ZoneScreen {
       }
 
       List<String> bannerLore = new ArrayList<>();
-      bannerLore.add(zone.banner == null ? "§7Sin estandarte" : "§7Estandarte fijado");
+      bannerLore.add(zone.banner == null ? Msg.raw("warmod.ui.customize.12") : Msg.raw("warmod.ui.customize.13"));
       bannerLore.add("");
-      bannerLore.add("§eClic con un estandarte en la mano");
-      bannerLore.add("§7Clic derecho para quitarlo");
-      menu.container().setItem(BANNER, Icons.titled(Items.WHITE_BANNER, "§6Estandarte", bannerLore));
+      bannerLore.add(Msg.raw("warmod.ui.customize.14"));
+      bannerLore.add(Msg.raw("warmod.ui.customize.15"));
+      menu.container().setItem(BANNER, Icons.titled(Items.WHITE_BANNER, Msg.raw("warmod.ui.customize.16"), bannerLore));
 
       menu.container().setItem(BACK, Icons.back());
    }
@@ -105,12 +105,12 @@ public class CustomizeScreen extends ZoneScreen {
          net.minecraft.core.registries.BuiltInRegistries.ITEM
             .getValue(net.minecraft.resources.Identifier.withDefaultNamespace(color.getSerializedName() + "_wool")),
          "§f" + color.getSerializedName(),
-         "§eClic para usarlo como " + what
+         Msg.raw("warmod.ui.customize.17") + what
       );
    }
 
    static String hex(Integer color) {
-      return color == null ? "sin fijar" : String.format("#%06X", color & 0xFFFFFF);
+      return color == null ? Msg.raw("warmod.ui.customize.18") : String.format("#%06X", color & 0xFFFFFF);
    }
 
    @Override
@@ -125,8 +125,8 @@ public class CustomizeScreen extends ZoneScreen {
       }
 
       if (slot == NAME) {
-         prompt(menu, zone, player, "Nombre de la nación", zone.displayName,
-            List.of("§7Escribe el nombre nuevo", "§7y recoge el resultado"),
+         prompt(menu, zone, player, Msg.raw("warmod.ui.customize.19"), zone.displayName,
+            List.of(Msg.raw("warmod.ui.customize.20"), Msg.raw("warmod.ui.customize.21")),
             name -> {
                menu.state().rename(zone, name);
                player.sendSystemMessage(Msg.ok("warmod.nation.renamed", name));
@@ -143,7 +143,7 @@ public class CustomizeScreen extends ZoneScreen {
             zone.banner = bannerFrom(held, bannerItem);
             menu.state().markChanged();
          } else {
-            player.sendSystemMessage(ListScreen.suggest("Ponte un estandarte en la mano, o usa", "/nation banner"));
+            player.sendSystemMessage(ListScreen.suggest(Msg.raw("warmod.ui.customize.22"), "/nation banner"));
             return;
          }
 
@@ -153,8 +153,8 @@ public class CustomizeScreen extends ZoneScreen {
 
       if (slot == FILL_HEX || slot == BORDER_HEX) {
          boolean fill = slot == FILL_HEX;
-         prompt(menu, zone, player, fill ? "Color de relleno" : "Color del borde", hexDigits(fill ? zone.fillColor : zone.color),
-            List.of("§7Seis dígitos hexadecimales", "§7por ejemplo FF8800"),
+         prompt(menu, zone, player, fill ? Msg.raw("warmod.ui.customize.23") : Msg.raw("warmod.ui.customize.24"), hexDigits(fill ? zone.fillColor : zone.color),
+            List.of(Msg.raw("warmod.ui.customize.25"), Msg.raw("warmod.ui.customize.26")),
             text -> {
                OptionalInt parsed = ColorUtil.parse(text);
                if (parsed.isEmpty()) {

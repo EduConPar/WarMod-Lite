@@ -47,7 +47,8 @@ public enum CompanyPermission implements Permission {
 
    @Override
    public String label() {
-      return this.label;
+      // this.label es la referencia en español; se enseña en el idioma del servidor.
+      return com.warmod.i18n.Msg.raw("warmod.ui.perm.company." + this.name().toLowerCase(java.util.Locale.ROOT));
    }
 
    @Override

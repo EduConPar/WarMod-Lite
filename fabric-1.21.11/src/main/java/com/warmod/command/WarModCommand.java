@@ -45,7 +45,7 @@ public final class WarModCommand {
       } catch (Exception e) {
          // Un JSON mal escrito no puede dejar el servidor sin config: se queda la que había.
          WarMod.LOGGER.error("No se pudo recargar config/warmod.json", e);
-         source.sendFailure(Component.literal("§cNo se pudo leer config/warmod.json; sigue la de antes. Mira el log: " + e.getMessage()));
+         source.sendFailure(Component.literal(Msg.raw("warmod.ui.warmod_cmd.1") + e.getMessage()));
          return 0;
       }
 
@@ -54,13 +54,13 @@ public final class WarModCommand {
       run(problems, "gracia de naciones", () -> com.warmod.protection.NationGrace.configure(after.nationWarGraceDays));
       run(problems, "idioma", () -> Msg.init(after.language()));
       List<String> restart = changedSwitches(before, after);
-      source.sendSuccess(() -> Component.literal("§aConfig de warMod recargada."), true);
+      source.sendSuccess(() -> Component.literal(Msg.raw("warmod.ui.warmod_cmd.2")), true);
       if (!restart.isEmpty()) {
-         source.sendSuccess(() -> Component.literal("§eHace falta reiniciar para que cuente: §f" + String.join(", ", restart)), false);
+         source.sendSuccess(() -> Component.literal(Msg.raw("warmod.ui.warmod_cmd.3") + String.join(", ", restart)), false);
       }
 
       if (!problems.isEmpty()) {
-         source.sendFailure(Component.literal("§cNo se pudo aplicar: " + String.join(", ", problems) + ". Mira el log."));
+         source.sendFailure(Component.literal(Msg.raw("warmod.ui.warmod_cmd.4") + String.join(", ", problems) + Msg.raw("warmod.ui.warmod_cmd.5")));
       }
 
       return 1;

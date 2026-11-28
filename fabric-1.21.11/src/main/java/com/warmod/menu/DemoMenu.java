@@ -1,5 +1,6 @@
 package com.warmod.menu;
 
+import com.warmod.i18n.Msg;
 import com.warmod.domain.BannerData;
 import com.warmod.domain.Company;
 import com.warmod.domain.CompanyPermission;
@@ -65,44 +66,44 @@ public final class DemoMenu {
       }
    }
 
-   private static final Person ALDRIC = person("Aldric", "Guerrero", 14,
+   private static final Person ALDRIC = person("Aldric", Msg.raw("warmod.ui.demo.1"), 14,
       Items.IRON_HELMET, Items.IRON_CHESTPLATE, Items.IRON_LEGGINGS, Items.IRON_BOOTS, Items.IRON_SWORD, Items.SHIELD);
-   private static final Person BRENNA = person("Brenna", "Arquera", 9,
+   private static final Person BRENNA = person("Brenna", Msg.raw("warmod.ui.demo.2"), 9,
       Items.LEATHER_HELMET, Items.LEATHER_CHESTPLATE, Items.LEATHER_LEGGINGS, Items.LEATHER_BOOTS, Items.BOW, Items.AIR);
-   private static final Person CASSIAN = person("Cassian", "Mago", 11,
+   private static final Person CASSIAN = person("Cassian", Msg.raw("warmod.ui.demo.3"), 11,
       Items.AIR, Items.LEATHER_CHESTPLATE, Items.LEATHER_LEGGINGS, Items.LEATHER_BOOTS, Items.BLAZE_ROD, Items.BOOK);
-   private static final Person DALIA = person("Dalia", "Clériga", 7,
+   private static final Person DALIA = person("Dalia", Msg.raw("warmod.ui.demo.4"), 7,
       Items.GOLDEN_HELMET, Items.CHAINMAIL_CHESTPLATE, Items.CHAINMAIL_LEGGINGS, Items.GOLDEN_BOOTS, Items.MACE, Items.SHIELD);
-   private static final Person EDMUND = person("Edmund", "Guerrero", 20,
+   private static final Person EDMUND = person("Edmund", Msg.raw("warmod.ui.demo.1"), 20,
       Items.DIAMOND_HELMET, Items.DIAMOND_CHESTPLATE, Items.DIAMOND_LEGGINGS, Items.DIAMOND_BOOTS, Items.DIAMOND_AXE, Items.SHIELD);
-   private static final Person FREYA = person("Freya", "Exploradora", 5,
+   private static final Person FREYA = person("Freya", Msg.raw("warmod.ui.demo.5"), 5,
       Items.AIR, Items.LEATHER_CHESTPLATE, Items.AIR, Items.LEATHER_BOOTS, Items.CROSSBOW, Items.AIR);
-   private static final Person GARETH = person("Gareth", "Guerrero", 17,
+   private static final Person GARETH = person("Gareth", Msg.raw("warmod.ui.demo.1"), 17,
       Items.NETHERITE_HELMET, Items.NETHERITE_CHESTPLATE, Items.IRON_LEGGINGS, Items.IRON_BOOTS, Items.NETHERITE_SWORD, Items.SHIELD);
-   private static final Person HELENA = person("Helena", "Maga", 16,
+   private static final Person HELENA = person("Helena", Msg.raw("warmod.ui.demo.6"), 16,
       Items.AIR, Items.CHAINMAIL_CHESTPLATE, Items.LEATHER_LEGGINGS, Items.LEATHER_BOOTS, Items.BLAZE_ROD, Items.AIR);
-   private static final Person IVO = person("Ivo", "Arquero", 12,
+   private static final Person IVO = person("Ivo", Msg.raw("warmod.ui.demo.7"), 12,
       Items.CHAINMAIL_HELMET, Items.LEATHER_CHESTPLATE, Items.LEATHER_LEGGINGS, Items.CHAINMAIL_BOOTS, Items.BOW, Items.AIR);
-   private static final Person JIMENA = person("Jimena", "Clériga", 3,
+   private static final Person JIMENA = person("Jimena", Msg.raw("warmod.ui.demo.4"), 3,
       Items.AIR, Items.LEATHER_CHESTPLATE, Items.AIR, Items.AIR, Items.WOODEN_SWORD, Items.AIR);
    /** Los que solo escriben cartas, para que el buzón tenga más de una página. */
    private static final List<Person> LETTER_WRITERS = List.of(
-      person("Kai", "Arquero", 4, Items.AIR, Items.AIR, Items.AIR, Items.AIR, Items.BOW, Items.AIR),
-      person("Lucía", "Maga", 6, Items.AIR, Items.AIR, Items.AIR, Items.AIR, Items.BOOK, Items.AIR),
-      person("Mateo", "Guerrero", 2, Items.AIR, Items.AIR, Items.AIR, Items.AIR, Items.STONE_SWORD, Items.AIR),
-      person("Nora", "Exploradora", 8, Items.AIR, Items.AIR, Items.AIR, Items.AIR, Items.CROSSBOW, Items.AIR),
-      person("Óscar", "Clérigo", 5, Items.AIR, Items.AIR, Items.AIR, Items.AIR, Items.MACE, Items.AIR),
-      person("Paula", "Guerrera", 10, Items.AIR, Items.AIR, Items.AIR, Items.AIR, Items.IRON_SWORD, Items.AIR),
-      person("Quim", "Mago", 1, Items.AIR, Items.AIR, Items.AIR, Items.AIR, Items.STICK, Items.AIR)
+      person("Kai", Msg.raw("warmod.ui.demo.7"), 4, Items.AIR, Items.AIR, Items.AIR, Items.AIR, Items.BOW, Items.AIR),
+      person("Lucía", Msg.raw("warmod.ui.demo.6"), 6, Items.AIR, Items.AIR, Items.AIR, Items.AIR, Items.BOOK, Items.AIR),
+      person("Mateo", Msg.raw("warmod.ui.demo.1"), 2, Items.AIR, Items.AIR, Items.AIR, Items.AIR, Items.STONE_SWORD, Items.AIR),
+      person("Nora", Msg.raw("warmod.ui.demo.5"), 8, Items.AIR, Items.AIR, Items.AIR, Items.AIR, Items.CROSSBOW, Items.AIR),
+      person("Óscar", Msg.raw("warmod.ui.demo.8"), 5, Items.AIR, Items.AIR, Items.AIR, Items.AIR, Items.MACE, Items.AIR),
+      person("Paula", Msg.raw("warmod.ui.demo.9"), 10, Items.AIR, Items.AIR, Items.AIR, Items.AIR, Items.IRON_SWORD, Items.AIR),
+      person("Quim", Msg.raw("warmod.ui.demo.3"), 1, Items.AIR, Items.AIR, Items.AIR, Items.AIR, Items.STICK, Items.AIR)
    );
    private static final String[] LETTER_TEXTS = {
-      "¿Seguís buscando gente? Puedo ir a todas las guerras de la semana.",
-      "Os vendo flechas a buen precio, si os interesa.",
-      "¿Alguien me ayuda con una mazmorra este sábado?",
-      "He encontrado un sitio bonito para vuestro campamento, junto al río.",
-      "Gracias por escoltarme hasta la capital.",
-      "¿Cuándo es la próxima batalla? Quiero ir a mirar.",
-      "Hola, soy nuevo en el servidor. ¿Cómo funciona lo de los contratos?"
+      Msg.raw("warmod.ui.demo.10"),
+      Msg.raw("warmod.ui.demo.11"),
+      Msg.raw("warmod.ui.demo.12"),
+      Msg.raw("warmod.ui.demo.13"),
+      Msg.raw("warmod.ui.demo.14"),
+      Msg.raw("warmod.ui.demo.15"),
+      Msg.raw("warmod.ui.demo.16")
    };
 
    private DemoMenu() {
@@ -142,7 +143,7 @@ public final class DemoMenu {
          return false;
       }
 
-      player.sendSystemMessage(Component.literal("§eMenú de ejemplo: eso aquí no hace nada."));
+      player.sendSystemMessage(Component.literal(Msg.raw("warmod.ui.demo.17")));
       com.warmod.util.Sounds.notify(player, SoundEvents.VILLAGER_NO, SoundSource.MASTER, 0.6F, 1.0F);
       return true;
    }
@@ -184,19 +185,19 @@ public final class DemoMenu {
       long now = System.currentTimeMillis();
       UUID me = player.getUUID();
       UUID leader = asMember ? ALDRIC.id() : me;
-      Company company = state.companies().create("Compañía de ejemplo", leader, now).company();
+      Company company = state.companies().create(Msg.raw("warmod.ui.demo.18"), leader, now).company();
       company.banner = new BannerData("black", List.of(
          new BannerData.Layer("rhombus", "red"), new BannerData.Layer("skull", "white"), new BannerData.Layer("border", "red")));
       company.fillColor = 0xB02E26;
       company.color = 0xF9D84A;
 
-      NationRole captain = role(state, company, "Capitán", "6", "Lleva a la tropa en la batalla",
+      NationRole captain = role(state, company, Msg.raw("warmod.ui.demo.19"), "6", Msg.raw("warmod.ui.demo.20"),
          Permission.MEMBERS_VIEW, Permission.MEMBERS_MANAGE, Permission.INVITES, CompanyPermission.MAIL.id(), CompanyPermission.NEXUS.id(),
          CompanyPermission.CONTRACTS.id(), CompanyPermission.BUILD.id(), CompanyPermission.CONTAINERS.id(), CompanyPermission.STORAGE.id());
-      NationRole veteran = role(state, company, "Veterano", "b", "Lleva tiempo en la compañía",
+      NationRole veteran = role(state, company, Msg.raw("warmod.ui.demo.21"), "b", Msg.raw("warmod.ui.demo.22"),
          Permission.MEMBERS_VIEW, CompanyPermission.MAIL.id(), CompanyPermission.BUILD.id(), CompanyPermission.CONTAINERS.id(),
          CompanyPermission.STORAGE.id());
-      NationRole recruit = role(state, company, "Recluta", "8", "Recién llegado: mira y aprende",
+      NationRole recruit = role(state, company, Msg.raw("warmod.ui.demo.23"), "8", Msg.raw("warmod.ui.demo.24"),
          Permission.MEMBERS_VIEW, CompanyPermission.BUILD.id());
       ranks(captain, veteran, company.roles().get(NationRole.MEMBER_ID), recruit);
 
@@ -215,9 +216,9 @@ public final class DemoMenu {
       company.moveCooldownUntil = now - DAY;
 
       // Otras organizaciones, para el correo y la lista de destinatarios.
-      Zone north = otherNation(state, "Ducado del Norte", GARETH, "blue", 0x3C44AA, 0x1D1D21);
-      Zone south = otherNation(state, "Marca del Sur", HELENA, "lime", 0x80C71F, 0x5E7C16);
-      Company crows = state.companies().create("Hermandad del Cuervo", IVO.id(), now).company();
+      Zone north = otherNation(state, Msg.raw("warmod.ui.demo.25"), GARETH, "blue", 0x3C44AA, 0x1D1D21);
+      Zone south = otherNation(state, Msg.raw("warmod.ui.demo.26"), HELENA, "lime", 0x80C71F, 0x5E7C16);
+      Company crows = state.companies().create(Msg.raw("warmod.ui.demo.27"), IVO.id(), now).company();
       crows.banner = new BannerData("gray", List.of(new BannerData.Layer("flower", "black")));
       crows.fillColor = 0x474F52;
 
@@ -272,8 +273,8 @@ public final class DemoMenu {
 
       // Leídas, de hace días.
       MailThread siege = book.send(marca, self, HELENA.id().toString(), HELENA.name(),
-         "Gracias por la ayuda en el asedio. Sin vuestros arqueros no habríamos aguantado la muralla.", now - 9 * DAY).orElseThrow().thread();
-      book.reply(siege, self, DALIA.id().toString(), DALIA.name(), "Para eso estamos. Avisad si volvéis a necesitarnos.", now - 8 * DAY);
+         Msg.raw("warmod.ui.demo.28"), now - 9 * DAY).orElseThrow().thread();
+      book.reply(siege, self, DALIA.id().toString(), DALIA.name(), Msg.raw("warmod.ui.demo.29"), now - 8 * DAY);
       book.markSeen(siege, self.key(), now);
 
       for (int i = 0; i < LETTER_WRITERS.size(); i++) {
@@ -286,23 +287,23 @@ public final class DemoMenu {
       }
 
       MailThread rivals = book.send(cuervo, self, IVO.id().toString(), IVO.name(),
-         "Os vimos cerca de nuestro campamento. Si buscáis pelea, la tendréis.", now - 5 * DAY).orElseThrow().thread();
-      book.reply(rivals, self, meId, myName, "Solo íbamos de paso. Nadie busca pelea.", now - 4 * DAY);
-      book.reply(rivals, cuervo, IVO.id().toString(), IVO.name(), "Más os vale.", now - 4 * DAY + 2 * HOUR);
+         Msg.raw("warmod.ui.demo.30"), now - 5 * DAY).orElseThrow().thread();
+      book.reply(rivals, self, meId, myName, Msg.raw("warmod.ui.demo.31"), now - 4 * DAY);
+      book.reply(rivals, cuervo, IVO.id().toString(), IVO.name(), Msg.raw("warmod.ui.demo.32"), now - 4 * DAY + 2 * HOUR);
       book.markSeen(rivals, self.key(), now);
 
       // Sin leer, las más nuevas.
       MailThread offer = book.send(ducado, self, GARETH.id().toString(), GARETH.name(),
-         "Buscamos una compañía que defienda nuestra frontera del este durante la próxima guerra. El Reino del Sur lleva semanas "
-            + "juntando tropas al otro lado del río y no tenemos gente suficiente para cubrir los tres puentes. ¿Os interesa?",
+         Msg.raw("warmod.ui.demo.33")
+            + Msg.raw("warmod.ui.demo.34"),
          now - 3 * DAY).orElseThrow().thread();
       book.reply(offer, self, ALDRIC.id().toString(), ALDRIC.name(),
-         "Nos interesa. ¿Cuánto pagáis por semana y cuántos hombres necesitáis? Ahora mismo somos siete, y dos son arqueros.", now - 2 * DAY);
+         Msg.raw("warmod.ui.demo.35"), now - 2 * DAY);
       book.reply(offer, ducado, GARETH.id().toString(), GARETH.name(),
-         "Con cinco nos basta. Pagamos 64 lingotes de hierro a la semana y la comida corre de nuestra cuenta. Mandad la oferta por contrato "
-            + "y la firmamos en cuanto llegue.", now - 20 * HOUR);
+         Msg.raw("warmod.ui.demo.36")
+            + Msg.raw("warmod.ui.demo.37"), now - 20 * HOUR);
       book.send(MailAddress.player(JIMENA.id()), self, JIMENA.id().toString(), JIMENA.name(),
-         "Hola, ¿aceptáis gente nueva? Sé curar y no me asustan las mazmorras.", now - 6 * HOUR);
+         Msg.raw("warmod.ui.demo.38"), now - 6 * HOUR);
    }
 
    // --- la nación --------------------------------------------------------------------------------
@@ -311,7 +312,7 @@ public final class DemoMenu {
       UUID me = player.getUUID();
       UUID leader = asMember ? GARETH.id() : me;
       String world = player.level().dimension().identifier().toString();
-      Zone zone = state.createZone("Reino de ejemplo", world, leader).zone();
+      Zone zone = state.createZone(Msg.raw("warmod.ui.demo.39"), world, leader).zone();
       zone.banner = new BannerData("blue", List.of(
          new BannerData.Layer("stripe_center", "yellow"), new BannerData.Layer("circle", "yellow"), new BannerData.Layer("border", "yellow")));
       zone.fillColor = 0x3C44AA;
@@ -330,18 +331,18 @@ public final class DemoMenu {
          }
       }
 
-      zone.regions.put("Ciudadela", capital);
-      zone.regions.put("Granjas", farms);
-      zone.capitalRegion = "Ciudadela";
+      zone.regions.put(Msg.raw("warmod.ui.demo.40"), capital);
+      zone.regions.put(Msg.raw("warmod.ui.demo.41"), farms);
+      zone.capitalRegion = Msg.raw("warmod.ui.demo.40");
 
-      NationRole marshal = role(state, zone, "Mariscal", "6", "Manda en las guerras",
+      NationRole marshal = role(state, zone, Msg.raw("warmod.ui.demo.42"), "6", Msg.raw("warmod.ui.demo.43"),
          Permission.MEMBERS_VIEW, Permission.MEMBERS_MANAGE, Permission.INVITES, NationPermission.WARS.id(), NationPermission.MAIL.id(),
          NationPermission.CHUNKS.id(), NationPermission.REGIONS.id(), NationPermission.BUILD.id(), NationPermission.CONTAINERS.id(),
          NationPermission.PROTECTION.id(), NationPermission.COLONIES_VIEW.id(), NationPermission.GUARANTEES_VIEW.id());
-      NationRole steward = role(state, zone, "Mayordomo", "e", "Lleva las cuentas y la protección",
+      NationRole steward = role(state, zone, Msg.raw("warmod.ui.demo.44"), "e", Msg.raw("warmod.ui.demo.45"),
          Permission.MEMBERS_VIEW, NationPermission.PROTECTION.id(), NationPermission.MAIL.id(), NationPermission.BUILD.id(),
          NationPermission.CONTAINERS.id(), NationPermission.COLONIES_VIEW.id(), NationPermission.GUARANTEES_VIEW.id());
-      NationRole peasant = role(state, zone, "Campesino", "8", "Trabaja las granjas",
+      NationRole peasant = role(state, zone, Msg.raw("warmod.ui.demo.46"), "8", Msg.raw("warmod.ui.demo.47"),
          Permission.MEMBERS_VIEW, NationPermission.BUILD.id());
       ranks(marshal, steward, zone.roles.get(NationRole.MEMBER_ID), peasant);
 
@@ -356,11 +357,11 @@ public final class DemoMenu {
       }
 
       // Una colonia, una nación garantizada y una compañía, para que las listas no salgan vacías.
-      Zone colony = otherNation(state, "Ducado del Norte", EDMUND, "cyan", 0x169C9C, 0x1D1D21);
+      Zone colony = otherNation(state, Msg.raw("warmod.ui.demo.25"), EDMUND, "cyan", 0x169C9C, 0x1D1D21);
       state.forceAttach(zone, colony);
-      Zone ally = otherNation(state, "Marca del Sur", BRENNA, "lime", 0x80C71F, 0x5E7C16);
+      Zone ally = otherNation(state, Msg.raw("warmod.ui.demo.26"), BRENNA, "lime", 0x80C71F, 0x5E7C16);
       state.guarantee(zone, ally, System.currentTimeMillis());
-      Company crows = state.companies().create("Hermandad del Cuervo", CASSIAN.id(), System.currentTimeMillis()).company();
+      Company crows = state.companies().create(Msg.raw("warmod.ui.demo.27"), CASSIAN.id(), System.currentTimeMillis()).company();
       crows.banner = new BannerData("gray", List.of(new BannerData.Layer("flower", "black")));
       return zone;
    }

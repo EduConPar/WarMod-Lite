@@ -1,5 +1,6 @@
 package com.warmod.menu;
 
+import com.warmod.i18n.Msg;
 import com.warmod.domain.NationPermission;
 import com.warmod.domain.Zone;
 import com.warmod.protection.Protection;
@@ -40,49 +41,49 @@ public class MainScreen extends ZoneScreen {
       menu.origin()
          .ifPresent(
             origin -> menu.container()
-               .setItem(BACK, Icons.of(Items.ARROW, "§7← Volver a " + origin.displayName,
-                  "§7Estás administrando " + zone.displayName,
-                  "§7desde " + origin.displayName + ".",
-                  "", "§eClic para volver a sus colonias"))
+               .setItem(BACK, Icons.of(Items.ARROW, Msg.raw("warmod.ui.main.1") + origin.displayName,
+                  Msg.raw("warmod.ui.main.2") + zone.displayName,
+                  Msg.raw("warmod.ui.main.3") + origin.displayName + ".",
+                  "", Msg.raw("warmod.ui.main.4")))
          );
 
       menu.container()
-         .setItem(REGIONS, Icons.of(Items.FILLED_MAP, "§bRegiones y territorio",
-            "§7" + zone.chunks.size() + " chunks · " + zone.regions.size() + " regiones",
-            "§7Capital: " + (zone.capitalRegion == null ? "sin fijar" : zone.capitalRegion),
-            "", "§eClic para ver y elegir capital"));
+         .setItem(REGIONS, Icons.of(Items.FILLED_MAP, Msg.raw("warmod.ui.main.11"),
+            "§7" + zone.chunks.size() + Msg.raw("warmod.ui.main.12") + zone.regions.size() + Msg.raw("warmod.ui.main.13"),
+            Msg.raw("warmod.ui.main.14") + (zone.capitalRegion == null ? Msg.raw("warmod.ui.main.15") : zone.capitalRegion),
+            "", Msg.raw("warmod.ui.main.16")));
 
       String colonyLine = zone.isColony()
-         ? state.zone(zone.parentZoneId).map(c -> "§7Colonia de §f" + c.displayName).orElse("§7Colonia")
-         : "§7" + state.coloniesOf(zone.id).size() + " colonias · §7Nación independiente";
+         ? state.zone(zone.parentZoneId).map(c -> Msg.raw("warmod.ui.main.17") + c.displayName).orElse(Msg.raw("warmod.ui.main.18"))
+         : "§7" + state.coloniesOf(zone.id).size() + Msg.raw("warmod.ui.main.19");
       if (Protection.hasPermission(state, zone, menu.player().getUUID(), NationPermission.COLONIES_VIEW)) {
       menu.container()
-         .setItem(COLONIES, Icons.of(Items.LEAD, "§6Colonias",
+         .setItem(COLONIES, Icons.of(Items.LEAD, Msg.raw("warmod.ui.main.20"),
             colonyLine,
-            zone.isColony() ? "§7Verás la capital y el resto de colonias" : "§7Naciones que dependen de esta",
-            "", "§eClic para gestionarlas"));
+            zone.isColony() ? Msg.raw("warmod.ui.main.21") : Msg.raw("warmod.ui.main.22"),
+            "", Msg.raw("warmod.ui.main.23")));
       }
 
       if (Protection.hasPermission(state, zone, menu.player().getUUID(), NationPermission.GUARANTEES_VIEW)) {
          menu.container()
-            .setItem(GUARANTEES, Icons.of(Items.SHIELD, "§fGarantías",
-               "§7Proteges la independencia de otras naciones",
-               "", "§eClic para verlas"));
+            .setItem(GUARANTEES, Icons.of(Items.SHIELD, Msg.raw("warmod.ui.main.24"),
+               Msg.raw("warmod.ui.main.25"),
+               "", Msg.raw("warmod.ui.main.26")));
       }
 
       if (Protection.hasPermission(state, zone, menu.player().getUUID(), NationPermission.MEMBERS_VIEW)) {
       menu.container()
-         .setItem(MEMBERS, Icons.of(Items.PLAYER_HEAD, "§dJugadores y roles",
-            "§7" + (zone.leaders.size() + zone.members.size()) + " personas · " + zone.roles.size() + " roles",
-            "§7Quién es quién y qué puede hacer cada uno",
-            "", "§eClic para verlos"));
+         .setItem(MEMBERS, Icons.of(Items.PLAYER_HEAD, Msg.raw("warmod.ui.main.27"),
+            "§7" + (zone.leaders.size() + zone.members.size()) + Msg.raw("warmod.ui.main.28") + zone.roles.size() + Msg.raw("warmod.ui.main.29"),
+            Msg.raw("warmod.ui.main.30"),
+            "", Msg.raw("warmod.ui.main.31")));
       }
 
       if (Protection.hasPermission(state, zone, menu.player().getUUID(), NationPermission.CUSTOMIZE)) {
       menu.container()
-         .setItem(CUSTOMIZE, Icons.of(Items.PAINTING, "§5Personalización",
-            "§7Nombre, colores y estandarte",
-            "", "§eClic para cambiarlos"));
+         .setItem(CUSTOMIZE, Icons.of(Items.PAINTING, Msg.raw("warmod.ui.main.32"),
+            Msg.raw("warmod.ui.main.33"),
+            "", Msg.raw("warmod.ui.main.34")));
       }
 
       if (Protection.hasPermission(state, zone, menu.player().getUUID(), NationPermission.MAIL)) {
@@ -93,10 +94,10 @@ public class MainScreen extends ZoneScreen {
          menu.container().setItem(CONTRACTS, contractsIcon(state, state.contracts().ofNation(zone.id), com.warmod.domain.Contract.Side.NATION));
       }
 
-      menu.container().setItem(MERCENARIES, Icons.of(Items.IRON_SWORD, "§6Mercenarios",
-         "§7" + state.companies().all().size() + " compañías en el servidor",
-         "§7Ver quiénes son y escribirles",
-         "", "§eClic para verlas"));
+      menu.container().setItem(MERCENARIES, Icons.of(Items.IRON_SWORD, Msg.raw("warmod.ui.main.35"),
+         "§7" + state.companies().all().size() + Msg.raw("warmod.ui.main.36"),
+         Msg.raw("warmod.ui.main.37"),
+         "", Msg.raw("warmod.ui.main.26")));
    }
 
    /** El botón del correo de una organización, con lo que tenga sin leer. */
@@ -104,28 +105,28 @@ public class MainScreen extends ZoneScreen {
       com.warmod.mail.MailService mail = com.warmod.mail.MailService.get();
       String key = new com.warmod.mail.MailAddress(kind, id).key();
       long unread = mail.book().threadsFor(java.util.Set.of(key)).stream().mapToLong(t -> t.unreadCount(key)).sum();
-      return Icons.of(unread > 0 ? Items.WRITABLE_BOOK : Items.BOOK, "§6Correo",
-         unread > 0 ? "§e" + unread + " mensajes sin leer" : "§7Nada sin leer",
-         "§7Hilos con jugadores, naciones,",
-         "§7facciones y compañías",
-         "", "§eClic para abrirlo");
+      return Icons.of(unread > 0 ? Items.WRITABLE_BOOK : Items.BOOK, Msg.raw("warmod.ui.main.38"),
+         unread > 0 ? "§e" + unread + Msg.raw("warmod.ui.main.39") : Msg.raw("warmod.ui.main.40"),
+         Msg.raw("warmod.ui.main.41"),
+         Msg.raw("warmod.ui.main.42"),
+         "", Msg.raw("warmod.ui.main.43"));
    }
 
    /** El botón de contratos, con lo que esté esperando respuesta. */
    static ItemStack contractsIcon(WarState state, List<com.warmod.domain.Contract> contracts, com.warmod.domain.Contract.Side side) {
       long waiting = contracts.stream().filter(c -> c.status == com.warmod.domain.Contract.Status.NEGOTIATING && c.turn() == side).count();
       long active = contracts.stream().filter(c -> c.status == com.warmod.domain.Contract.Status.ACTIVE).count();
-      return Icons.of(waiting > 0 ? Items.WRITABLE_BOOK : Items.MAP, "§6Contratos",
-         waiting > 0 ? "§e" + waiting + " ofertas esperan respuesta" : "§7Nada esperando respuesta",
-         "§7" + active + " en vigor",
-         "", "§eClic para verlos");
+      return Icons.of(waiting > 0 ? Items.WRITABLE_BOOK : Items.MAP, Msg.raw("warmod.ui.main.44"),
+         waiting > 0 ? "§e" + waiting + Msg.raw("warmod.ui.main.45") : Msg.raw("warmod.ui.main.46"),
+         "§7" + active + Msg.raw("warmod.ui.main.47"),
+         "", Msg.raw("warmod.ui.main.31"));
    }
 
    /** Abre el buzón de una organización, con vuelta a su menú. */
    static void openMail(NationMenu menu, ServerPlayer player, com.warmod.domain.Organization org, com.warmod.mail.MailAddress.Kind kind) {
       WarState state = menu.state();
       var painter = menu.painter();
-      MailMenu.open(player, List.of(new com.warmod.mail.MailAddress(kind, org.id())), "Correo · " + org.displayName(),
+      MailMenu.open(player, List.of(new com.warmod.mail.MailAddress(kind, org.id())), Msg.raw("warmod.ui.main.48") + org.displayName(),
          () -> NationMenu.open(state, painter, player, org));
    }
 
@@ -135,26 +136,26 @@ public class MainScreen extends ZoneScreen {
       List<String> lore = new ArrayList<>();
       lore.add("§8" + zone.id);
       lore.add("");
-      lore.add("§7Capital: §f" + (zone.capitalRegion == null ? "sin fijar" : zone.capitalRegion));
-      lore.add("§7Territorio: §f" + zone.chunks.size() + " chunks §7en §f" + zone.regions.size() + " regiones");
-      lore.add("§7Líderes: §f" + zone.leaders.size() + "  §7Miembros: §f" + zone.members.size());
+      lore.add(Msg.raw("warmod.ui.main.49") + (zone.capitalRegion == null ? Msg.raw("warmod.ui.main.15") : zone.capitalRegion));
+      lore.add(Msg.raw("warmod.ui.main.50") + zone.chunks.size() + Msg.raw("warmod.ui.main.51") + zone.regions.size() + Msg.raw("warmod.ui.main.13"));
+      lore.add(Msg.raw("warmod.ui.main.52") + zone.leaders.size() + Msg.raw("warmod.ui.main.53") + zone.members.size());
 
       if (zone.factionId != null) {
-         state.faction(zone.factionId).ifPresent(f -> lore.add("§7Facción: §f" + f.displayName));
+         state.faction(zone.factionId).ifPresent(f -> lore.add(Msg.raw("warmod.ui.main.54") + f.displayName));
       }
 
       if (zone.isColony()) {
-         state.zone(zone.parentZoneId).ifPresent(c -> lore.add("§7Colonia de: §f" + c.displayName));
+         state.zone(zone.parentZoneId).ifPresent(c -> lore.add(Msg.raw("warmod.ui.main.55") + c.displayName));
       }
 
       int colonies = state.coloniesOf(zone.id).size();
       if (colonies > 0) {
-         lore.add("§7Colonias: §f" + colonies);
+         lore.add(Msg.raw("warmod.ui.main.56") + colonies);
       }
 
       lore.add("");
       if (zone.isAbandoned()) {
-         lore.add("§cAbandonada §7— nadie la gobierna");
+         lore.add(Msg.raw("warmod.ui.main.59"));
       }
 
       return Icons.banner(zone.banner, menu.player().level().registryAccess(), "§f" + zone.displayName, lore);

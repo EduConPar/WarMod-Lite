@@ -42,9 +42,9 @@ public class RolePickScreen implements MenuScreen {
       int viewerRank = viewerRank(menu, org);
 
       menu.container().setItem(4, Icons.playerHead(this.target, PlayerNames.chatName(server, this.target),
-         List.of("§7Rol actual: " + current.coloured(),
+         List.of(Msg.raw("warmod.ui.role_pick.1") + current.coloured(),
             "",
-            "§7Solo puedes darle roles por debajo del tuyo.")));
+            Msg.raw("warmod.ui.role_pick.2"))));
 
       List<ItemStack> cards = new ArrayList<>();
       for (NationRole role : org.rolesByRank()) {
@@ -56,8 +56,8 @@ public class RolePickScreen implements MenuScreen {
          boolean isCurrent = role.id.equals(current.id);
          this.shown.add(role.id);
          List<String> lore = new ArrayList<>();
-         lore.add("§8Posición " + (role.rank + 1) + " de la jerarquía");
-         lore.add(isCurrent ? "§aEs el que lleva ahora" : "§eClic para dárselo");
+         lore.add(Msg.raw("warmod.ui.role_pick.3") + (role.rank + 1) + Msg.raw("warmod.ui.role_pick.4"));
+         lore.add(isCurrent ? Msg.raw("warmod.ui.role_pick.5") : Msg.raw("warmod.ui.role_pick.6"));
          cards.add(Icons.titled(isCurrent ? Items.LIME_DYE : Items.GRAY_DYE, role.coloured(), lore));
       }
 

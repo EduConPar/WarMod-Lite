@@ -1,5 +1,6 @@
 package com.warmod.book;
 
+import com.warmod.i18n.Msg;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.warmod.calendar.CalendarApi;
@@ -70,8 +71,8 @@ public record BookSignatureData(String signer, long signedTimestamp, String sign
     private static String formatRealDate(long timestampMillis) {
         ZonedDateTime date = Instant.ofEpochMilli(timestampMillis).atZone(ZoneId.systemDefault());
         return String.format(
-            "%d de %s de %d, %02d:%02d",
-            date.getDayOfMonth(), REAL_MONTH_NAMES[date.getMonthValue() - 1], date.getYear(), date.getHour(), date.getMinute()
+            com.warmod.i18n.Msg.raw("warmod.ui.book.1"),
+            date.getDayOfMonth(), com.warmod.i18n.Msg.raw("warmod.ui.book_month." + date.getMonthValue()), date.getYear(), date.getHour(), date.getMinute()
         );
     }
 
@@ -82,12 +83,12 @@ public record BookSignatureData(String signer, long signedTimestamp, String sign
 
     @Override
     public void addToTooltip(TooltipContext context, Consumer<Component> textConsumer, TooltipFlag type, DataComponentGetter components) {
-        textConsumer.accept(Component.literal("§7Firmado: §f" + combinedDate(this.signedGameDate, this.signedTimestamp)));
+        textConsumer.accept(Component.literal(com.warmod.i18n.Msg.raw("warmod.ui.book.2") + combinedDate(this.signedGameDate, this.signedTimestamp)));
         if (!this.copiedBy.isEmpty()) {
             String copier = PENDING_COPIER.equals(this.copiedBy) ? "???" : this.copiedBy;
-            textConsumer.accept(Component.literal("§7Copiado por: §f" + copier));
+            textConsumer.accept(Component.literal(Msg.raw("warmod.ui.book.3") + copier));
             if (this.copiedTimestamp > 0L) {
-                textConsumer.accept(Component.literal("§7Copiado: §f" + combinedDate(this.copiedGameDate, this.copiedTimestamp)));
+                textConsumer.accept(Component.literal(Msg.raw("warmod.ui.book.4") + combinedDate(this.copiedGameDate, this.copiedTimestamp)));
             }
         }
     }

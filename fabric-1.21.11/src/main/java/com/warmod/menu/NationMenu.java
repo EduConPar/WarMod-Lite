@@ -1,5 +1,6 @@
 package com.warmod.menu;
 
+import com.warmod.i18n.Msg;
 import com.warmod.domain.Company;
 import com.warmod.domain.Organization;
 import com.warmod.domain.Zone;
@@ -74,7 +75,7 @@ public class NationMenu extends ChestMenu {
 
    /** «la nación» o «la compañía», para los textos que sirven a las dos. */
    public static String theNoun(Organization org) {
-      return org.kind() == Organization.Kind.COMPANY ? "la compañía" : "la nación";
+      return org.kind() == Organization.Kind.COMPANY ? Msg.raw("warmod.ui.nation_menu.1") : Msg.raw("warmod.ui.nation_menu.2");
    }
 
    /** La portada de cada tipo de organización. */

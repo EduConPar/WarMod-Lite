@@ -1,5 +1,6 @@
 package com.warmod.calendar;
 
+import com.warmod.i18n.Msg;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
@@ -55,11 +56,11 @@ public final class CalendarCommand {
       source.sendSuccess(
          () -> Component.literal(
             String.format(
-               "§6\ud83d\udcc5 %s §7— día %d de %d del año%s",
+               Msg.raw("warmod.ui.calendar_cmd.1"),
                info.dateString(date.year()),
                info.dayOfYear(),
                info.yearLengthDays(),
-               info.leapYear() ? " (bisiesto)" : ""
+               info.leapYear() ? Msg.raw("warmod.ui.calendar_cmd.2") : ""
             )
          ),
          false
@@ -67,7 +68,7 @@ public final class CalendarCommand {
       source.sendSuccess(
          () -> Component.literal(
             String.format(
-               "§a%s %s §7(%s, día %d de %d) — Estación: §a%s",
+               Msg.raw("warmod.ui.calendar_cmd.3"),
                icon,
                info.monthName(),
                info.subSeasonName(),
@@ -79,11 +80,11 @@ public final class CalendarCommand {
          false
       );
       source.sendSuccess(
-         () -> Component.literal(String.format("§7⟳ Ciclo de estaciones: día %d de %d", info.cycleDay(), info.cycleLengthDays())), false
+         () -> Component.literal(String.format(Msg.raw("warmod.ui.calendar_cmd.4"), info.cycleDay(), info.cycleLengthDays())), false
       );
-      source.sendSuccess(() -> Component.literal(String.format("§7☀ Días totales del mundo: %d", date.totalWorldDay())), false);
+      source.sendSuccess(() -> Component.literal(String.format(Msg.raw("warmod.ui.calendar_cmd.5"), date.totalWorldDay())), false);
       if (!date.fromSereneSeasons()) {
-         source.sendSuccess(() -> Component.literal("§8(Serene Seasons no detectado: usando calendario propio)"), false);
+         source.sendSuccess(() -> Component.literal(Msg.raw("warmod.ui.calendar_cmd.6")), false);
       }
 
       return 1;
@@ -101,7 +102,7 @@ public final class CalendarCommand {
          target = java.time.LocalDate.of(year, month, day);
       } catch (java.time.DateTimeException e) {
          int length = java.time.YearMonth.of(year, month).lengthOfMonth();
-         source.sendFailure(Component.literal(String.format("§cDía inválido: ese mes tiene %d días (día 1-%d).", length, length)));
+         source.sendFailure(Component.literal(String.format(Msg.raw("warmod.ui.calendar_cmd.7"), length, length)));
          return 0;
       }
 
@@ -121,7 +122,7 @@ public final class CalendarCommand {
          source.sendSuccess(
             () -> Component.literal(
                String.format(
-                  "§6\ud83d\udcc5 Fecha cambiada a %s §7— §a%s §7(%s)",
+                  Msg.raw("warmod.ui.calendar_cmd.8"),
                   date.info().dateString(date.year()),
                   date.info().monthName(),
                   date.info().subSeasonName()

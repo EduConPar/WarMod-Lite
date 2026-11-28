@@ -91,7 +91,7 @@ public final class SeasonWeb {
 
       CalendarService.FullDate date = CalendarService.get(level);
       int seasonIndex = seasonIndexForDate(date.info().monthNumber(), date.info().dayOfMonth());
-      String formattedDate = date.info().dayOfMonth() + " de " + date.info().monthName() + " de " + date.year();
+      String formattedDate = com.warmod.i18n.Msg.raw("warmod.ui.web.date", date.info().dayOfMonth(), date.info().monthName(), date.year());
       if (seasonIndex == lastSeasonIndex && formattedDate.equals(lastDate)) {
          return;
       }
@@ -127,7 +127,7 @@ public final class SeasonWeb {
       try {
          Path target = webRoot().resolve(WarMod.MOD_ID).resolve("season.json");
          Files.createDirectories(target.getParent());
-         SeasonJson json = new SeasonJson(SEASON_KEYS[seasonIndex], SEASON_LABELS[seasonIndex], formattedDate);
+         SeasonJson json = new SeasonJson(SEASON_KEYS[seasonIndex], com.warmod.i18n.Msg.raw("warmod.ui.season." + seasonIndex), formattedDate);
          Files.writeString(target, GSON.toJson(json), StandardCharsets.UTF_8);
       } catch (IOException e) {
          WarMod.LOGGER.error("No se pudo escribir {}/season.json", WarMod.MOD_ID, e);

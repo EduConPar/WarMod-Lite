@@ -98,25 +98,25 @@ public class CompanyStyleScreen implements MenuScreen {
       }
 
       var registries = menu.player().level().registryAccess();
-      ItemStack name = Icons.of(Items.NAME_TAG, company.displayName, "§7El nombre de la compañía", "", "§eClic para cambiarlo");
+      ItemStack name = Icons.of(Items.NAME_TAG, company.displayName, Msg.raw("warmod.ui.company_style.1"), "", Msg.raw("warmod.ui.company_style.2"));
       menu.container().setItem(NAME, variable(name, "pantalla_texto_nombre"));
       Integer fill = com.warmod.menu.CompanyBook.fill(company);
       ItemStack seed = Icons.of(Items.PAPER, String.format("%06X", (fill == null ? 0x4A1A5E : fill) & 0xFFFFFF),
-         "§7Color de relleno: §f" + CustomizeScreen.hex(company.fillColor), "§7Color de borde: §f" + CustomizeScreen.hex(company.color));
+         Msg.raw("warmod.ui.company_style.3") + CustomizeScreen.hex(company.fillColor), Msg.raw("warmod.ui.company_style.4") + CustomizeScreen.hex(company.color));
       menu.container().setItem(COLOR_SEED, variable(seed, "color_elegido"));
       menu.container().setItem(PREVIEW, com.warmod.menu.CompanyBook.withNexusBanner(
-         Icons.banner(company.banner, registries, "§6Estandarte", List.of(company.banner == null ? "§7Sin estandarte" : "§7El de la compañía")), company));
+         Icons.banner(company.banner, registries, Msg.raw("warmod.ui.company_style.5"), List.of(company.banner == null ? Msg.raw("warmod.ui.company_style.6") : Msg.raw("warmod.ui.company_style.7"))), company));
       if (canEdit(menu, company)) {
-         menu.container().setItem(EDIT_BANNER, Icons.of(Items.LOOM, "§eEditar estandarte", "§7Fondo y dibujos, capa a capa"));
+         menu.container().setItem(EDIT_BANNER, Icons.of(Items.LOOM, Msg.raw("warmod.ui.company_style.8"), Msg.raw("warmod.ui.company_style.9")));
       }
    }
 
    /** El editor: el borrador en grande, los tintes, los dibujos de la página y las capas que lleva. */
    private void editor(NationMenu menu) {
       var registries = menu.player().level().registryAccess();
-      menu.container().setItem(MODE, Icons.of(Items.LOOM, "§fEditando el estandarte"));
+      menu.container().setItem(MODE, Icons.of(Items.LOOM, Msg.raw("warmod.ui.company_style.10")));
       BannerData draft = new BannerData(this.draftBase, List.copyOf(this.draftLayers));
-      ItemStack preview = Icons.banner(draft, registries, "§6Estandarte", List.of("§7" + this.draftLayers.size() + " de " + MAX_LAYERS + " capas"));
+      ItemStack preview = Icons.banner(draft, registries, Msg.raw("warmod.ui.company_style.5"), List.of("§7" + this.draftLayers.size() + Msg.raw("warmod.ui.company_style.11") + MAX_LAYERS + Msg.raw("warmod.ui.company_style.12")));
       CustomData.update(DataComponents.CUSTOM_DATA, preview,
          tag -> tag.putString(com.warmod.menu.CompanyBook.NEXUS_BANNER, new com.google.gson.Gson().toJson(draft)));
       menu.container().setItem(PREVIEW, preview);
@@ -124,11 +124,11 @@ public class CompanyStyleScreen implements MenuScreen {
       for (int i = 0; i < DYES.length; i++) {
          DyeColor dye = DYE_ORDER[i];
          menu.container().setItem(DYES[i], Icons.of(dyeItem(dye), "§f" + dye.getSerializedName(),
-            dye == this.color ? "§aEl elegido" : "§eClic para elegirlo"));
+            dye == this.color ? Msg.raw("warmod.ui.company_style.13") : Msg.raw("warmod.ui.company_style.14")));
       }
 
-      menu.container().setItem(SELECTED_COLOR, Icons.of(dyeItem(this.color), "§fColor elegido: " + this.color.getSerializedName()));
-      menu.container().setItem(SET_BASE, Icons.of(Items.WHITE_BANNER, "§eFondo de este color", "§7Cambia el color de fondo del estandarte"));
+      menu.container().setItem(SELECTED_COLOR, Icons.of(dyeItem(this.color), Msg.raw("warmod.ui.company_style.15") + this.color.getSerializedName()));
+      menu.container().setItem(SET_BASE, Icons.of(Items.WHITE_BANNER, Msg.raw("warmod.ui.company_style.16"), Msg.raw("warmod.ui.company_style.17")));
 
       // Los dibujos, cada uno ya pintado del color elegido sobre el fondo del borrador.
       List<String> all = patterns(menu);
@@ -142,27 +142,27 @@ public class CompanyStyleScreen implements MenuScreen {
          this.shownPatterns.add(pattern);
          BannerData sample = new BannerData(this.draftBase, List.of(new BannerData.Layer(pattern, this.color.getSerializedName())));
          menu.container().setItem(PATTERNS[i], Icons.banner(sample, registries, "§f" + pattern.replace('_', ' '),
-            List.of(full ? "§cYa lleva " + MAX_LAYERS + " capas" : "§eClic para añadirlo")));
+            List.of(full ? Msg.raw("warmod.ui.company_style.18") + MAX_LAYERS + Msg.raw("warmod.ui.company_style.12") : Msg.raw("warmod.ui.company_style.19"))));
       }
 
       if (this.patternPage > 0) {
-         menu.container().setItem(PAT_PREV, Icons.of(Items.ARROW, "§fDibujos anteriores"));
+         menu.container().setItem(PAT_PREV, Icons.of(Items.ARROW, Msg.raw("warmod.ui.company_style.20")));
       }
 
       if (this.patternPage < this.patternPages - 1) {
-         menu.container().setItem(PAT_NEXT, Icons.of(Items.ARROW, "§fMás dibujos"));
+         menu.container().setItem(PAT_NEXT, Icons.of(Items.ARROW, Msg.raw("warmod.ui.company_style.21")));
       }
 
       for (int i = 0; i < this.draftLayers.size(); i++) {
          BannerData one = new BannerData(this.draftBase, List.of(this.draftLayers.get(i)));
-         menu.container().setItem(LAYERS[i], Icons.banner(one, registries, "§fCapa " + (i + 1),
-            List.of("§7" + this.draftLayers.get(i).pattern().replace('_', ' ') + " · " + this.draftLayers.get(i).color(), "", "§cClic para quitarla")));
+         menu.container().setItem(LAYERS[i], Icons.banner(one, registries, Msg.raw("warmod.ui.company_style.22") + (i + 1),
+            List.of("§7" + this.draftLayers.get(i).pattern().replace('_', ' ') + " · " + this.draftLayers.get(i).color(), "", Msg.raw("warmod.ui.company_style.23"))));
       }
 
-      menu.container().setItem(SAVE, Icons.of(Items.LIME_DYE, "§aGuardar", "§7Será el estandarte de la compañía"));
-      menu.container().setItem(CANCEL, Icons.of(Items.BARRIER, "§cCancelar", "§7Sin guardar nada"));
+      menu.container().setItem(SAVE, Icons.of(Items.LIME_DYE, Msg.raw("warmod.ui.company_style.24"), Msg.raw("warmod.ui.company_style.25")));
+      menu.container().setItem(CANCEL, Icons.of(Items.BARRIER, Msg.raw("warmod.ui.company_style.26"), Msg.raw("warmod.ui.company_style.27")));
       if (!this.draftLayers.isEmpty()) {
-         menu.container().setItem(UNDO, Icons.of(Items.ARROW, "§fQuitar la última capa"));
+         menu.container().setItem(UNDO, Icons.of(Items.ARROW, Msg.raw("warmod.ui.company_style.28")));
       }
    }
 
@@ -290,7 +290,7 @@ public class CompanyStyleScreen implements MenuScreen {
       var state = menu.state();
       var painter = menu.painter();
       Runnable back = () -> NationMenu.open(state, painter, player, company, new CompanyStyleScreen());
-      TextPrompt.open(player, "Nombre de la compañía", company.displayName, List.of("§7Escribe el nombre nuevo"), text -> {
+      TextPrompt.open(player, Msg.raw("warmod.ui.company_style.29"), company.displayName, List.of(Msg.raw("warmod.ui.company_style.30")), text -> {
          rename(state, company, player, text);
          back.run();
       }, back);

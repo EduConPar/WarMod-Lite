@@ -1,5 +1,6 @@
 package com.warmod.menu;
 
+import com.warmod.i18n.Msg;
 import com.warmod.contract.ContractService;
 import com.warmod.domain.Company;
 import com.warmod.domain.Permission;
@@ -39,18 +40,18 @@ public final class CompanyBook {
    static void tabs(NationMenu menu, Company company) {
       WarState state = menu.state();
       ServerPlayer player = menu.player();
-      menu.container().setItem(TAB_CAMP, Icons.of(Items.LODESTONE, "§5Campamento", "§7El nexo de la compañía"));
+      menu.container().setItem(TAB_CAMP, Icons.of(Items.LODESTONE, Msg.raw("warmod.ui.company_book.1"), Msg.raw("warmod.ui.company_book.2")));
       if (ContractService.get().canContractFor(player.getUUID(), company)) {
-         menu.container().setItem(TAB_CONTRACTS, Icons.of(Items.MAP, "§cContratos", "§7Ofertas y contratos en vigor"));
+         menu.container().setItem(TAB_CONTRACTS, Icons.of(Items.MAP, Msg.raw("warmod.ui.company_book.3"), Msg.raw("warmod.ui.company_book.4")));
       }
 
-      menu.container().setItem(TAB_MAIL, Icons.of(Items.WRITABLE_BOOK, "§2Correo", "§7Las cartas de la compañía"));
+      menu.container().setItem(TAB_MAIL, Icons.of(Items.WRITABLE_BOOK, Msg.raw("warmod.ui.company_book.5"), Msg.raw("warmod.ui.company_book.6")));
       if (Protection.hasPermission(state, company, player.getUUID(), Permission.MEMBERS_VIEW)) {
-         menu.container().setItem(TAB_MEMBERS, Icons.of(Items.PLAYER_HEAD, "§9Mercenarios y roles", "§7Quién es quién"));
+         menu.container().setItem(TAB_MEMBERS, Icons.of(Items.PLAYER_HEAD, Msg.raw("warmod.ui.company_book.7"), Msg.raw("warmod.ui.company_book.8")));
       }
 
       if (Protection.hasPermission(state, company, player.getUUID(), Permission.CUSTOMIZE)) {
-         menu.container().setItem(TAB_CUSTOMIZE, Icons.of(Items.PAINTING, "§6Personalización", "§7Nombre y estandarte"));
+         menu.container().setItem(TAB_CUSTOMIZE, Icons.of(Items.PAINTING, Msg.raw("warmod.ui.company_book.9"), Msg.raw("warmod.ui.company_book.10")));
       }
 
       menu.container().setItem(TAB_STORAGE, storageTab(player, company));
@@ -60,8 +61,8 @@ public final class CompanyBook {
    static ItemStack storageTab(ServerPlayer player, Company company) {
       String problem = com.warmod.company.CompanyService.get().storageProblem(player, company);
       return problem == null
-         ? Icons.of(Items.CHEST, "§6Almacén", "§7El almacén del nexo", "", "§eClic para abrirlo")
-         : Icons.disabled("Almacén", com.warmod.i18n.Msg.raw(problem));
+         ? Icons.of(Items.CHEST, Msg.raw("warmod.ui.company_book.11"), Msg.raw("warmod.ui.company_book.12"), "", Msg.raw("warmod.ui.company_book.13"))
+         : Icons.disabled(Msg.raw("warmod.ui.company_book.14"), com.warmod.i18n.Msg.raw(problem));
    }
 
    /**

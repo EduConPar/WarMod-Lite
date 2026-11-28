@@ -1,5 +1,6 @@
 package com.warmod.state;
 
+import com.warmod.i18n.Msg;
 import com.warmod.domain.Company;
 import com.warmod.domain.PlayerInvite;
 import java.util.ArrayList;

@@ -50,15 +50,16 @@ public record CalendarInfo(
    private static final String[] SEASON_NAMES = {"Primavera", "Verano", "Otoño", "Invierno"};
 
    public String monthName() {
-      return MONTH_NAMES[this.monthNumber - 1];
+      // Las tablas de arriba son la referencia; el nombre sale en el idioma del servidor.
+      return com.warmod.i18n.Msg.raw("warmod.ui.month." + this.monthNumber);
    }
 
    public String subSeasonName() {
-      return SUB_SEASON_NAMES[this.subSeasonIndex];
+      return com.warmod.i18n.Msg.raw("warmod.ui.subseason." + this.subSeasonIndex);
    }
 
    public String seasonName() {
-      return SEASON_NAMES[this.subSeasonIndex / 3];
+      return com.warmod.i18n.Msg.raw("warmod.ui.season." + this.subSeasonIndex / 3);
    }
 
    /** true si el año mostrado tiene 366 días. */

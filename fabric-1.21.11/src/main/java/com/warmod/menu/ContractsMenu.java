@@ -1,5 +1,6 @@
 package com.warmod.menu;
 
+import com.warmod.i18n.Msg;
 import com.warmod.contract.ContractService;
 import com.warmod.domain.Company;
 import com.warmod.domain.Contract;
@@ -70,14 +71,14 @@ public class ContractsMenu extends ButtonMenu {
    public static void open(ServerPlayer player, WarState state, Organization org, Runnable back) {
       Contract.Side side = org instanceof Zone ? Contract.Side.NATION : Contract.Side.COMPANY;
       String id = org.id();
-      ButtonMenu.open(player, "Contratos · " + org.displayName(), (menuId, inv, c, p) -> new ContractsMenu(menuId, inv, c, p, state, id, side, back));
+      ButtonMenu.open(player, Msg.raw("warmod.ui.contracts.1") + org.displayName(), (menuId, inv, c, p) -> new ContractsMenu(menuId, inv, c, p, state, id, side, back));
    }
 
    /** Abre directamente un contrato. */
    public static void openContract(ServerPlayer player, WarState state, Organization org, String contractId, Runnable back) {
       Contract.Side side = org instanceof Zone ? Contract.Side.NATION : Contract.Side.COMPANY;
       String id = org.id();
-      ButtonMenu.open(player, "Contratos · " + org.displayName(), (menuId, inv, c, p) -> {
+      ButtonMenu.open(player, Msg.raw("warmod.ui.contracts.1") + org.displayName(), (menuId, inv, c, p) -> {
          ContractsMenu menu = new ContractsMenu(menuId, inv, c, p, state, id, side, back);
          menu.mode = Mode.DETAIL;
          menu.contractId = contractId;
@@ -162,20 +163,20 @@ public class ContractsMenu extends ButtonMenu {
       }
 
       set(FIND, this.side == Contract.Side.NATION
-         ? Icons.of(Items.IRON_SWORD, "§6Buscar mercenarios", "§7Las compañías del servidor", "", "§eClic para verlas")
-         : Icons.of(Items.WRITABLE_BOOK, "§6Ofrecer servicios", "§7Proponer un contrato a una nación", "", "§eClic y escribe su nombre"));
+         ? Icons.of(Items.IRON_SWORD, Msg.raw("warmod.ui.contracts.2"), Msg.raw("warmod.ui.contracts.3"), "", Msg.raw("warmod.ui.contracts.4"))
+         : Icons.of(Items.WRITABLE_BOOK, Msg.raw("warmod.ui.contracts.5"), Msg.raw("warmod.ui.contracts.6"), "", Msg.raw("warmod.ui.contracts.7")));
       int trayItems = Ledger.total(this.state.contracts().tray(this.trayKey()));
       set(TRAY, Icons.of(trayItems > 0 ? Items.CHEST : Items.BARREL,
-         this.side == Contract.Side.NATION ? "§eReembolsos" : "§eCobros",
-         trayItems > 0 ? "§f" + trayItems + " objetos por recoger" : "§7Nada por recoger",
-         this.side == Contract.Side.NATION ? "§7Lo que vuelve de contratos rechazados o cancelados" : "§7Lo que han pagado las naciones",
-         "", "§eClic para abrirla"));
+         this.side == Contract.Side.NATION ? Msg.raw("warmod.ui.contracts.8") : Msg.raw("warmod.ui.contracts.9"),
+         trayItems > 0 ? "§f" + trayItems + Msg.raw("warmod.ui.contracts.10") : Msg.raw("warmod.ui.contracts.11"),
+         this.side == Contract.Side.NATION ? Msg.raw("warmod.ui.contracts.12") : Msg.raw("warmod.ui.contracts.13"),
+         "", Msg.raw("warmod.ui.contracts.14")));
       if (this.page > 0) {
-         set(PREV, Icons.of(Items.ARROW, "§fPágina anterior"));
+         set(PREV, Icons.of(Items.ARROW, Msg.raw("warmod.ui.contracts.15")));
       }
 
       if (this.page < pages - 1) {
-         set(NEXT, Icons.of(Items.ARROW, "§fPágina siguiente"));
+         set(NEXT, Icons.of(Items.ARROW, Msg.raw("warmod.ui.contracts.16")));
       }
    }
 
@@ -188,24 +189,24 @@ public class ContractsMenu extends ButtonMenu {
       lore.add("");
       lore.add("§7" + contracts.termsText(contract.terms(), this.player.registryAccess()));
       if (!contract.escrow.isEmpty()) {
-         lore.add("§7Depositado: §f" + ContractService.describe(contract.escrow, this.player.registryAccess()));
+         lore.add(Msg.raw("warmod.ui.contracts.17") + ContractService.describe(contract.escrow, this.player.registryAccess()));
       }
 
       if (contract.isPermanentActive()) {
          long now = System.currentTimeMillis();
-         lore.add("§7Siguiente pago en §f" + com.warmod.company.CompanyService.remaining(contract.nextChargeAt, now));
+         lore.add(Msg.raw("warmod.ui.contracts.18") + com.warmod.company.CompanyService.remaining(contract.nextChargeAt, now));
          if (contract.graceUntil > 0L) {
-            lore.add("§cSin fondos: termina en " + com.warmod.company.CompanyService.remaining(contract.graceUntil, now));
+            lore.add(Msg.raw("warmod.ui.contracts.19") + com.warmod.company.CompanyService.remaining(contract.graceUntil, now));
          }
       }
 
       if (contract.status.closed() && contract.endReason != null) {
-         lore.add("§8Cerrado: " + contract.endReason);
+         lore.add(Msg.raw("warmod.ui.contracts.20") + contract.endReason);
       }
 
       if (forList) {
          lore.add("");
-         lore.add("§eClic para abrirlo");
+         lore.add(Msg.raw("warmod.ui.contracts.21"));
       }
 
       ItemStack icon = switch (contract.status) {
@@ -218,14 +219,14 @@ public class ContractsMenu extends ButtonMenu {
 
    private String statusLine(Contract contract) {
       return switch (contract.status) {
-         case NEGOTIATING -> contract.turn() == this.side ? "§eOs toca contestar" : "§7Esperando respuesta";
+         case NEGOTIATING -> contract.turn() == this.side ? Msg.raw("warmod.ui.contracts.22") : Msg.raw("warmod.ui.contracts.23");
          case ACTIVE -> contract.awaitsRelease()
-            ? (contract.battleServed ? "§dServido: falta liberar el pago" : "§aEn vigor · pago retenido")
-            : "§aEn vigor";
-         case COMPLETED -> "§2Cumplido";
-         case REJECTED -> "§cRechazado";
-         case CANCELLED -> "§cCancelado";
-         case ENDED -> "§8Terminado";
+            ? (contract.battleServed ? Msg.raw("warmod.ui.contracts.24") : Msg.raw("warmod.ui.contracts.25"))
+            : Msg.raw("warmod.ui.contracts.26");
+         case COMPLETED -> Msg.raw("warmod.ui.contracts.27");
+         case REJECTED -> Msg.raw("warmod.ui.contracts.28");
+         case CANCELLED -> Msg.raw("warmod.ui.contracts.29");
+         case ENDED -> Msg.raw("warmod.ui.contracts.30");
       };
    }
 
@@ -251,38 +252,38 @@ public class ContractsMenu extends ButtonMenu {
       }
 
       set(INFO, info);
-      set(13, Icons.titled(Items.MAP, "§fHistorial de ofertas", history));
-      set(MAIL, Icons.of(Items.FEATHER, "§6Escribirles", "§7Abre el chat con el correo ya dirigido", "", "§eClic"));
+      set(13, Icons.titled(Items.MAP, Msg.raw("warmod.ui.contracts.31"), history));
+      set(MAIL, Icons.of(Items.FEATHER, Msg.raw("warmod.ui.contracts.32"), Msg.raw("warmod.ui.contracts.33"), "", Msg.raw("warmod.ui.contracts.34")));
 
       if (contract.status == Contract.Status.NEGOTIATING) {
          if (contract.turn() == this.side) {
             List<ItemAmount> missing = ContractBook.missingToAccept(contract);
-            set(LEFT, this.confirmable(LEFT, Items.LIME_CONCRETE, "§aAceptar",
-               missing.isEmpty() ? "§7Las condiciones de la última oferta" : this.side == Contract.Side.NATION
-                  ? "§7Se sacará de tu inventario: §f" + ContractService.describe(missing, this.player.registryAccess())
-                  : "§cLa nación aún tiene que depositar: §f" + ContractService.describe(missing, this.player.registryAccess())));
-            set(MIDDLE, Icons.of(Items.WRITABLE_BOOK, "§eContraofertar", "§7Cambia precio, pago o lo que haga falta", "", "§eClic"));
-            set(RIGHT, this.confirmable(RIGHT, Items.RED_CONCRETE, "§cRechazar", "§7Cierra la negociación"));
+            set(LEFT, this.confirmable(LEFT, Items.LIME_CONCRETE, Msg.raw("warmod.ui.contracts.35"),
+               missing.isEmpty() ? Msg.raw("warmod.ui.contracts.36") : this.side == Contract.Side.NATION
+                  ? Msg.raw("warmod.ui.contracts.37") + ContractService.describe(missing, this.player.registryAccess())
+                  : Msg.raw("warmod.ui.contracts.38") + ContractService.describe(missing, this.player.registryAccess())));
+            set(MIDDLE, Icons.of(Items.WRITABLE_BOOK, Msg.raw("warmod.ui.contracts.39"), Msg.raw("warmod.ui.contracts.40"), "", Msg.raw("warmod.ui.contracts.34")));
+            set(RIGHT, this.confirmable(RIGHT, Items.RED_CONCRETE, Msg.raw("warmod.ui.contracts.41"), Msg.raw("warmod.ui.contracts.42")));
          } else {
-            set(MIDDLE, this.confirmable(MIDDLE, Items.BARRIER, "§cRetirar la oferta", "§7Cierra la negociación antes de que contesten"));
+            set(MIDDLE, this.confirmable(MIDDLE, Items.BARRIER, Msg.raw("warmod.ui.contracts.43"), Msg.raw("warmod.ui.contracts.44")));
          }
 
          if (this.side == Contract.Side.NATION && !ContractBook.missingToAccept(contract).isEmpty()) {
-            set(DEPOSIT, Icons.of(Items.HOPPER, "§eDepositar lo que falta",
+            set(DEPOSIT, Icons.of(Items.HOPPER, Msg.raw("warmod.ui.contracts.45"),
                "§7" + ContractService.describe(ContractBook.missingToAccept(contract), this.player.registryAccess()),
-               "§7Así la compañía podrá aceptar", "", "§eClic: se saca de tu inventario"));
+               Msg.raw("warmod.ui.contracts.46"), "", Msg.raw("warmod.ui.contracts.47")));
          }
       } else if (contract.awaitsRelease() && this.side == Contract.Side.NATION) {
-         set(LEFT, this.confirmable(LEFT, Items.EMERALD_BLOCK, "§aLiberar el pago", "§7La compañía cobra lo retenido"));
-         set(RIGHT, this.confirmable(RIGHT, Items.REDSTONE_BLOCK, "§cCancelar el pago", "§7Lo retenido vuelve a la nación"));
+         set(LEFT, this.confirmable(LEFT, Items.EMERALD_BLOCK, Msg.raw("warmod.ui.contracts.48"), Msg.raw("warmod.ui.contracts.49")));
+         set(RIGHT, this.confirmable(RIGHT, Items.REDSTONE_BLOCK, Msg.raw("warmod.ui.contracts.50"), Msg.raw("warmod.ui.contracts.51")));
       } else if (contract.isPermanentActive()) {
          if (this.side == Contract.Side.NATION) {
-            set(LEFT, Icons.of(Items.GOLD_NUGGET, "§eAñadir un periodo", "§7Deposita el pago de un periodo más", "", "§eClic: se saca de tu inventario"));
-            set(LEFT_2, Icons.of(Items.GOLD_INGOT, "§eAñadir cuatro periodos", "§7Deposita cuatro pagos más", "", "§eClic: se saca de tu inventario"));
+            set(LEFT, Icons.of(Items.GOLD_NUGGET, Msg.raw("warmod.ui.contracts.52"), Msg.raw("warmod.ui.contracts.53"), "", Msg.raw("warmod.ui.contracts.47")));
+            set(LEFT_2, Icons.of(Items.GOLD_INGOT, Msg.raw("warmod.ui.contracts.54"), Msg.raw("warmod.ui.contracts.55"), "", Msg.raw("warmod.ui.contracts.47")));
          }
 
-         set(RIGHT, this.confirmable(RIGHT, Items.RED_CONCRETE, "§cTerminar la permanencia",
-            "§7Los mercenarios salen de la nación", "§7y el fondo vuelve a ella"));
+         set(RIGHT, this.confirmable(RIGHT, Items.RED_CONCRETE, Msg.raw("warmod.ui.contracts.56"),
+            Msg.raw("warmod.ui.contracts.57"), Msg.raw("warmod.ui.contracts.58")));
       }
 
       set(BACK, Icons.back());
@@ -291,8 +292,8 @@ public class ContractsMenu extends ButtonMenu {
    private ItemStack confirmable(int slot, net.minecraft.world.item.Item item, String name, String... lore) {
       List<String> lines = new ArrayList<>(List.of(lore));
       lines.add("");
-      lines.add(this.armed == slot ? "§cClic otra vez para confirmar" : "§eClic");
-      return Icons.titled(item, this.armed == slot ? "§c¿Seguro? " + name : name, lines);
+      lines.add(this.armed == slot ? Msg.raw("warmod.ui.contracts.59") : Msg.raw("warmod.ui.contracts.34"));
+      return Icons.titled(item, this.armed == slot ? Msg.raw("warmod.ui.contracts.60") + name : name, lines);
    }
 
    // --- bandeja ----------------------------------------------------------------------------------
@@ -311,7 +312,7 @@ public class ContractsMenu extends ButtonMenu {
          ItemStack shown = sample.copyWithCount(Math.min(amount.count, sample.getMaxStackSize()));
          shown.set(net.minecraft.core.component.DataComponents.LORE, new net.minecraft.world.item.component.ItemLore(List.of(
             net.minecraft.network.chat.Component.literal("§f×" + amount.count),
-            net.minecraft.network.chat.Component.literal("§eClic: una pila · Shift+clic: todo lo que quepa"))));
+            net.minecraft.network.chat.Component.literal(Msg.raw("warmod.ui.contracts.61")))));
          set(i, shown);
       }
 
@@ -367,7 +368,7 @@ public class ContractsMenu extends ButtonMenu {
             if (org instanceof Zone zone) {
                MercenariesMenu.open(this.player, this.state, zone, here);
             } else {
-               TextPrompt.open(this.player, "¿A qué nación?", "", List.of("§7Escribe el nombre de la nación"), name -> {
+               TextPrompt.open(this.player, Msg.raw("warmod.ui.contracts.62"), "", List.of(Msg.raw("warmod.ui.contracts.63")), name -> {
                   Optional<Zone> nation = this.state.resolveZone(name.trim());
                   if (nation.isEmpty()) {
                      this.player.sendSystemMessage(com.warmod.i18n.Msg.err("warmod.err.no_zone", name.trim()));
