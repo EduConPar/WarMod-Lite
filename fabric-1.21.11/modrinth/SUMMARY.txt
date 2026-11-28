@@ -1,1 +1,0 @@
-A simplified edition of warMod for Fabric 1.21.11 and NeoForge 1.21.1: player-run nations on Dynmap, factions, colonies, scheduled wars with banner captures, mercenary companies, parties and a real in-game calendar.
