@@ -1715,5 +1715,6 @@
   "warmod.ui.stamina_wheel.5": " §7· grosor §f",
   "warmod.ui.stamina_wheel.6": " §7· agujero §f",
   "warmod.ui.stamina_wheel.7": "§8/rueda pos <x> <y> · /rueda tamano <radio> <grosor> · /rueda on|off",
-  "warmod.ui.stamina_wheel.8": "\n§8x desde el centro, y hacia arriba desde el borde inferior"
+  "warmod.ui.stamina_wheel.8": "\n§8x desde el centro, y hacia arriba desde el borde inferior",
+  "warmod.calendar.new_year": "§d🎆 ¡Comienza el año %d!"
 }

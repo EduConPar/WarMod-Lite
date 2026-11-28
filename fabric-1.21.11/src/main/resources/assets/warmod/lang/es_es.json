@@ -609,5 +609,6 @@
   "warmod.nation.grace.founded": "Nación nueva: durante %s nadie puede declararle la guerra ni ella a nadie.",
   "warmod.nation.protection.drop.none": "%s no tiene protección gratis de nación nueva.",
   "warmod.nation.protection.drop.confirm": "%s perderá su protección gratis de nación nueva (le quedan %s) y no podrá recuperarla. La protección pagada, si la tiene, sigue. Ejecuta '/nation protection drop confirm' para continuar",
-  "warmod.nation.protection.drop.ok": "%s ha renunciado a su protección gratis de nación nueva."
+  "warmod.nation.protection.drop.ok": "%s ha renunciado a su protección gratis de nación nueva.",
+  "warmod.calendar.new_year": "§d🎆 ¡Comienza el año %d!"
 }

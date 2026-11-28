@@ -609,5 +609,6 @@
   "warmod.nation.grace.founded": "New nation: for %s nobody can declare war on it and it can't declare war on anyone.",
   "warmod.nation.protection.drop.none": "%s has no free new-nation protection.",
   "warmod.nation.protection.drop.confirm": "%s will lose its free new-nation protection (%s left) and can't get it back. Paid protection, if any, stays. Run '/nation protection drop confirm' to continue",
-  "warmod.nation.protection.drop.ok": "%s gave up its free new-nation protection."
+  "warmod.nation.protection.drop.ok": "%s gave up its free new-nation protection.",
+  "warmod.calendar.new_year": "§d🎆 Year %d begins!"
 }
