@@ -51,7 +51,8 @@ public final class WarModCommand {
 
       WarMod.config = after;
       List<String> problems = new ArrayList<>();
-      run(problems, "gracia de naciones", () -> com.warmod.protection.NationGrace.configure(after.nationWarGraceDays));
+      run(problems, "gracia de naciones", () -> com.warmod.protection.NationGrace.configure(after.nationWarGraceDays, after.nationStarterProtectionDays));
+      run(problems, "protección de territorio", () -> com.warmod.protection.Protection.configure(after.territoryProtection));
       run(problems, "idioma", () -> Msg.init(after.language()));
       List<String> restart = changedSwitches(before, after);
       source.sendSuccess(() -> Component.literal(Msg.raw("warmod.ui.warmod_cmd.2")), true);

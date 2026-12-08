@@ -42,6 +42,9 @@ public final class WarModClient implements ClientModInitializer {
       // Paquetes del servidor.
       ClientPlayNetworking.registerGlobalReceiver(com.warmod.fancymenu.MenuMirrorPayload.TYPE,
          (payload, context) -> context.client().execute(() -> MenuMirrorClient.apply(payload)));
+      // No trae nada: registrarlo le dice al servidor que este cliente pinta el libro de la compañía.
+      ClientPlayNetworking.registerGlobalReceiver(com.warmod.fancymenu.NativeBookPayload.TYPE, (payload, context) -> {
+      });
       ClientPlayNetworking.registerGlobalReceiver(com.warmod.mail.OpenChatPayload.TYPE,
          (payload, context) -> context.client().execute(() -> ClientHooks.openChat(payload.text())));
       ClientPlayNetworking.registerGlobalReceiver(SpectateStatePayload.TYPE,

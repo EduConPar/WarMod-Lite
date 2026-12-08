@@ -99,6 +99,14 @@ final class CommandUtil {
       }
    }
 
+   static UUID idOf(NameAndId profile) {
+      return profile.id();
+   }
+
+   static String nameOf(NameAndId profile) {
+      return profile.name();
+   }
+
    static String nameOf(MinecraftServer server, UUID id) {
       ServerPlayer online = server.getPlayerList().getPlayer(id);
       return online != null

@@ -97,6 +97,10 @@ public final class NationCommand {
                   .then(regionArg().executes(ctx -> this.borderShow(ctx, true)))))
 
             // --- gobierno de la zona: lo filtra governedZone() ---------------------------
+            .then(Commands.literal("protection")
+               .then(Commands.literal("drop")
+                  .executes(ctx -> this.dropStarterProtection(ctx, false))
+                  .then(Commands.literal("confirm").executes(ctx -> this.dropStarterProtection(ctx, true)))))
             .then(Commands.literal("disband")
                .executes(ctx -> this.disband(ctx, false))
                .then(Commands.literal("confirm").executes(ctx -> this.disband(ctx, true))))
@@ -352,10 +356,38 @@ public final class NationCommand {
 
    /** Lo que trae una nación recién fundada: gracia contra la guerra. */
    public static Component foundingNotice(Zone zone) {
-      return Msg.info(
-         "warmod.nation.grace.founded",
-         com.warmod.protection.ProtectionCosts.formatDays(com.warmod.protection.NationGrace.graceDaysLeft(zone))
-      );
+      String grace = com.warmod.protection.ProtectionCosts.formatDays(com.warmod.protection.NationGrace.graceDaysLeft(zone));
+      // Con el apartado de protección encendido, también se cuenta la protección gratis de nación nueva.
+      return com.warmod.protection.Protection.enabled()
+         ? Msg.info("warmod.nation.grace.founded_protected", grace,
+            com.warmod.protection.ProtectionCosts.formatDays(com.warmod.protection.Protection.starterDaysLeft(zone)))
+         : Msg.info("warmod.nation.grace.founded", grace);
+   }
+
+   /** Renuncia a la protección gratis de nación nueva. No se puede recuperar, así que pide confirmación. */
+   private int dropStarterProtection(CommandContext<CommandSourceStack> ctx, boolean confirmed) {
+      CommandSourceStack source = (CommandSourceStack)ctx.getSource();
+      Optional<Zone> zoneOpt = CommandUtil.governedZone(ctx, this.state, "zone");
+      if (zoneOpt.isEmpty()) {
+         return 0;
+      }
+
+      Zone zone = zoneOpt.get();
+      double left = com.warmod.protection.Protection.starterDaysLeft(zone);
+      if (left <= 0.0) {
+         source.sendFailure(Msg.err("warmod.nation.protection.drop.none", zone.displayName));
+         return 0;
+      }
+
+      if (!confirmed) {
+         source.sendFailure(Msg.err("warmod.nation.protection.drop.confirm", zone.displayName,
+            com.warmod.protection.ProtectionCosts.formatDays(left)));
+         return 0;
+      }
+
+      com.warmod.protection.Protection.dropStarter(this.state, zone);
+      CommandUtil.success(source, Msg.ok("warmod.nation.protection.drop.ok", zone.displayName));
+      return 1;
    }
 
    /**

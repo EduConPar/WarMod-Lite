@@ -112,7 +112,8 @@ public class WarMod {
          LOGGER.error("Failed to load config, using defaults", var3);
          config = new WarModConfig(WarModConfig.DEFAULT_LANGUAGE);
       }
-      com.warmod.protection.NationGrace.configure(config.nationWarGraceDays);
+      com.warmod.protection.NationGrace.configure(config.nationWarGraceDays, config.nationStarterProtectionDays);
+      com.warmod.protection.Protection.configure(config.territoryProtection);
 
       sereneSeasonsLoaded = ModList.get().isLoaded("sereneseasons");
       dynmapLoaded = ModList.get().isLoaded("dynmap");
@@ -189,7 +190,24 @@ public class WarMod {
       gameBus.addListener(PlayerInteractEvent.RightClickBlock.class, event -> {
          if (event.getLevel() instanceof ServerLevel level && event.getEntity() instanceof ServerPlayer serverPlayer) {
             BlockPos clicked = event.getPos();
+            // El bloque que se va a tocar y el hueco donde iría lo que se coloque: los dos tienen que
+            // estar permitidos, porque colocar en el borde afecta al chunk de al lado.
             BlockPos placed = clicked.relative(event.getFace() == null ? net.minecraft.core.Direction.UP : event.getFace());
+            // Abrir un cofre no es construir: lo que se pide sobre el bloque tocado depende de si
+            // tiene inventario detrás. Donde iría lo que se coloque siempre se pide construir.
+            com.warmod.domain.NationPermission needed = level.getBlockEntity(clicked) instanceof net.minecraft.world.Container
+               ? com.warmod.domain.NationPermission.CONTAINERS
+               : com.warmod.domain.NationPermission.BUILD;
+            if (!com.warmod.protection.BlockGuard.allows(this.state, level, clicked, serverPlayer, needed)
+               || !com.warmod.protection.BlockGuard.allows(this.state, level, placed, serverPlayer)) {
+               serverPlayer.containerMenu.sendAllDataToRemote();
+               serverPlayer.connection.send(new ClientboundBlockUpdatePacket(level, placed));
+               serverPlayer.connection.send(new ClientboundBlockUpdatePacket(level, clicked));
+               event.setCanceled(true);
+               event.setCancellationResult(InteractionResult.FAIL);
+               return;
+            }
+
             ItemStack stack = event.getItemStack();
             if (stack.getItem() instanceof BannerItem
                && !this.warTicker.onBannerPlaced(serverPlayer, level, placed, clicked, stack)) {
@@ -203,7 +221,8 @@ public class WarMod {
       });
       gameBus.addListener(BlockEvent.BreakEvent.class, event -> {
          if (event.getLevel() instanceof ServerLevel level && event.getPlayer() instanceof ServerPlayer serverPlayer) {
-            if (!this.warTicker.onBannerBreaking(serverPlayer, level, event.getPos())) {
+            if (!com.warmod.protection.BlockGuard.allows(this.state, level, event.getPos(), serverPlayer)
+               || !this.warTicker.onBannerBreaking(serverPlayer, level, event.getPos())) {
                event.setCanceled(true);
             }
          }
@@ -379,6 +398,7 @@ public class WarMod {
       gameBus.addListener(RegisterCommandsEvent.class, event -> {
          new NationCommand(this.state, this.bridge, this.painter, this.borders).register(event.getDispatcher());
          new FactionCommand(this.state).register(event.getDispatcher());
+         new com.warmod.command.LeaderCommands(this.state).register(event.getDispatcher());
          new com.warmod.command.CompanyCommand(this.state, this.painter).register(event.getDispatcher());
          new com.warmod.mail.MailCommand(this.state).register(event.getDispatcher());
          new com.warmod.contract.ContractCommand(this.state).register(event.getDispatcher());
@@ -415,6 +435,13 @@ public class WarMod {
          com.warmod.fancymenu.MenuMirrorPayload.TYPE,
          com.warmod.fancymenu.MenuMirrorPayload.CODEC,
          (payload, context) -> context.enqueueWork(() -> com.warmod.client.MenuMirrorClient.apply(payload))
+      );
+      // No trae nada: que el cliente tenga este canal le dice al servidor que pinta el libro de la compañía.
+      registrar.playToClient(
+         com.warmod.fancymenu.NativeBookPayload.TYPE,
+         com.warmod.fancymenu.NativeBookPayload.CODEC,
+         (payload, context) -> {
+         }
       );
       registrar.playToClient(
          com.warmod.mail.OpenChatPayload.TYPE,

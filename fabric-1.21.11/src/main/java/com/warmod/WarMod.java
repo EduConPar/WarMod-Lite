@@ -109,7 +109,8 @@ public class WarMod implements ModInitializer {
          LOGGER.error("Failed to load config, using defaults", e);
          config = new WarModConfig(WarModConfig.DEFAULT_LANGUAGE);
       }
-      com.warmod.protection.NationGrace.configure(config.nationWarGraceDays);
+      com.warmod.protection.NationGrace.configure(config.nationWarGraceDays, config.nationStarterProtectionDays);
+      com.warmod.protection.Protection.configure(config.territoryProtection);
 
       FabricLoader loader = FabricLoader.getInstance();
       sereneSeasonsLoaded = loader.isModLoaded("sereneseasons");
@@ -182,7 +183,19 @@ public class WarMod implements ModInitializer {
       UseBlockCallback.EVENT.register((player, world, hand, hitResult) -> {
          if (world instanceof ServerLevel level && player instanceof ServerPlayer serverPlayer) {
             BlockPos clicked = hitResult.getBlockPos();
+            // El bloque que se va a tocar y el hueco donde iría lo que se coloque: los dos tienen que
+            // estar permitidos, porque colocar en el borde afecta al chunk de al lado.
             BlockPos placed = clicked.relative(hitResult.getDirection());
+            // Abrir un cofre no es construir: lo que se pide sobre el bloque tocado depende de si
+            // tiene inventario detrás. Donde iría lo que se coloque siempre se pide construir.
+            com.warmod.domain.NationPermission needed = level.getBlockEntity(clicked) instanceof net.minecraft.world.Container
+               ? com.warmod.domain.NationPermission.CONTAINERS
+               : com.warmod.domain.NationPermission.BUILD;
+            if (!com.warmod.protection.BlockGuard.allows(this.state, level, clicked, serverPlayer, needed)
+               || !com.warmod.protection.BlockGuard.allows(this.state, level, placed, serverPlayer)) {
+               return refuse(serverPlayer, level, placed, clicked);
+            }
+
             ItemStack stack = player.getItemInHand(hand);
             if (stack.getItem() instanceof BannerItem && !this.warTicker.onBannerPlaced(serverPlayer, level, placed, clicked, stack)) {
                return refuse(serverPlayer, level, placed, clicked);
@@ -203,7 +216,8 @@ public class WarMod implements ModInitializer {
       });
       PlayerBlockBreakEvents.BEFORE.register((world, player, pos, blockState, blockEntity) ->
          !(world instanceof ServerLevel level && player instanceof ServerPlayer serverPlayer)
-            || this.warTicker.onBannerBreaking(serverPlayer, level, pos));
+            || com.warmod.protection.BlockGuard.allows(this.state, level, pos, serverPlayer)
+               && this.warTicker.onBannerBreaking(serverPlayer, level, pos));
       ServerLivingEntityEvents.ALLOW_DEATH.register((entity, source, amount) -> {
          if (entity instanceof ServerPlayer player) {
             this.warTicker.onPlayerDying(player, source);
@@ -329,6 +343,7 @@ public class WarMod implements ModInitializer {
       CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
          new NationCommand(this.state, this.bridge, this.painter, this.borders).register(dispatcher);
          new FactionCommand(this.state).register(dispatcher);
+         new com.warmod.command.LeaderCommands(this.state).register(dispatcher);
          new com.warmod.command.CompanyCommand(this.state, this.painter).register(dispatcher);
          new com.warmod.mail.MailCommand(this.state).register(dispatcher);
          new com.warmod.contract.ContractCommand(this.state).register(dispatcher);
@@ -365,6 +380,7 @@ public class WarMod implements ModInitializer {
       // Los de servidor a cliente se registran aquí y se manejan en WarModClient.
       PayloadTypeRegistry.playS2C().register(com.warmod.fancymenu.MenuMirrorPayload.TYPE, com.warmod.fancymenu.MenuMirrorPayload.CODEC);
       PayloadTypeRegistry.playS2C().register(com.warmod.mail.OpenChatPayload.TYPE, com.warmod.mail.OpenChatPayload.CODEC);
+      PayloadTypeRegistry.playS2C().register(com.warmod.fancymenu.NativeBookPayload.TYPE, com.warmod.fancymenu.NativeBookPayload.CODEC);
       PayloadTypeRegistry.playS2C().register(SpectateStatePayload.TYPE, SpectateStatePayload.CODEC);
    }
 

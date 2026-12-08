@@ -65,6 +65,12 @@ public final class WarModConfig {
     * <p>Los menús que no salen aquí siguen siendo cofres. Ver {@code com.warmod.fancymenu.MenuMirror}.
     */
    public java.util.Map<String, String> fancyMenuScreens = new java.util.LinkedHashMap<>();
+   /**
+    * El libro de la compañía lo pinta el propio warMod, sin FancyMenu ni ningún archivo de diseño, a
+    * quien tenga un cliente que sepa hacerlo. Con {@code false} manda lo que diga
+    * {@code fancyMenuScreens}, como antes.
+    */
+   public boolean nativeBook = true;
 
    // --- combate entre jugadores ---
    /**
@@ -81,9 +87,23 @@ public final class WarModConfig {
    /** Recarga de la perla de ender, en segundos, mientras se está marcado (vanilla: 1). */
    public int combatTagPearlCooldownSeconds = 5;
 
+   // --- protección de territorio ---
+   /**
+    * El apartado de protección: el depósito que paga una nación para que nadie de fuera pueda tocar
+    * bloques en su territorio, su botón en el menú, y la protección de los campamentos y las naves de
+    * las compañías. warMod lite lo trae apagado: el territorio no protege nada, como siempre en la lite.
+    * El depósito que hubiera ni se gasta ni se pierde mientras está apagado.
+    */
+   public boolean territoryProtection = false;
+
    // --- naciones nuevas ---
    /** Días de reloj (no jugados) en que a una nación recién fundada no se le puede declarar la guerra ni puede declararla. */
    public double nationWarGraceDays = 7.0;
+   /**
+    * Protección de territorio gratis al fundar, en días para un solo chunk. Con más chunks dura menos
+    * en proporción. Solo cuenta con {@link #territoryProtection} encendido.
+    */
+   public double nationStarterProtectionDays = 7.0;
 
    // --- compañías de mercenarios ---
    /** Días sin que nadie de una compañía se conecte antes de que se disuelva sola. */
