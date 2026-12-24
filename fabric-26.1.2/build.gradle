@@ -1,0 +1,77 @@
+plugins {
+	// Desde 26.1 Minecraft ya no viene ofuscado: Loom no tiene que remapear nada.
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+	archivesName = project.archives_base_name
+}
+
+loom {
+	accessWidenerPath = file("src/main/resources/warmod.accesswidener")
+
+	runs {
+		server {
+			runDir = 'run-server'
+			// Deja en .mixin.out/ la clase ya transformada, para comprobar que el mixin entra.
+			property 'mixin.debug.export', 'true'
+		}
+		client {
+			runDir = 'run-client'
+		}
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.fabric_loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	// Integraciones opcionales: solo para compilar, no van dentro del jar.
+	compileOnly files("libs/Dynmap-CE-3.10.0-fabric-26.1.jar")
+	compileOnly files("libs/SereneSeasons-fabric-26.1.2-26.1.2.0.8.jar")
+	compileOnly files("libs/GlitchCore-fabric-26.1.2-26.1.2.0.2.jar")
+	compileOnly files("libs/nested/core-3.6.7.jar")
+	compileOnly files("libs/voicechat-fabric-2.6.22+26.1.2.jar")
+	compileOnly files("libs/fancymenu_fabric_3.11.2_MC_26.1.2.jar", "libs/konkrete_fabric_1.10.2_MC_26.1.1.jar", "libs/melody_fabric_1.0.16_MC_26.1.1.jar")
+
+	localRuntime files("libs/Dynmap-CE-3.10.0-fabric-26.1.jar")
+	localRuntime files("libs/SereneSeasons-fabric-26.1.2-26.1.2.0.8.jar")
+	localRuntime files("libs/GlitchCore-fabric-26.1.2-26.1.2.0.2.jar")
+	localRuntime fileTree(dir: "libs/nested", include: "*.jar")
+	if (project.hasProperty('extraMods')) {
+		project.property('extraMods').toString().split(',').each { localRuntime files(it) }
+	}
+
+	testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+processResources {
+	inputs.property "version", project.version
+	filesMatching("fabric.mod.json") {
+		expand "version": project.version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+	it.options.encoding = 'UTF-8'
+	it.options.compilerArgs += ['-Xmaxerrs', '5000']
+}
+
+java {
+	withSourcesJar()
+	toolchain.languageVersion = JavaLanguageVersion.of(25)
+}
+
+test {
+	useJUnitPlatform()
+	if (project.hasProperty('legacyState')) {
+		systemProperty 'warmod.legacyState', project.property('legacyState')
+	}
+	testLogging { showStandardStreams = true }
+}

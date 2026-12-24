@@ -6,6 +6,7 @@ Cada carpeta es un proyecto de Gradle independiente para un loader y una versió
 |---|---|
 | `neoforge-1.21.1/` | 0.4.0-lite |
 | `fabric-1.21.11/` | 0.4.0-lite |
+| `fabric-26.1.2/` | 0.4.0-lite |
 
 Compilar una versión:
 

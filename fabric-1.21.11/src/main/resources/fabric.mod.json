@@ -3,7 +3,7 @@
   "id": "warmod",
   "version": "${version}",
   "name": "warMod lite",
-  "description": "Versión lite de warMod para Fabric 1.21.11: naciones sobre los marcadores de área de Dynmap, facciones, colonias, guerras, parties, marca de combate y calendario anual. Sin protección de territorio ni clases.",
+  "description": "The lite edition of warMod: player-run nations drawn on Dynmap area markers, factions, colonies, scheduled wars, mercenary companies, parties, a combat tag and an in-game calendar. No classes; territory protection is optional.",
   "authors": [
     "capi"
   ],

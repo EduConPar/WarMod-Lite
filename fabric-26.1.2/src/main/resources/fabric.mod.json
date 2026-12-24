@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "warmod",
+  "version": "${version}",
+  "name": "warMod lite",
+  "description": "The lite edition of warMod: player-run nations drawn on Dynmap area markers, factions, colonies, scheduled wars, mercenary companies, parties, a combat tag and an in-game calendar. No classes; territory protection is optional.",
+  "authors": [
+    "capi"
+  ],
+  "license": "MIT",
+  "icon": "warmod-lite.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.warmod.WarMod"
+    ],
+    "client": [
+      "com.warmod.client.WarModClient"
+    ]
+  },
+  "mixins": [
+    "warmod.mixins.json"
+  ],
+  "accessWidener": "warmod.accesswidener",
+  "depends": {
+    "fabricloader": ">=0.20.0",
+    "fabric-api": "*",
+    "minecraft": ">=26.1 <26.2",
+    "java": ">=25",
+    "dynmap": "*"
+  },
+  "suggests": {
+    "sereneseasons": "*",
+    "estaciones": "*",
+    "voicechat": "*",
+    "fancymenu": "*"
+  },
+  "breaks": {
+    "skipnight": "<1.1.0"
+  }
+}
